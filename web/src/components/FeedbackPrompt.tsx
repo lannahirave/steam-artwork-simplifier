@@ -10,6 +10,10 @@ import { buttonClassName } from './ui/buttonStyles'
 export const FEEDBACK_GUIDE_URL =
   'https://steamcommunity.com/sharedfiles/filedetails/?id=3833799727'
 
+// The guide's own comments page, where problem reports should go.
+export const FEEDBACK_COMMENTS_URL =
+  'https://steamcommunity.com/sharedfiles/filedetails/comments/3833799727'
+
 interface FeedbackPromptProps {
   open: boolean
   onDismiss: () => void
@@ -53,10 +57,10 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
     setStep(next)
   }
 
-  const guideLink = (label: MessageId) => (
+  const guideLink = (label: MessageId, href: string) => (
     <a
       className={buttonClassName({ variant: 'primary', size: 'small' })}
-      href={FEEDBACK_GUIDE_URL}
+      href={href}
       target="_blank"
       rel="noreferrer"
       onClick={onDismiss}
@@ -108,7 +112,7 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
         <>
           <p>{text('feedback.worked.body')}</p>
           <div className="feedback-prompt-actions">
-            {guideLink('feedback.worked.rate')}
+            {guideLink('feedback.worked.rate', FEEDBACK_GUIDE_URL)}
             <Button variant="quiet" size="small" onClick={onDismiss}>
               {text('feedback.worked.close')}
             </Button>
@@ -135,7 +139,7 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
         <>
           <p>{text('feedback.reported.body')}</p>
           <div className="feedback-prompt-actions">
-            {guideLink('feedback.reported.comment')}
+            {guideLink('feedback.reported.comment', FEEDBACK_COMMENTS_URL)}
             <Button variant="quiet" size="small" onClick={onDismiss}>
               {text('feedback.reported.close')}
             </Button>

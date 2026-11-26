@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.44] - 2026-11-26
+
+### Changed
+- After you report a problem in the feedback popup, **Comment on the Steam guide** now opens the guide's comments page directly.
+
 ## [1.2.43] - 2026-11-08
 
 ### Changed

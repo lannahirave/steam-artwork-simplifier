@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { IntlProvider } from 'react-intl'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { FeedbackPrompt, FEEDBACK_GUIDE_URL } from './FeedbackPrompt'
+import { FeedbackPrompt, FEEDBACK_COMMENTS_URL, FEEDBACK_GUIDE_URL } from './FeedbackPrompt'
 import { FEEDBACK_ANSWERED_KEY } from '../contexts/useFeedbackPrompt'
 import { messages } from '../i18n/messages'
 import { trackFeedback } from '../lib/trackFeedback'
@@ -56,7 +56,7 @@ describe('FeedbackPrompt', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Steam rejected the upload' }))
     expect(trackFeedback).toHaveBeenLastCalledWith('problem-rejected')
-    expect(screen.getByRole('link', { name: 'Comment on the Steam guide' })).toHaveAttribute('href', FEEDBACK_GUIDE_URL)
+    expect(screen.getByRole('link', { name: 'Comment on the Steam guide' })).toHaveAttribute('href', FEEDBACK_COMMENTS_URL)
   })
 
   it('records nothing for "Not uploaded yet"', async () => {
