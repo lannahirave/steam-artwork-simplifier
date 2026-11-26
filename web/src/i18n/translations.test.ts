@@ -1,27 +1,20 @@
-import { describe, expect, it } from 'vitest'
-import { messagesByLocale, type AppLocale } from './messages'
+﻿import { describe, expect, it } from 'vitest'
+import en from './en.json'
+import { SUPPORTED_LOCALES } from './messages'
 
-const localesToCheck = Object.keys(messagesByLocale).filter((locale) => locale !== 'en') as AppLocale[]
-const englishKeys = Object.keys(messagesByLocale.en).sort()
-
-function missingKeysFor(locale: AppLocale): string[] {
-  const localeKeys = new Set(Object.keys(messagesByLocale[locale]))
-  return englishKeys.filter((key) => !localeKeys.has(key))
-}
-
-function extraKeysFor(locale: AppLocale): string[] {
-  const englishKeySet = new Set(englishKeys)
-  return Object.keys(messagesByLocale[locale])
-    .filter((key) => !englishKeySet.has(key))
-    .sort()
-}
+const files = import.meta.glob<Record<string, string>>('./*.json', { eager: true, import: 'default' })
+const translations = Object.entries(files).map(([path, messages]) => ({
+  locale: path.slice(2, -5),
+  messages,
+}))
+const englishKeys = Object.keys(en).sort()
 
 describe('translation files', () => {
-  it.each(localesToCheck)('%s contains every English message key', (locale) => {
-    expect(missingKeysFor(locale)).toEqual([])
+  it.each(translations)('$locale has exactly the English message keys', ({ messages }) => {
+    expect(Object.keys(messages).sort()).toEqual(englishKeys)
   })
 
-  it.each(localesToCheck)('%s does not contain keys absent from English', (locale) => {
-    expect(extraKeysFor(locale)).toEqual([])
+  it('registers every translation file', () => {
+    expect(translations.map(({ locale }) => locale).sort()).toEqual([...SUPPORTED_LOCALES].sort())
   })
 })

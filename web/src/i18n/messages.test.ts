@@ -15,12 +15,13 @@ describe('locale routing helpers', () => {
     expect(normalizeLocale('uk-UA')).toBe('uk')
     expect(normalizeLocale('cs-CZ')).toBe('cs')
     expect(normalizeLocale('en-US')).toBe('en')
-    expect(normalizeLocale('de-DE')).toBeNull()
+    expect(normalizeLocale('de-DE')).toBe('de')
+    expect(normalizeLocale('ru-RU')).toBeNull()
   })
 
   it('detects the first supported system locale', () => {
-    expect(detectSystemLocale(['de-DE', 'cs-CZ', 'uk-UA'])).toBe('cs')
-    expect(detectSystemLocale(['de-DE'])).toBeNull()
+    expect(detectSystemLocale(['ru-RU', 'cs-CZ', 'uk-UA'])).toBe('cs')
+    expect(detectSystemLocale(['ru-RU'])).toBeNull()
   })
 
   it('reads exact supported locale prefixes from paths', () => {
