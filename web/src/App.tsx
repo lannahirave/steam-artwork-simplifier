@@ -16,7 +16,8 @@ import { SteamHelpersPanel } from './components/panels/SteamHelpersPanel'
 import { ConvertProvider } from './contexts/convertContext'
 import { PatchToolsProvider } from './contexts/patchToolsContext'
 import { SteamHelpersProvider } from './contexts/steamHelpersContext'
-import { SUPPORTED_LOCALES, localeLabels, type AppLocale } from './i18n/messages'
+import { type AppLocale } from './i18n/messages'
+import { LanguagePicker } from './components/LanguagePicker'
 import { getStoredOnboardingComplete } from './onboardingStorage'
 import { hasUnseenChangelog, storeChangelogSeen } from './changelogStorage'
 import { ThemeIcon } from './components/ThemeIcon'
@@ -174,18 +175,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
             </nav>
             <div className="global-nav-actions">
               <span className="nav-version">V{APP_VERSION}</span>
-              <select
-                className="nav-language"
-                aria-label={intl.formatMessage({ id: 'app.nav.language' })}
-                value={locale}
-                onChange={(event) => onLocaleChange(event.target.value as AppLocale)}
-              >
-                {SUPPORTED_LOCALES.map((item) => (
-                  <option key={item} value={item}>
-                    {localeLabels[item]}
-                  </option>
-                ))}
-              </select>
+              <LanguagePicker locale={locale} onChange={onLocaleChange} />
               <button
                 type="button"
                 className="nav-theme"

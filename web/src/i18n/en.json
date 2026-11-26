@@ -21,6 +21,8 @@
   "app.nav.menuClose": "Close menu",
   "app.nav.github": "GitHub",
   "app.nav.language": "Language",
+  "app.nav.languageSearch": "Search languages",
+  "app.nav.languageNoResults": "No languages match",
   "app.nav.theme.toDark": "Switch to dark theme",
   "app.nav.theme.toLight": "Switch to light theme",
   "app.hero.summary": "Convert source media, patch finished GIFs, and prepare Steam uploads from your browser.",

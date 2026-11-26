@@ -66,10 +66,11 @@ describe('AppRoot locale routing', () => {
   it('manual switch pushes a localized route and stores the chosen locale', async () => {
     resetRoute('/uk')
     const { container } = render(<AppRoot />)
-    const languageSelect = container.querySelector<HTMLSelectElement>('select.nav-language')
+    const trigger = container.querySelector<HTMLButtonElement>('.nav-language-trigger')
 
-    expect(languageSelect).not.toBeNull()
-    await userEvent.selectOptions(languageSelect!, 'en')
+    expect(trigger).not.toBeNull()
+    await userEvent.click(trigger!)
+    await userEvent.keyboard('engl{Enter}')
 
     expect(window.location.pathname).toBe('/en')
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')

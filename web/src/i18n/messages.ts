@@ -18,6 +18,15 @@ export const localeLabels: Record<AppLocale, string> = {
   zh: '\u7b80\u4f53\u4e2d\u6587',
 }
 
+/** English names, so people can search for a language without typing its own script. */
+export const localeEnglishNames: Record<AppLocale, string> = {
+  en: 'English',
+  uk: 'Ukrainian',
+  cs: 'Czech',
+  es: 'Spanish',
+  zh: 'Chinese (Simplified)',
+}
+
 export const messagesByLocale: Record<AppLocale, typeof en> = {
   en,
   uk,

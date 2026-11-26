@@ -21,6 +21,8 @@
   "app.nav.menuClose": "Zavřít menu",
   "app.nav.github": "GitHub",
   "app.nav.language": "Jazyk",
+  "app.nav.languageSearch": "Hledat jazyk",
+  "app.nav.languageNoResults": "Žádný jazyk neodpovídá",
   "app.nav.theme.toDark": "Přepnout na tmavý režim",
   "app.nav.theme.toLight": "Přepnout na světlý režim",
   "app.hero.summary": "Převádějte zdrojová média, patchujte hotové GIFy a připravujte nahrání na Steam přímo v prohlížeči.",

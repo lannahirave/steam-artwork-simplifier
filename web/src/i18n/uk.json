@@ -21,6 +21,8 @@
   "app.nav.menuClose": "Закрити меню",
   "app.nav.github": "GitHub",
   "app.nav.language": "Мова",
+  "app.nav.languageSearch": "Пошук мови",
+  "app.nav.languageNoResults": "Мову не знайдено",
   "app.nav.theme.toDark": "Перемкнути на темну тему",
   "app.nav.theme.toLight": "Перемкнути на світлу тему",
   "app.hero.summary": "Конвертуйте медіа, патчте готові GIF і готуйте завантаження в Steam прямо в браузері.",

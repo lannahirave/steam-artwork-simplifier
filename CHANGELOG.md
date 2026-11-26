@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.46] - 2026-11-26
+
+### Changed
+- The language menu in the header is now a searchable list: type a language's name in English, in its own script or in the current language to find it.
+
 ## [1.2.44] - 2026-11-26
 
 ### Changed

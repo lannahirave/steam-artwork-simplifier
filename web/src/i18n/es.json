@@ -21,6 +21,8 @@
   "app.nav.menuClose": "Cerrar menú",
   "app.nav.github": "GitHub",
   "app.nav.language": "Idioma",
+  "app.nav.languageSearch": "Buscar idioma",
+  "app.nav.languageNoResults": "Ningún idioma coincide",
   "app.nav.theme.toDark": "Cambiar a tema oscuro",
   "app.nav.theme.toLight": "Cambiar a tema claro",
   "app.hero.summary": "Convierte medios de origen, parchea GIFs terminados y prepara subidas a Steam desde tu navegador.",

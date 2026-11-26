@@ -21,6 +21,8 @@
   "app.nav.menuClose": "关闭菜单",
   "app.nav.github": "GitHub",
   "app.nav.language": "语言",
+  "app.nav.languageSearch": "搜索语言",
+  "app.nav.languageNoResults": "没有匹配的语言",
   "app.nav.theme.toDark": "切换到深色模式",
   "app.nav.theme.toLight": "切换到浅色模式",
   "app.hero.summary": "在浏览器中转换源媒体、修补成品 GIF 并准备 Steam 上传。",

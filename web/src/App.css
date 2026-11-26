@@ -233,21 +233,165 @@ textarea {
 }
 
 .nav-language {
-  width: auto;
-  min-width: 7rem;
-  min-height: 2rem;
-  padding: 0.35rem 1.8rem 0.35rem 0.7rem;
-  border-color: rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.86);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-position: right 0.6rem center;
+  position: relative;
 }
 
-.nav-language option {
-  color: var(--ink);
+.nav-language-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.86);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.global-nav .nav-language-trigger:hover,
+.nav-language.open .nav-language-trigger {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-inverse);
+}
+
+.nav-language-trigger svg,
+.nav-language-search svg,
+.nav-language-check {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-language-chevron {
+  opacity: 0.7;
+  transition: transform 160ms ease;
+}
+
+.nav-language.open .nav-language-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-language-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 60;
+  width: 19rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-panel, 12px);
   background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.18),
+    0 0 0 1px var(--line);
+  white-space: normal;
+  animation: nav-language-in 140ms ease-out;
+}
+
+@keyframes nav-language-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-language-panel {
+    animation: none;
+  }
+}
+
+.nav-language-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-field, 10px);
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--ink-muted);
+}
+
+.nav-language-search:focus-within {
+  box-shadow: 0 0 0 2px var(--link);
+}
+
+.nav-language .nav-language-search input,
+.nav-language .nav-language-search input:focus {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.nav-language-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.nav-language-list {
+  display: block;
+  max-height: min(20rem, 60vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.nav-language-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.nav-language-option.active {
+  background: var(--control-hover);
+}
+
+.nav-language-check {
+  color: var(--link);
+  stroke-width: 2.4;
+}
+
+.nav-language-native {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-language-english {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.nav-language-empty {
+  margin: 0;
+  padding: 0.75rem 0.6rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
 }
 
 .nav-source {
@@ -2816,7 +2960,22 @@ input[type='file']::file-selector-button {
 
   .global-nav-actions .nav-language {
     flex: 1 1 100%;
+  }
+
+  .nav-language-trigger {
+    width: 100%;
     min-height: 44px;
+  }
+
+  .nav-language-chevron {
+    margin-left: auto;
+  }
+
+  /* Inside the folded menu the list opens in place instead of floating. */
+  .nav-language-panel {
+    position: static;
+    width: auto;
+    margin-top: 0.5rem;
   }
 
   .global-nav-actions .nav-version {
