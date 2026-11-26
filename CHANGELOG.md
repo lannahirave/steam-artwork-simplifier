@@ -5,7 +5,7 @@ This lists user-visible changes to Steam Artwork Studio, newest first. Version n
 ## [1.2.47] - 2026-11-27
 
 ### Added
-- The app is now available in 46 additional languages, including Serbian.
+- The app is now available in 51 languages. Use the language menu to choose yours.
 
 ## [1.2.46] - 2026-11-26
 
