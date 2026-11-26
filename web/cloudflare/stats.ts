@@ -1,6 +1,9 @@
 // Aggregate-only conversion counter for the Steam Artwork Simplifier.
 //
 // POST /api/track  -> increments the per-day conversion counter in D1.
+//                     Requires the `X-Conversion: 1` header that the app's own
+//                     tracker sends; requests without it get 403 and write
+//                     nothing, so crawlers and stray hits are never counted.
 //                     No request body is read; no IP, user agent, or session
 //                     identifier is stored.
 // POST /api/feedback?outcome=<one of FEEDBACK_OUTCOMES>
@@ -66,6 +69,9 @@ const DAY_KEY_PREFIX = 'day/'
 const VISITOR_KEY_PREFIX = 'visitor/'
 const FEEDBACK_KEY_PREFIX = 'feedback/'
 
+/** Marker header sent by the app's conversion tracker (src/lib/trackConversion.ts). */
+const CONVERSION_HEADER = 'x-conversion'
+
 const FEEDBACK_OUTCOMES = new Set([
   'worked',
   'problem',
@@ -109,9 +115,13 @@ export async function handleStats(req: Request, env: StatsEnv): Promise<Response
       }
       return await recordCounter(req, env, (day) => `${FEEDBACK_KEY_PREFIX}${day}/${outcome}`)
     }
-    return req.method === 'GET'
-      ? await readStats(req, env)
-      : await recordCounter(req, env, (day) => `${DAY_KEY_PREFIX}${day}`)
+    if (req.method === 'GET') {
+      return await readStats(req, env)
+    }
+    if (url.pathname === '/api/track' && req.headers.get(CONVERSION_HEADER) !== '1') {
+      return json({ error: 'forbidden' }, 403)
+    }
+    return await recordCounter(req, env, (day) => `${DAY_KEY_PREFIX}${day}`)
   } catch {
     return json({ error: 'unavailable' }, 503)
   }

@@ -64,7 +64,10 @@ function visitorKeys(): string[] {
 }
 
 function allowedOriginRequest(method: 'GET' | 'POST' | 'DELETE', url: string, ip = '203.0.113.7'): Request {
-  return new Request(`${ORIGIN}${url}`, { method, headers: { origin: ORIGIN, 'cf-connecting-ip': ip } })
+  return new Request(`${ORIGIN}${url}`, {
+    method,
+    headers: { origin: ORIGIN, 'cf-connecting-ip': ip, 'x-conversion': '1' },
+  })
 }
 
 function statsRequest(authorization?: string): Request {
@@ -125,7 +128,7 @@ describe('POST /api/track', () => {
   it('accepts a Referer from an allowed origin when Origin is missing', async () => {
     const request = new Request(`${ORIGIN}/api/track`, {
       method: 'POST',
-      headers: { referer: `${ORIGIN}/uk/`, 'cf-connecting-ip': '203.0.113.7' },
+      headers: { referer: `${ORIGIN}/uk/`, 'cf-connecting-ip': '203.0.113.7', 'x-conversion': '1' },
     })
 
     const response = await handleStats(request, env)
@@ -136,7 +139,31 @@ describe('POST /api/track', () => {
   it('rejects cross-site origins without touching the database', async () => {
     const request = new Request(`${ORIGIN}/api/track`, {
       method: 'POST',
-      headers: { origin: 'https://evil.example' },
+      headers: { origin: 'https://evil.example', 'x-conversion': '1' },
+    })
+
+    const response = await handleStats(request, env)
+
+    expect(response.status).toBe(403)
+    expect(keys()).toEqual([])
+  })
+
+  it('rejects requests without the conversion header without touching the database', async () => {
+    const request = new Request(`${ORIGIN}/api/track`, {
+      method: 'POST',
+      headers: { origin: ORIGIN, 'cf-connecting-ip': '203.0.113.7' },
+    })
+
+    const response = await handleStats(request, env)
+
+    expect(response.status).toBe(403)
+    expect(keys()).toEqual([])
+  })
+
+  it('rejects a conversion header with the wrong value', async () => {
+    const request = new Request(`${ORIGIN}/api/track`, {
+      method: 'POST',
+      headers: { origin: ORIGIN, 'cf-connecting-ip': '203.0.113.7', 'x-conversion': 'yes' },
     })
 
     const response = await handleStats(request, env)
@@ -146,7 +173,10 @@ describe('POST /api/track', () => {
   })
 
   it('fails closed when the request sends no origin hints', async () => {
-    const response = await handleStats(new Request(`${ORIGIN}/api/track`, { method: 'POST' }), env)
+    const response = await handleStats(
+      new Request(`${ORIGIN}/api/track`, { method: 'POST', headers: { 'x-conversion': '1' } }),
+      env,
+    )
 
     expect(response.status).toBe(403)
     expect(keys()).toEqual([])

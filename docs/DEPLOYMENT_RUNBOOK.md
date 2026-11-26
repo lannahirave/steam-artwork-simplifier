@@ -148,5 +148,7 @@ Use commit-level rollback:
    - hard refresh and clear cache
 4. `/api/track` returns `403` in production:
    - add the site origin to `ALLOWED_ORIGINS` in `web/wrangler.toml`
+   - make sure the request sends the `X-Conversion: 1` header (the app's tracker does; manual
+     `curl` tests must add it too)
 5. Build succeeds locally but fails in CI:
    - match Node.js version and run `npm ci`/`npm install` cleanly
