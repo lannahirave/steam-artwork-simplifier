@@ -34,6 +34,18 @@ afterEach(() => {
 })
 
 describe('AppRoot locale routing', () => {
+  it('sets the document direction when navigating between Hebrew and English', async () => {
+    resetRoute('/he')
+    render(<AppRoot />)
+    await waitFor(() => expect(document.documentElement.dir).toBe('rtl'))
+
+    act(() => {
+      window.history.pushState(null, '', '/en')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    await waitFor(() => expect(document.documentElement.dir).toBe('ltr'))
+  })
+
   it('redirects root to detected system locale when no locale is stored', async () => {
     mockLanguages(['uk-UA', 'en-US'])
 

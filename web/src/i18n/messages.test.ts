@@ -16,6 +16,11 @@ describe('locale routing helpers', () => {
     expect(normalizeLocale('cs-CZ')).toBe('cs')
     expect(normalizeLocale('en-US')).toBe('en')
     expect(normalizeLocale('de-DE')).toBe('de')
+    expect(normalizeLocale('zh-Hant')).toBe('zh-hant')
+    expect(normalizeLocale('zh-TW')).toBe('zh-hant')
+    expect(normalizeLocale('zh-HK')).toBe('zh-hant')
+    expect(normalizeLocale('zh-Hans-HK')).toBe('zh')
+    expect(normalizeLocale('zh-CN')).toBe('zh')
     expect(normalizeLocale('ru-RU')).toBeNull()
   })
 

@@ -3,9 +3,11 @@ import uk from './uk.json'
 import cs from './cs.json'
 import es from './es.json'
 import zh from './zh.json'
+import zhHant from './zh-hant.json'
 import az from './az.json'
 import bg from './bg.json'
 import bn from './bn.json'
+import bs from './bs.json'
 import da from './da.json'
 import de from './de.json'
 import el from './el.json'
@@ -15,11 +17,13 @@ import fil from './fil.json'
 import fr from './fr.json'
 import ga from './ga.json'
 import hi from './hi.json'
+import he from './he.json'
 import hr from './hr.json'
 import hu from './hu.json'
 import hy from './hy.json'
 import id from './id.json'
 import it from './it.json'
+import is from './is.json'
 import ja from './ja.json'
 import ka from './ka.json'
 import kk from './kk.json'
@@ -29,6 +33,7 @@ import lo from './lo.json'
 import lt from './lt.json'
 import lv from './lv.json'
 import mn from './mn.json'
+import mk from './mk.json'
 import mr from './mr.json'
 import ms from './ms.json'
 import mt from './mt.json'
@@ -50,7 +55,7 @@ import tr from './tr.json'
 import uz from './uz.json'
 import vi from './vi.json'
 
-export const SUPPORTED_LOCALES = ['en', 'uk', 'cs', 'es', 'zh', 'az', 'bg', 'bn', 'da', 'de', 'el', 'et', 'fi', 'fil', 'fr', 'ga', 'hi', 'hr', 'hu', 'hy', 'id', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lo', 'lt', 'lv', 'mn', 'mr', 'ms', 'mt', 'my', 'ne', 'nl', 'pl', 'pt', 'ro', 'si', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uz', 'vi'] as const
+export const SUPPORTED_LOCALES = ['en', 'uk', 'cs', 'es', 'zh', 'zh-hant', 'az', 'bg', 'bn', 'bs', 'da', 'de', 'el', 'et', 'fi', 'fil', 'fr', 'ga', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lo', 'lt', 'lv', 'mk', 'mn', 'mr', 'ms', 'mt', 'my', 'ne', 'nl', 'pl', 'pt', 'ro', 'si', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uz', 'vi'] as const
 export const DEFAULT_LOCALE = 'en'
 export const LOCALE_STORAGE_KEY = 'steam-artwork-studio:locale'
 
@@ -62,9 +67,11 @@ export const localeLabels: Record<AppLocale, string> = {
   cs: '\u010ce\u0161tina',
   es: 'Espa\u00f1ol',
   zh: '\u7b80\u4f53\u4e2d\u6587',
+  'zh-hant': '繁體中文',
   az: 'Azərbaycanca',
   bg: 'Български',
   bn: 'বাংলা',
+  bs: 'Bosanski',
   da: 'Dansk',
   de: 'Deutsch',
   el: 'Ελληνικά',
@@ -73,11 +80,13 @@ export const localeLabels: Record<AppLocale, string> = {
   fil: 'Filipino',
   fr: 'Français',
   ga: 'Gaeilge',
+  he: 'עברית',
   hi: 'हिन्दी',
   hr: 'Hrvatski',
   hu: 'Magyar',
   hy: 'Հայերեն',
   id: 'Bahasa Indonesia',
+  is: 'Íslenska',
   it: 'Italiano',
   ja: '日本語',
   ka: 'ქართული',
@@ -87,6 +96,7 @@ export const localeLabels: Record<AppLocale, string> = {
   lo: 'ລາວ',
   lt: 'Lietuvių',
   lv: 'Latviešu',
+  mk: 'Македонски',
   mn: 'Монгол',
   mr: 'मराठी',
   ms: 'Bahasa Melayu',
@@ -117,9 +127,11 @@ export const localeEnglishNames: Record<AppLocale, string> = {
   cs: 'Czech',
   es: 'Spanish',
   zh: 'Chinese (Simplified)',
+  'zh-hant': 'Chinese (Traditional)',
   az: 'Azerbaijani',
   bg: 'Bulgarian',
   bn: 'Bengali',
+  bs: 'Bosnian',
   da: 'Danish',
   de: 'German',
   el: 'Greek',
@@ -128,11 +140,13 @@ export const localeEnglishNames: Record<AppLocale, string> = {
   fil: 'Filipino',
   fr: 'French',
   ga: 'Irish',
+  he: 'Hebrew',
   hi: 'Hindi',
   hr: 'Croatian',
   hu: 'Hungarian',
   hy: 'Armenian',
   id: 'Indonesian',
+  is: 'Icelandic',
   it: 'Italian',
   ja: 'Japanese',
   ka: 'Georgian',
@@ -142,6 +156,7 @@ export const localeEnglishNames: Record<AppLocale, string> = {
   lo: 'Lao',
   lt: 'Lithuanian',
   lv: 'Latvian',
+  mk: 'Macedonian',
   mn: 'Mongolian',
   mr: 'Marathi',
   ms: 'Malay',
@@ -171,9 +186,11 @@ export const messagesByLocale: Record<AppLocale, typeof en> = {
   cs,
   es,
   zh,
+  'zh-hant': zhHant,
   az,
   bg,
   bn,
+  bs,
   da,
   de,
   el,
@@ -182,11 +199,13 @@ export const messagesByLocale: Record<AppLocale, typeof en> = {
   fil,
   fr,
   ga,
+  he,
   hi,
   hr,
   hu,
   hy,
   id,
+  is,
   it,
   ja,
   ka,
@@ -196,6 +215,7 @@ export const messagesByLocale: Record<AppLocale, typeof en> = {
   lo,
   lt,
   lv,
+  mk,
   mn,
   mr,
   ms,
@@ -227,7 +247,11 @@ export function isAppLocale(value: string): value is AppLocale {
 }
 
 export function normalizeLocale(value: string): AppLocale | null {
-  const base = value.trim().toLowerCase().split('-')[0]
+  const parts = value.trim().toLowerCase().split('-')
+  if (parts[0] === 'zh' && (parts.includes('hant') || (!parts.includes('hans') && parts.some((part) => ['tw', 'hk', 'mo'].includes(part))))) {
+    return 'zh-hant'
+  }
+  const base = parts[0]
   return isAppLocale(base) ? base : null
 }
 

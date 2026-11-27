@@ -69,6 +69,7 @@ export function AppRoot() {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'he' ? 'rtl' : 'ltr'
   }, [locale])
 
   useEffect(() => {
