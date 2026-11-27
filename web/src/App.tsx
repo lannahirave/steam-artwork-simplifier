@@ -7,6 +7,7 @@ import {
 } from './agents/appAgents'
 import { TAB_DETAILS } from './appShellCatalog'
 import { OnboardingTour } from './components/OnboardingTour'
+import { TourInvite } from './components/TourInvite'
 import { RuntimeFailureDialog } from './components/RuntimeFailureDialog'
 import { ConvertPanel } from './components/panels/ConvertPanel'
 import { GuidesPanel } from './components/panels/GuidesPanel'
@@ -18,7 +19,7 @@ import { PatchToolsProvider } from './contexts/patchToolsContext'
 import { SteamHelpersProvider } from './contexts/steamHelpersContext'
 import { type AppLocale } from './i18n/messages'
 import { LanguagePicker } from './components/LanguagePicker'
-import { getStoredOnboardingComplete } from './onboardingStorage'
+import { getStoredOnboardingComplete, storeOnboardingComplete } from './onboardingStorage'
 import { hasUnseenChangelog, storeChangelogSeen } from './changelogStorage'
 import { ThemeIcon } from './components/ThemeIcon'
 import type { AppTheme } from './theme'
@@ -39,9 +40,9 @@ interface AppProps {
 function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
   const intl = useIntl()
   const [tab, setTab] = useState<TabKey>('convert')
-  const [showOnboarding, setShowOnboarding] = useState(
-    () => !getStoredOnboardingComplete(),
-  )
+  /** A first visit is offered the tour (a quiet note); it runs only when someone asks for it. */
+  const [tourInvited, setTourInvited] = useState(() => !getStoredOnboardingComplete())
+  const [showOnboarding, setShowOnboarding] = useState(false)
   const [onboardingRun, setOnboardingRun] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [changelogOpen, setChangelogOpen] = useState(false)
@@ -86,8 +87,14 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
 
   function reopenOnboarding(): void {
     setMenuOpen(false)
+    setTourInvited(false)
     setOnboardingRun((current) => current + 1)
     setShowOnboarding(true)
+  }
+
+  function dismissTourInvite(): void {
+    storeOnboardingComplete()
+    setTourInvited(false)
   }
 
   function openConvertWorkspace(): void {
@@ -124,7 +131,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
   )
 
   const tabPanels: Record<TabKey, ReactNode> = {
-    convert: <ConvertPanel onboardingTarget="convert" onOpenLibrary={openLibrary} sampleAvailable={showOnboarding} />,
+    convert: <ConvertPanel onboardingTarget="convert" onOpenLibrary={openLibrary} sampleAvailable={showOnboarding || tourInvited} />,
     library: <LibraryPanel onboardingTarget="library" />,
     patch: <PatchToolsPanel onboardingTarget="patch" />,
     steam: <SteamHelpersPanel onboardingTarget="steam" />,
@@ -234,6 +241,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
           onOpenChange={setShowOnboarding}
           onSelectTab={setTab}
         />
+        {tourInvited && <TourInvite onStart={reopenOnboarding} onDismiss={dismissTourInvite} />}
 
         <section className="hero">
           <div className="hero-copy">

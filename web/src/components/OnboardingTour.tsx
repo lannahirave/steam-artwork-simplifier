@@ -7,10 +7,9 @@ import { storeOnboardingComplete } from '../onboardingStorage'
 import { Button } from './ui/Button'
 
 /**
- * The tour opens on a welcome card (centred over the dimmed page, nothing highlighted or scrolled), so the
- * first thing a visitor sees is the page and an invitation, not a control lit up mid-scroll.
+ * The tour runs only when someone asks for it (the first-visit note, or Help), so it starts on its first step.
  *
- * After that it follows the job: choose a layout, add a clip, fit it in Edit source, then the tabs that come
+ * It follows the job: choose a layout, add a clip, fit it in Edit source, then the tabs that come
  * after a conversion. It stays on the Convert tab and points at real controls (`data-onboarding-target`).
  *
  * - `source` waits until a clip is loaded (a file or Use sample clip), then moves on by itself.
@@ -146,8 +145,6 @@ export function OnboardingTour(props: OnboardingTourProps) {
   const intl = useIntl()
   const { open, onOpenChange, onSelectTab } = props
   const [stepId, setStepId] = useState<StepId>('preset')
-  /** The welcome card comes before the steps; it is not counted as one of them. */
-  const [intro, setIntro] = useState(true)
   /** Read out by the live region when the step changes; empty on open, where focus does the job. */
   const [announcement, setAnnouncement] = useState('')
   const cardRef = useRef<HTMLElement | null>(null)
@@ -258,7 +255,7 @@ export function OnboardingTour(props: OnboardingTourProps) {
   useEffect(() => {
     const was = previous.current
     previous.current = { sourceReady, editorOpen }
-    if (!open || intro) {
+    if (!open) {
       return
     }
     if (stepId === 'source' && sourceReady && !was.sourceReady) {
@@ -274,7 +271,7 @@ export function OnboardingTour(props: OnboardingTourProps) {
     }
     // goTo only reads state that is listed here.
     // oxlint-disable-next-line react/exhaustive-deps
-  }, [open, intro, stepId, sourceReady, editorOpen])
+  }, [open, stepId, sourceReady, editorOpen])
 
   function restoreFocus(): void {
     const opener = openerRef.current
@@ -299,13 +296,6 @@ export function OnboardingTour(props: OnboardingTourProps) {
       revealTarget(next)
       next.focus({ preventScroll: true })
     }
-  }
-
-  function start(): void {
-    setIntro(false)
-    announce(steps[0].id)
-    // The card stays mounted, so keep keyboard focus on the primary button, now Next.
-    window.requestAnimationFrame(() => primaryRef.current?.focus({ preventScroll: true }))
   }
 
   function goNext(): void {
@@ -402,11 +392,6 @@ export function OnboardingTour(props: OnboardingTourProps) {
     }
 
     window.addEventListener('keydown', closeOnEscape)
-    if (intro) {
-      // Nothing is highlighted yet; the backdrop dims the page and the card sits in the middle.
-      if (spotlightRef.current) spotlightRef.current.style.opacity = '0'
-      return () => window.removeEventListener('keydown', closeOnEscape)
-    }
 
     const target = findTarget(step.target)
     if (target && docked && editorDialog) {
@@ -434,7 +419,7 @@ export function OnboardingTour(props: OnboardingTourProps) {
       window.removeEventListener('resize', position)
       window.removeEventListener('scroll', position, { capture: true })
     }
-  }, [open, intro, onOpenChange, step.target, cardAbove, docked, editorDialog, sourceReady])
+  }, [open, onOpenChange, step.target, cardAbove, docked, editorDialog, sourceReady])
 
   if (!open) {
     return null
@@ -446,36 +431,6 @@ export function OnboardingTour(props: OnboardingTourProps) {
   else if (waitingForSource) primaryLabel = 'onboarding.source.waiting'
   else if (step.id === 'edit' && canEdit) primaryLabel = 'onboarding.openEditor'
   else if (step.id === 'editor-actions') primaryLabel = 'onboarding.applyContinue'
-
-  if (intro) {
-    return (
-      <>
-        <div className="onboarding-backdrop" aria-hidden="true" />
-        <div ref={spotlightRef} className="onboarding-spotlight" aria-hidden="true" />
-        <aside
-          ref={cardRef}
-          className="onboarding-card is-welcome"
-          tabIndex={-1}
-          aria-label={intl.formatMessage({ id: 'onboarding.label' })}
-          aria-describedby={`${titleId} ${bodyId}`}
-        >
-          <h2 id={titleId}>{intl.formatMessage({ id: 'onboarding.welcome.title' })}</h2>
-          <p id={bodyId}>{intl.formatMessage({ id: 'onboarding.welcome.body' })}</p>
-          <div className="onboarding-actions">
-            <span className="onboarding-count">{intl.formatMessage({ id: 'onboarding.welcome.time' })}</span>
-            <div className="onboarding-buttons">
-              <Button size="medium" className="onboarding-secondary" onClick={close}>
-                {intl.formatMessage({ id: 'onboarding.skip' })}
-              </Button>
-              <Button ref={primaryRef} variant="primary" size="medium" onClick={start}>
-                {intl.formatMessage({ id: 'onboarding.welcome.start' })}
-              </Button>
-            </div>
-          </div>
-        </aside>
-      </>
-    )
-  }
 
   const layers = (
     <>

@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.52] - 2026-11-27
+
+### Changed
+- On your first visit the tour is now offered by a small note in the corner (**Take the tour**, or dismiss it) instead of opening over the page. The page stays usable, and **Help** still starts the tour any time.
+
 ## [1.2.51] - 2026-11-27
 
 ### Changed

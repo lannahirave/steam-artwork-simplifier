@@ -803,75 +803,89 @@ textarea {
 /* The welcome card opens the tour over a dimmed page with nothing highlighted yet, so the first view is
    the hero and one clear question, not a control lit up halfway down the form. Like the spotlight's dim,
    it lets clicks through, so the page stays usable. */
-.onboarding-backdrop {
+/* First-visit offer of the tour: a quiet note in the corner, never over the page or the workspace.
+   It sits where the feedback prompt would, one layer below it, since the two never matter at once. */
+.tour-invite {
   position: fixed;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-  background: rgb(0 0 0 / 0.34);
-  animation: onboarding-backdrop-in 240ms ease-out;
+  bottom: 1rem;
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: min(31rem, calc(100vw - 2rem));
+  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  border-radius: var(--radius-panel);
+  background: rgb(var(--surface-rgb) / 0.94);
+  color: var(--ink-soft);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  backdrop-filter: saturate(180%) blur(20px);
+  animation: tour-invite-in 360ms cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;
 }
 
-:root[data-theme='dark'] .onboarding-backdrop {
-  background: rgb(0 0 0 / 0.62);
-}
-
-.onboarding-card.is-welcome {
-  padding: 1.5rem;
-  animation: onboarding-welcome-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.onboarding-card.is-welcome h2 {
+.tour-invite p {
   margin: 0;
-  font-size: 1.85rem;
-  line-height: 1.05;
+  margin-inline-end: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
-.onboarding-card.is-welcome p {
-  margin: 0.75rem 0 1.5rem;
-  font-size: 1rem;
+.tour-invite .tour-invite-start {
+  flex: none;
+  color: var(--link);
+  white-space: nowrap;
 }
 
-.onboarding-card.is-welcome .onboarding-actions {
-  flex-wrap: wrap;
-  row-gap: 0.75rem;
+.tour-invite-close {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
 }
 
-.onboarding-card.is-welcome .onboarding-buttons {
-  margin-inline-start: auto;
+.tour-invite-close:hover {
+  color: var(--ink);
+  background: rgb(var(--ink-rgb) / 0.06);
 }
 
-@media (min-width: 821px) {
-  .onboarding-card.is-welcome {
-    /* Logical reset first, so in RTL it cannot undo the physical left below. */
-    inset-inline-end: auto;
-    /* Low and centred, below the hero's title and buttons, so the page still introduces itself. */
-    top: auto;
-    right: auto;
-    bottom: clamp(1.5rem, 5vh, 3rem);
-    left: 50%;
-    width: min(28rem, calc(100vw - 2rem));
-    transform: translateX(-50%);
+.tour-invite-close:focus-visible {
+  outline: 2px solid var(--apple-blue-light);
+  outline-offset: 1px;
+}
+
+@keyframes tour-invite-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
   }
 }
 
-@keyframes onboarding-welcome-in {
-  from {
-    opacity: 0;
-    translate: 0 0.75rem;
-    scale: 0.985;
+@media (max-width: 820px) {
+  .tour-invite {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
   }
-}
 
-@keyframes onboarding-backdrop-in {
-  from {
-    opacity: 0;
+  .tour-invite p {
+    flex: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .onboarding-backdrop,
-  .onboarding-card.is-welcome {
+  .tour-invite {
     animation: none;
   }
 }
