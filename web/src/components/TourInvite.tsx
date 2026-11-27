@@ -37,7 +37,7 @@ export function TourInvite({ onStart, onDismiss }: TourInviteProps) {
     // A polite status, so screen readers hear the offer without having focus moved to it.
     <div ref={ref} className="tour-invite" role="status">
       <p>{intl.formatMessage({ id: 'onboarding.invite.text' })}</p>
-      <Button variant="quiet" size="small" className="tour-invite-start" onClick={onStart}>
+      <Button variant="primary" size="small" className="tour-invite-start" onClick={onStart}>
         {intl.formatMessage({ id: 'onboarding.invite.start' })}
       </Button>
       <button
