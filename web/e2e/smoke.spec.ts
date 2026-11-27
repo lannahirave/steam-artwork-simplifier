@@ -132,7 +132,10 @@ for (const locale of ['en', 'uk', 'cs', 'es', 'zh'] as const) {
 test('language switch updates the locale route', async ({ page }) => {
   await markOnboardingComplete(page)
   await page.goto('/uk')
-  await page.locator('select.nav-language').selectOption('en')
+  await page.locator('.nav-language-trigger').click()
+  const languagePanel = page.locator('.nav-language-panel')
+  await languagePanel.getByRole('combobox').fill('engl')
+  await languagePanel.getByRole('option').filter({ has: page.locator('[lang="en"]') }).click()
   await expect(page).toHaveURL(/\/en$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('button', { name: 'Run Conversion' })).toBeVisible()
