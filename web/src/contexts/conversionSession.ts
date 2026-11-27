@@ -7,52 +7,38 @@ import {
   type SetStateAction,
 } from 'react'
 import { useIntl } from 'react-intl'
-import { applyPreset, getDefaultConfig, getDefaultWorkerCount } from '../lib/defaults'
 import { convertVideo, type ConversionProgress } from '../lib/conversion'
-import { estimateFpsForTargetKb, estimateGifKb } from '../lib/precheck'
-import type { ConversionArtifact, ConversionConfig, MemoryDebugSession } from '../lib/types'
+import type { ConversionConfig, MemoryDebugSession } from '../lib/types'
 import { createZip } from '../lib/zip'
-import { ConversionWorkerPool } from '../lib/conversionWorkerPool'
-import { isSupportedConversionSource } from '../lib/validation'
-import { applySourceEditToProbe, type SourceEdit } from '../lib/sourceEdit'
+import type { SourceEdit } from '../lib/sourceEdit'
 import { trackConversionComplete } from '../lib/trackConversion'
-import { computePresetTargetHeight, resolvePresetPlan } from '../lib/presetPlan'
+import { resolvePresetPlan } from '../lib/presetPlan'
 import type { PresetPlan } from '../lib/presetPlan'
 import { inspectBrowserSupport, type BrowserSupportReport } from '../lib/browserSupport'
-import { distributeEvenly } from '../lib/workshopRows'
 import { canPreviewOnProfile, profilePreviewUrl } from '../lib/profileHandoff'
-import {
-  buildLibraryEntry,
-  createLibraryId,
-  saveLibraryEntry,
-  type ConversionLayout,
-} from '../lib/artworkLibrary'
-import {
-  appendBrowserMemorySample,
-  appendMemoryDebugEvent,
-  createEmptyMemoryDebugSession,
-  createMemoryDebugEvent,
-  sampleBrowserMemory,
-} from '../lib/memoryDebug'
-import {
-  shouldShowLongMp4Memo,
-  shouldShowWorkshopMemoryMemo,
-  type SourceMediaMetadata,
-} from '../lib/sourceAdvisories'
+import type { ConversionLayout } from '../lib/artworkLibrary'
+import { shouldShowLongMp4Memo, type SourceMediaMetadata } from '../lib/sourceAdvisories'
+import { formatLogTime } from '../lib/logTime'
 import {
   cleanupArtifactViews,
   downloadBlob,
   formatElapsed,
-  getBaseProgress,
   getQualityReductionPercent,
-  getWorkerStageWeight,
-  parseWorkerStage,
   toArtifactViews,
   type ArtifactView,
 } from '../agents/appAgents'
 import type { MessageId } from '../i18n/messages'
 import { useFeedbackPrompt } from './useFeedbackPrompt'
 import type { FpsHeadroom } from '../lib/sizeStrategy'
+import { useConversionProgress } from './conversion/useConversionProgress'
+import { useConvertConfig } from './conversion/useConvertConfig'
+import { useFpsEstimate } from './conversion/useFpsEstimate'
+import { useLibrarySave, type LibrarySaveState } from './conversion/useLibrarySave'
+import { MEMORY_DEBUG_ENABLED, useMemoryDebugSession } from './conversion/useMemoryDebugSession'
+import { useSourceFile } from './conversion/useSourceFile'
+import { useWorkerPool } from './conversion/useWorkerPool'
+
+export type { LibrarySaveState } from './conversion/useLibrarySave'
 
 export interface ConvertState {
   config: ConversionConfig
@@ -82,12 +68,6 @@ export interface ConvertState {
   /** Set when the latest results left room for a higher FPS and the settings are unchanged. */
   fpsHeadroom: FpsHeadroom | null
 }
-
-export type LibrarySaveState =
-  | { status: 'idle' }
-  | { status: 'saving' }
-  | { status: 'saved'; id: string; evictedCount: number }
-  | { status: 'failed'; detail: string }
 
 export interface ConvertActions {
   setConfig: Dispatch<SetStateAction<ConversionConfig>>
@@ -176,47 +156,36 @@ export function getArtifactLayoutClassName(artifactViews: ArtifactView[]): {
   }
 }
 
+/**
+ * The Convert tab's session: settings, source, one conversion run at a time, and its results.
+ * Each concern lives in its own hook under `./conversion/`; this hook runs the lifecycle that ties
+ * them together (start, finish current, cancel, reset) and assembles the context value.
+ */
 export function useConversionSession(): ConvertContextValue {
   const intl = useIntl()
   const [browserSupport] = useState<BrowserSupportReport>(() => inspectBrowserSupport())
-  const [config, setConfig] = useState<ConversionConfig>(() => getDefaultConfig('workshop'))
-  const [sourceFile, setSourceFile] = useState<File | null>(null)
-  const [sourceEdit, setSourceEdit] = useState<SourceEdit | null>(null)
-  const [sourceMetadata, setSourceMetadata] = useState<SourceMediaMetadata | null>(null)
+  const settings = useConvertConfig()
+  const { config, setConfig, presetPlan } = settings
+  const source = useSourceFile()
+  const { sourceFile, sourceEdit, sourceMetadata } = source
+  const workerPool = useWorkerPool()
   const [busy, setBusy] = useState(false)
   const [finishingCurrent, setFinishingCurrent] = useState(false)
-  const [progress, setProgress] = useState<ConversionProgress[]>([])
+  const runProgress = useConversionProgress(busy)
   const [logs, setLogs] = useState<string[]>([])
   const [warnings, setWarnings] = useState<string[]>([])
   const [error, setError] = useState<string>('')
   const [artifactViews, setArtifactViews] = useState<ArtifactView[]>([])
-  const [progressPercent, setProgressPercent] = useState(0)
-  const [progressLabel, setProgressLabel] = useState('')
-  const [elapsedMs, setElapsedMs] = useState(0)
-  const [lastElapsedMs, setLastElapsedMs] = useState<number | null>(null)
   const [lastConversionSourceName, setLastConversionSourceName] = useState('')
   const [lastConversionLayout, setLastConversionLayout] = useState<ConversionLayout | null>(null)
   const [profilePreviewError, setProfilePreviewError] = useState('')
-  const [librarySave, setLibrarySave] = useState<LibrarySaveState>({ status: 'idle' })
-  const lastLibraryIdRef = useRef<string | null>(null)
-  const [estimatingFps, setEstimatingFps] = useState(false)
-  const [fpsEstimateInfo, setFpsEstimateInfo] = useState('')
+  const library = useLibrarySave()
+  const fpsEstimate = useFpsEstimate({ ensurePool: workerPool.ensurePool, setConfig, setError })
   const [headroomRun, setHeadroomRun] = useState<{ config: ConversionConfig; headroom: FpsHeadroom | null } | null>(null)
   const fpsHeadroom = headroomRun?.config === config ? headroomRun.headroom : null
-  const [memoryDebug, setMemoryDebug] = useState<MemoryDebugSession>(() => createEmptyMemoryDebugSession())
+  const memory = useMemoryDebugSession()
   const { open: feedbackPromptOpen, arm: armFeedbackPrompt, dismiss: dismissFeedbackPrompt } = useFeedbackPrompt()
-
-  const poolRef = useRef<ConversionWorkerPool | null>(null)
-  const totalJobsRef = useRef(1)
-  const workerWeightsRef = useRef<Record<number, number>>({})
-  const conversionStartMsRef = useRef<number | null>(null)
   const finishCurrentRequestedRef = useRef(false)
-
-  useEffect(() => {
-    return () => {
-      poolRef.current?.dispose()
-    }
-  }, [])
 
   useEffect(() => {
     return () => {
@@ -224,183 +193,41 @@ export function useConversionSession(): ConvertContextValue {
     }
   }, [artifactViews])
 
-  useEffect(() => {
-    if (!busy) {
-      return
-    }
-
-    const timer = window.setInterval(() => {
-      const startedAt = conversionStartMsRef.current
-      if (!startedAt) {
-        return
-      }
-      setElapsedMs(Date.now() - startedAt)
-    }, 200)
-
-    return () => {
-      window.clearInterval(timer)
-    }
-  }, [busy])
-
   const { isCompactStrip, resultsGridClassName } = getArtifactLayoutClassName(artifactViews)
-  const presetPlan = resolvePresetPlan(config)
-  const optimizationDisabled = config.disableOptimizations
-  const standardRetriesEffective = !optimizationDisabled && config.standardRetriesEnabled
-  const retryControlsDisabled = optimizationDisabled || !config.standardRetriesEnabled
-  const precheckEffective = !optimizationDisabled && config.precheckEnabled
-  const retryFpsEffective = standardRetriesEffective && config.retryAllowFpsDrop
-  const retryQualityEffective = standardRetriesEffective && config.retryAllowQualityDrop
-  const lossyEffective = !optimizationDisabled && config.lossyOversize
-  const showLongMp4Memo = shouldShowLongMp4Memo(sourceMetadata)
-  const showWorkshopMemoryMemo = shouldShowWorkshopMemoryMemo(config)
   const formatMessage = (id: MessageId, values?: Record<string, number | string>): string =>
     intl.formatMessage({ id }, values)
 
-  function readVideoDuration(file: File): Promise<number | null> {
-    if (!file.type.trim().toLowerCase().startsWith('video/') && !file.name.trim().toLowerCase().endsWith('.mp4')) {
-      return Promise.resolve(null)
-    }
-
-    return new Promise((resolve) => {
-      const video = document.createElement('video')
-      const url = URL.createObjectURL(file)
-      const cleanup = (): void => {
-        URL.revokeObjectURL(url)
-        video.removeAttribute('src')
-        video.load()
-      }
-      video.preload = 'metadata'
-      video.onloadedmetadata = () => {
-        const duration = Number.isFinite(video.duration) ? video.duration : null
-        cleanup()
-        resolve(duration)
-      }
-      video.onerror = () => {
-        cleanup()
-        resolve(null)
-      }
-      video.src = url
-    })
-  }
-
   function resetConvertState(): void {
-    setProgress([])
+    runProgress.reset()
     setLogs([])
     setWarnings([])
     setError('')
-    setFpsEstimateInfo('')
-    setProgressPercent(0)
-    setProgressLabel('')
-    setElapsedMs(0)
-    setLastElapsedMs(null)
-    workerWeightsRef.current = {}
-    conversionStartMsRef.current = null
+    fpsEstimate.clearInfo()
     finishCurrentRequestedRef.current = false
     setFinishingCurrent(false)
     cleanupArtifactViews(artifactViews)
     setArtifactViews([])
     setProfilePreviewError('')
-    setLibrarySave({ status: 'idle' })
-    lastLibraryIdRef.current = null
+    library.reset()
     setHeadroomRun(null)
-    setMemoryDebug(createEmptyMemoryDebugSession())
-  }
-
-  async function recordBrowserMemorySample(label: string): Promise<void> {
-    if (!import.meta.env.DEV) {
-      return
-    }
-    const sample = await sampleBrowserMemory(label)
-    setMemoryDebug((prev) => appendBrowserMemorySample(prev, sample))
-  }
-
-  function updateProgressView(entry: ConversionProgress): void {
-    setProgressLabel(`[${entry.time}] [${entry.stage}] ${entry.message}`)
-
-    const workerStage = parseWorkerStage(entry.stage)
-    if (workerStage) {
-      const nextWeight = getWorkerStageWeight(workerStage.stage)
-      const currentWeight = workerWeightsRef.current[workerStage.workerIndex] ?? 0
-      if (nextWeight > currentWeight) {
-        workerWeightsRef.current[workerStage.workerIndex] = nextWeight
-      }
-
-      const totalJobs = Math.max(1, totalJobsRef.current)
-      const sum = Object.values(workerWeightsRef.current).reduce((acc, value) => acc + value, 0)
-      const average = Math.min(1, sum / totalJobs)
-      const estimated = 30 + average * 66
-      setProgressPercent((prev) => Math.max(prev, Math.min(96, estimated)))
-      return
-    }
-
-    const base = getBaseProgress(entry.stage)
-    if (base > 0) {
-      setProgressPercent((prev) => Math.max(prev, base))
-    }
-  }
-
-  function ensurePool(workerCount: number): ConversionWorkerPool {
-    if (!poolRef.current) {
-      poolRef.current = new ConversionWorkerPool({ workerCount })
-      return poolRef.current
-    }
-
-    const existing = poolRef.current
-    if (existing.size === workerCount) {
-      return existing
-    }
-
-    existing.dispose()
-    poolRef.current = new ConversionWorkerPool({ workerCount })
-    return poolRef.current
-  }
-
-  function formatSessionLogTime(date = new Date()): string {
-    const hours = String(date.getHours()).padStart(2, '0')
-    const minutes = String(date.getMinutes()).padStart(2, '0')
-    const seconds = String(date.getSeconds()).padStart(2, '0')
-    const millis = String(date.getMilliseconds()).padStart(3, '0')
-    return `${hours}:${minutes}:${seconds}.${millis}`
+    memory.reset()
   }
 
   function failForUnsupportedBrowser(): void {
     resetConvertState()
-    const time = formatSessionLogTime()
+    const time = formatLogTime()
     const entries = browserSupport.diagnosticLog.map((message) => ({
       stage: 'browser-support',
       message,
       time,
     }))
-    setProgress(entries)
+    runProgress.showStartFailure(
+      entries,
+      formatMessage('convert.status.failed', { message: browserSupport.summary }),
+    )
     setLogs(entries.map((entry) => `[${entry.time}] [${entry.stage}] ${entry.message}`))
     setWarnings(browserSupport.reasons.map((reason) => `${reason.label}: ${reason.detail}`))
     setError(browserSupport.summary)
-    setProgressPercent(1)
-    setProgressLabel(formatMessage('convert.status.failed', { message: browserSupport.summary }))
-    setElapsedMs(0)
-    setLastElapsedMs(0)
-  }
-
-  /** Keeps every finished conversion in the Library (IndexedDB), including ones finished early. */
-  function saveToLibrary(
-    layout: ConversionLayout,
-    artifacts: ConversionArtifact[],
-    sourceName: string,
-    complete: boolean,
-  ): void {
-    const id = createLibraryId()
-    lastLibraryIdRef.current = id
-    setLibrarySave({ status: 'saving' })
-    void saveLibraryEntry(buildLibraryEntry(id, layout, artifacts, sourceName, complete))
-      .then(({ evictedCount }) => {
-        if (lastLibraryIdRef.current === id) setLibrarySave({ status: 'saved', id, evictedCount })
-      })
-      .catch((saveError: unknown) => {
-        if (lastLibraryIdRef.current !== id) return
-        lastLibraryIdRef.current = null
-        const detail = saveError instanceof Error ? saveError.message : String(saveError)
-        setLibrarySave({ status: 'failed', detail })
-      })
   }
 
   function convertAtSuggestedFps(): void {
@@ -437,32 +264,20 @@ export function useConversionSession(): ConvertContextValue {
     setLastConversionSourceName(conversionSourceName)
     setLastConversionLayout(conversionLayout)
 
-    totalJobsRef.current = plan.jobCount
-    workerWeightsRef.current = {}
     finishCurrentRequestedRef.current = false
     setFinishingCurrent(false)
     resetConvertState()
-    const startedAt = Date.now()
-    conversionStartMsRef.current = startedAt
+    const startedAt = runProgress.start(plan.jobCount, formatMessage('convert.status.starting'))
     setBusy(true)
-    setProgressPercent(2)
-    setProgressLabel(formatMessage('convert.status.starting'))
-    setElapsedMs(0)
-    setLastElapsedMs(null)
-    void recordBrowserMemorySample('conversion-start')
-    const memorySampleTimer = import.meta.env.DEV
-      ? window.setInterval(() => {
-          void recordBrowserMemorySample('conversion-interval')
-        }, 2000)
-      : undefined
+    const stopMemorySampling = memory.startSampling()
 
     try {
-      const pool = ensurePool(runtimeConfig.workerCount)
+      const pool = workerPool.ensurePool(runtimeConfig.workerCount)
       if (runtimeConfig.workerCount !== activeConfig.workerCount) {
         extraWarnings.push(
           formatMessage('convert.runtime.workerCountCapped', { count: runtimeConfig.workerCount }),
         )
-        setProgressLabel(
+        runProgress.setLabel(
           formatMessage('convert.status.startingWithWorkers', { count: runtimeConfig.workerCount }),
         )
       }
@@ -471,14 +286,9 @@ export function useConversionSession(): ConvertContextValue {
         runtimeConfig,
         pool,
         {
-          onProgress: (entry) => {
-            setProgress((prev) => [...prev.slice(-199), entry])
-            updateProgressView(entry)
-          },
-          onMemoryDebug: (entry) => {
-            setMemoryDebug((prev) => appendMemoryDebugEvent(prev, entry))
-          },
-          memoryDebugEnabled: import.meta.env.DEV,
+          onProgress: runProgress.append,
+          onMemoryDebug: memory.appendEvent,
+          memoryDebugEnabled: MEMORY_DEBUG_ENABLED,
           shouldFinishCurrent: () => finishCurrentRequestedRef.current,
           formatMessage,
         },
@@ -487,23 +297,11 @@ export function useConversionSession(): ConvertContextValue {
       setLogs(result.logs)
       setWarnings([...extraWarnings, ...result.warnings])
       const nextArtifactViews = toArtifactViews(result.artifacts)
-      if (import.meta.env.DEV) {
-        for (const item of nextArtifactViews) {
-          setMemoryDebug((prev) => appendMemoryDebugEvent(prev, createMemoryDebugEvent({
-            bucket: 'preview-object-url',
-            label: 'Preview object URL retaining output Blob',
-            bytes: item.artifact.blob.size,
-            kind: 'retained',
-            stage: 'preview',
-            retainedKey: `preview:${item.artifact.name}`,
-            detail: item.artifact.name,
-          }, 'main')))
-        }
-      }
+      memory.recordPreviewUrls(nextArtifactViews)
       setArtifactViews(nextArtifactViews)
       setHeadroomRun({ config: activeConfig, headroom: result.fpsHeadroom })
       if (result.artifacts.length > 0) {
-        saveToLibrary(
+        library.save(
           conversionLayout,
           result.artifacts,
           conversionSourceName,
@@ -511,31 +309,25 @@ export function useConversionSession(): ConvertContextValue {
         )
         trackConversionComplete()
       }
-      setProgressPercent(100)
       const totalMs = Date.now() - startedAt
-      setElapsedMs(totalMs)
-      setLastElapsedMs(totalMs)
-      setProgressLabel(
+      runProgress.complete(
+        totalMs,
         result.completionStatus === 'complete'
           ? formatMessage('convert.status.completeIn', { time: formatElapsed(totalMs) })
           : formatMessage('convert.status.finishedCurrentIn', { time: formatElapsed(totalMs) }),
       )
     } catch (conversionError) {
       const message = conversionError instanceof Error ? conversionError.message : String(conversionError)
-      const totalMs = Date.now() - startedAt
-      setElapsedMs(totalMs)
-      setLastElapsedMs(totalMs)
+      runProgress.stopClock(Date.now() - startedAt)
       setError(message)
-      setProgressLabel(formatMessage('convert.status.failed', { message }))
+      runProgress.setLabel(formatMessage('convert.status.failed', { message }))
     } finally {
-      if (memorySampleTimer !== undefined) {
-        window.clearInterval(memorySampleTimer)
-      }
-      void recordBrowserMemorySample('conversion-finished')
+      stopMemorySampling()
+      void memory.recordBrowserSample('conversion-finished')
       setBusy(false)
       setFinishingCurrent(false)
       finishCurrentRequestedRef.current = false
-      conversionStartMsRef.current = null
+      runProgress.clearStart()
     }
   }
 
@@ -545,24 +337,22 @@ export function useConversionSession(): ConvertContextValue {
     }
     finishCurrentRequestedRef.current = true
     setFinishingCurrent(true)
-    setProgressLabel(formatMessage('convert.status.finishingActiveWorkers'))
-    void poolRef.current?.finishCurrent()
+    runProgress.setLabel(formatMessage('convert.status.finishingActiveWorkers'))
+    workerPool.finishCurrent()
   }
 
   function cancelConversion(): void {
-    const startedAt = conversionStartMsRef.current
-    if (startedAt) {
-      const totalMs = Date.now() - startedAt
-      setElapsedMs(totalMs)
-      setLastElapsedMs(totalMs)
+    const elapsed = runProgress.elapsedSinceStart()
+    if (elapsed !== null) {
+      runProgress.stopClock(elapsed)
     }
     finishCurrentRequestedRef.current = false
-    poolRef.current?.cancelAll()
+    workerPool.cancelAll()
     setBusy(false)
     setFinishingCurrent(false)
     setError(formatMessage('convert.status.cancelled'))
-    setProgressLabel(formatMessage('convert.status.cancelled'))
-    conversionStartMsRef.current = null
+    runProgress.setLabel(formatMessage('convert.status.cancelled'))
+    runProgress.clearStart()
   }
 
   async function downloadZip(): Promise<void> {
@@ -589,9 +379,9 @@ export function useConversionSession(): ConvertContextValue {
     if (busy || !lastConversionLayout || !canPreviewOnProfile(lastConversionLayout, artifacts)) {
       return
     }
-    const id = lastLibraryIdRef.current
+    const id = library.savedId()
     if (!id) {
-      const detail = librarySave.status === 'failed' ? librarySave.detail : ''
+      const detail = library.librarySave.status === 'failed' ? library.librarySave.detail : ''
       setProfilePreviewError(formatMessage('convert.profilePreview.saveFailed', { detail }))
       return
     }
@@ -600,75 +390,18 @@ export function useConversionSession(): ConvertContextValue {
     window.open(profilePreviewUrl(id), '_blank', 'noopener,noreferrer')
   }
 
-  function updatePreset(nextPreset: ConversionConfig['preset']): void {
-    setConfig((prev) => {
-      const next = applyPreset(prev, nextPreset)
-      return {
-        ...next,
-        workerCount: getDefaultWorkerCount(resolvePresetPlan(next).jobCount),
-      }
-    })
-  }
-
-  function updateWorkshopParts(parts: number): void {
-    setConfig((prev) => ({
-      ...prev,
-      parts,
-      workerCount: getDefaultWorkerCount(parts * prev.workshopRows),
-    }))
-  }
-
-  function updateWorkshopRows(rows: ConversionConfig['workshopRows']): void {
-    setConfig((prev) => ({
-      ...prev,
-      workshopRows: rows,
-      workerCount: getDefaultWorkerCount(prev.parts * rows),
-    }))
-  }
-
   function handleSourceFileChange(event: ChangeEvent<HTMLInputElement>): void {
-    const file = event.target.files?.[0] ?? null
-    setSourceEdit(null)
-    if (!file) {
-      setSourceFile(null)
-      setSourceMetadata(null)
-      setFpsEstimateInfo('')
-      return
-    }
-
-    if (!isSupportedConversionSource(file)) {
-      setSourceFile(null)
-      setSourceMetadata(null)
-      setFpsEstimateInfo('')
+    const outcome = source.selectFromInput(event)
+    fpsEstimate.clearInfo()
+    if (outcome === 'unsupported') {
       setError(formatMessage('convert.error.unsupportedSource'))
-      event.target.value = ''
-      return
+    } else if (outcome === 'selected') {
+      setError('')
     }
-
-    setSourceFile(file)
-    setSourceMetadata({
-      durationSec: null,
-      sizeBytes: file.size,
-      mimeType: file.type,
-      name: file.name,
-    })
-    setFpsEstimateInfo('')
-    setError('')
-    void readVideoDuration(file).then((durationSec) => {
-      setSourceMetadata((current) => {
-        if (!current || current.name !== file.name || current.sizeBytes !== file.size) {
-          return current
-        }
-        return {
-          ...current,
-          durationSec,
-        }
-      })
-    })
   }
 
   async function estimateAndApplyFps(): Promise<void> {
-    if (!sourceFile || busy || estimatingFps) {
+    if (!sourceFile || busy || fpsEstimate.estimatingFps) {
       return
     }
 
@@ -677,87 +410,7 @@ export function useConversionSession(): ConvertContextValue {
       return
     }
 
-    setError('')
-    setFpsEstimateInfo('')
-    setEstimatingFps(true)
-    try {
-      const plan = resolvePresetPlan(config)
-      const pool = ensurePool(plan.effectiveWorkerCount)
-      const sourceBytes = new Uint8Array(await sourceFile.arrayBuffer())
-      const rawProbe = await pool.runTask('probe', {
-        fileName: sourceFile.name,
-        fileBytes: sourceBytes.slice(),
-      }, {
-        timeoutMs: 45_000,
-      })
-      const probe = applySourceEditToProbe(rawProbe, sourceEdit, false)
-
-      const perGifWidth = plan.sampleGifWidth
-      const totalTargetHeight = computePresetTargetHeight(config, probe.width, probe.height)
-      const targetHeight = plan.splitRows > 1
-        ? Math.max(...distributeEvenly(totalTargetHeight, plan.splitRows))
-        : totalTargetHeight
-      const duration = Math.max(0.1, probe.duration)
-      const estimateBppf = plan.estimateBppf
-
-      const estimatedFromTarget = estimateFpsForTargetKb(
-        perGifWidth,
-        targetHeight,
-        duration,
-        config.targetGifKb,
-        estimateBppf,
-      )
-      const estimatedFromMax = estimateFpsForTargetKb(
-        perGifWidth,
-        targetHeight,
-        duration,
-        config.maxGifKb,
-        estimateBppf,
-      )
-
-      const cappedByLimit = Math.max(1, Math.min(estimatedFromTarget, estimatedFromMax))
-      const sourceFpsCap = probe.fps > 0 ? Math.max(1, Math.floor(probe.fps)) : 60
-      const safetyLimitedFps = Math.max(1, Math.min(60, cappedByLimit))
-      const autoFps = Math.max(1, Math.min(sourceFpsCap, safetyLimitedFps))
-      const minWasReduced = config.minGifFps > autoFps
-      const estimatedSizeAtAuto = estimateGifKb(
-        perGifWidth,
-        targetHeight,
-        autoFps,
-        duration,
-        estimateBppf,
-      )
-
-      setConfig((prev) => ({
-        ...prev,
-        gifFps: autoFps,
-        minGifFps: Math.min(prev.minGifFps, autoFps),
-      }))
-
-      const sizeCapNote =
-        cappedByLimit !== estimatedFromTarget
-          ? ` Capped by max GIF limit (${config.maxGifKb}KB).`
-          : ''
-      const safetyCapNote = safetyLimitedFps < cappedByLimit ? ' Capped to 60 FPS safety limit.' : ''
-      const sourceCapNote =
-        probe.fps > 0 && autoFps === sourceFpsCap
-          ? ` Capped by source video FPS (${probe.fps.toFixed(2)}).`
-          : ''
-      const sourceLimitWarning =
-        probe.fps > 0 && cappedByLimit > sourceFpsCap
-          ? ' Source FPS is a hard upper bound; output size may still need optimization retries.'
-          : ''
-      const minNote = minWasReduced ? ' Min GIF FPS was lowered to match.' : ''
-      const bppfNote = ` Using estimate BPPF ${estimateBppf.toFixed(3)} (~${estimatedSizeAtAuto.toFixed(0)}KB).`
-      setFpsEstimateInfo(
-        `Auto-set GIF FPS to ${autoFps} using ${perGifWidth}x${targetHeight} @ ${duration.toFixed(2)}s for ~${config.targetGifKb}KB target.${sizeCapNote}${safetyCapNote}${sourceCapNote}${sourceLimitWarning}${minNote}${bppfNote}`,
-      )
-    } catch (estimateError) {
-      const message = estimateError instanceof Error ? estimateError.message : String(estimateError)
-      setError(message)
-    } finally {
-      setEstimatingFps(false)
-    }
+    await fpsEstimate.estimateAndApply(sourceFile, sourceEdit, config)
   }
 
   return {
@@ -768,28 +421,28 @@ export function useConversionSession(): ConvertContextValue {
       sourceMetadata,
       busy,
       finishingCurrent,
-      progress,
+      progress: runProgress.progress,
       logs,
       warnings,
       error,
       artifactViews,
-      progressPercent,
-      progressLabel,
-      elapsedMs,
-      lastElapsedMs,
-      estimatingFps,
-      fpsEstimateInfo,
-      memoryDebug,
+      progressPercent: runProgress.progressPercent,
+      progressLabel: runProgress.progressLabel,
+      elapsedMs: runProgress.elapsedMs,
+      lastElapsedMs: runProgress.lastElapsedMs,
+      estimatingFps: fpsEstimate.estimatingFps,
+      fpsEstimateInfo: fpsEstimate.fpsEstimateInfo,
+      memoryDebug: memory.memoryDebug,
       feedbackPromptOpen,
       profilePreviewError,
-      librarySave,
+      librarySave: library.librarySave,
       fpsHeadroom,
     },
     actions: {
       setConfig,
-      onUpdatePreset: updatePreset,
+      onUpdatePreset: settings.updatePreset,
       onSourceFileChange: handleSourceFileChange,
-      onSourceEditChange: setSourceEdit,
+      onSourceEditChange: source.setSourceEdit,
       onEstimateAndApplyFps: () => void estimateAndApplyFps(),
       onRunConversion: () => void runConversion(),
       onConvertAtSuggestedFps: convertAtSuggestedFps,
@@ -797,20 +450,14 @@ export function useConversionSession(): ConvertContextValue {
       onFinishCurrentConversion: finishCurrentConversion,
       onDownloadZip: () => void downloadZip(),
       onResetConvertState: resetConvertState,
-      onUpdateWorkshopParts: updateWorkshopParts,
-      onUpdateWorkshopRows: updateWorkshopRows,
+      onUpdateWorkshopParts: settings.updateWorkshopParts,
+      onUpdateWorkshopRows: settings.updateWorkshopRows,
       onDismissFeedbackPrompt: dismissFeedbackPrompt,
       onOpenProfilePreview: openProfilePreview,
     },
     meta: {
       convertDisabled: busy || !sourceFile,
-      optimizationDisabled,
-      standardRetriesEffective,
-      retryControlsDisabled,
-      precheckEffective,
-      retryFpsEffective,
-      retryQualityEffective,
-      lossyEffective,
+      ...settings.effective,
       isCompactStrip,
       resultsGridClassName,
       getQualityReductionPercent,
@@ -819,8 +466,8 @@ export function useConversionSession(): ConvertContextValue {
         armFeedbackPrompt()
       },
       presetPlan,
-      showLongMp4Memo,
-      showWorkshopMemoryMemo,
+      showLongMp4Memo: shouldShowLongMp4Memo(sourceMetadata),
+      showWorkshopMemoryMemo: settings.showWorkshopMemoryMemo,
       browserSupport,
       profilePreviewAvailable: !busy && canPreviewOnProfile(
         lastConversionLayout,
@@ -829,3 +476,4 @@ export function useConversionSession(): ConvertContextValue {
     },
   }
 }
+

@@ -281,3 +281,85 @@ describe('still image sources', () => {
     expect([...bytes]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x21])
   })
 })
+
+function singleOutputPool() {
+  const calls: { command: WorkerCommand; payload: Record<string, unknown> }[] = []
+  const pool = {
+    warmup: async () => undefined,
+    clearFrameCaches: async () => undefined,
+    runTask: async (command: WorkerCommand, payload: Record<string, unknown>) => {
+      if (command === 'probe') {
+        return { width: 1280, height: 720, duration: 2, fps: 30, startOffsetSec: 0 }
+      }
+      calls.push({ command, payload })
+      return {
+        name: 'clip.gif',
+        fileBytes: new Uint8Array([1, 2, 3]),
+        sizeKb: 1,
+        width: 630,
+        height: 300,
+        status: 'original',
+        finalFps: 15,
+        finalQuality: 100,
+      }
+    },
+  }
+  return { pool, calls }
+}
+
+describe('single-output presets', () => {
+  it('sends the featured width and a custom height to the featured worker', async () => {
+    const { pool, calls } = singleOutputPool()
+    const config = { ...getDefaultConfig('featured'), outputHeight: 400, heightFit: 'letterbox' as const }
+    const file = new File([new Uint8Array([1])], 'clip.mp4', { type: 'video/mp4' })
+
+    const result = await convertVideo({ file }, config, pool as never)
+
+    expect(calls.map((call) => call.command)).toEqual(['convertFeatured'])
+    expect(calls[0].payload).toMatchObject({
+      featuredWidth: config.featuredWidth,
+      outputHeight: 400,
+      heightFit: 'letterbox',
+      gifFps: config.gifFps,
+      enableQualityRecovery: true,
+    })
+    // Fixed-quality settings belong to split-part re-encodes only.
+    expect(calls[0].payload).not.toHaveProperty('fixedQuality')
+    expect(calls[0].payload).not.toHaveProperty('partIndex')
+    expect(result.artifacts).toHaveLength(1)
+    expect(result.expectedOutputs).toBe(1)
+  })
+
+  it('sends the guide size and never a custom height to the guide worker', async () => {
+    const { pool, calls } = singleOutputPool()
+    const config = { ...getDefaultConfig('guide'), outputHeight: 400 }
+    const file = new File([new Uint8Array([1])], 'clip.mp4', { type: 'video/mp4' })
+
+    await convertVideo({ file }, config, pool as never)
+
+    expect(calls.map((call) => call.command)).toEqual(['convertGuide'])
+    expect(calls[0].payload).toHaveProperty('guideSize')
+    expect(calls[0].payload).not.toHaveProperty('outputHeight')
+    expect(calls[0].payload).not.toHaveProperty('heightFit')
+    expect(calls[0].payload).not.toHaveProperty('featuredWidth')
+  })
+
+  it('reports each worker payload copy to the memory debugger under its preset', async () => {
+    const labels: string[] = []
+    for (const preset of ['featured', 'guide'] as const) {
+      const { pool } = singleOutputPool()
+      const file = new File([new Uint8Array([1])], 'clip.mp4', { type: 'video/mp4' })
+      await convertVideo({ file }, getDefaultConfig(preset), pool as never, {
+        memoryDebugEnabled: true,
+        onMemoryDebug: (event) => {
+          if (event.stage === 'convert') labels.push(`${event.label} (${event.detail})`)
+        },
+      })
+    }
+
+    expect(labels).toEqual([
+      'Source bytes copied into featured worker payload (featured output)',
+      'Source bytes copied into guide worker payload (guide output)',
+    ])
+  })
+})
