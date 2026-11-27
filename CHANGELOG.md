@@ -2,6 +2,16 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.50] - 2026-11-27
+
+### Changed
+- The Arabic translation now uses the same words as Steam in Arabic for the Workshop, profile showcases and the **Save and Continue** button.
+
+## [1.2.50] - 2026-11-27
+
+### Changed
+- The tour now opens with a short welcome card at the bottom of the page, with **Start the tour** and **Skip**, instead of jumping straight to the first control.
+
 ## [1.2.49] - 2026-11-27
 
 ### Fixed

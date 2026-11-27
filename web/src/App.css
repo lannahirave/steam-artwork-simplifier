@@ -800,6 +800,82 @@ textarea {
   margin-inline: 0 -0.6rem;
 }
 
+/* The welcome card opens the tour over a dimmed page with nothing highlighted yet, so the first view is
+   the hero and one clear question, not a control lit up halfway down the form. Like the spotlight's dim,
+   it lets clicks through, so the page stays usable. */
+.onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.34);
+  animation: onboarding-backdrop-in 240ms ease-out;
+}
+
+:root[data-theme='dark'] .onboarding-backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+
+.onboarding-card.is-welcome {
+  padding: 1.5rem;
+  animation: onboarding-welcome-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.onboarding-card.is-welcome h2 {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.05;
+}
+
+.onboarding-card.is-welcome p {
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1rem;
+}
+
+.onboarding-card.is-welcome .onboarding-actions {
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+}
+
+.onboarding-card.is-welcome .onboarding-buttons {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 821px) {
+  .onboarding-card.is-welcome {
+    /* Logical reset first, so in RTL it cannot undo the physical left below. */
+    inset-inline-end: auto;
+    /* Low and centred, below the hero's title and buttons, so the page still introduces itself. */
+    top: auto;
+    right: auto;
+    bottom: clamp(1.5rem, 5vh, 3rem);
+    left: 50%;
+    width: min(28rem, calc(100vw - 2rem));
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes onboarding-welcome-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    scale: 0.985;
+  }
+}
+
+@keyframes onboarding-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-backdrop,
+  .onboarding-card.is-welcome {
+    animation: none;
+  }
+}
+
 .config-group,
 .raw-mode-card,
 .warn-box,

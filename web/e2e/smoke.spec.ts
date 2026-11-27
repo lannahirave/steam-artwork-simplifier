@@ -232,13 +232,21 @@ test('runs onboarding once and allows reopening from help', async ({ page }) => 
   const convertTab = page.getByRole('button', { name: 'Convert', exact: true })
   const editor = page.locator('dialog.source-editor')
 
+  // A welcome card comes first: nothing highlighted, the page left at the top, no step count yet.
   await expect(guide).toBeVisible()
+  await expect(guide.getByRole('heading', { name: 'Turn a clip into Steam artwork' })).toBeVisible()
+  await expect(page.getByText('Step 1 of 10', { exact: true })).toHaveCount(0)
+  await expect(page.locator('.onboarding-spotlight')).toHaveCSS('opacity', '0')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  // Focus starts in the card, so keyboard and screen reader users land on the tour.
+  await expect(guide).toBeFocused()
+
+  await guide.getByRole('button', { name: 'Start the tour' }).click()
   await expect(page.getByText('Step 1 of 10', { exact: true })).toBeVisible()
   await expect(guide.getByRole('heading', { name: 'Choose where it goes' })).toBeVisible()
   await expect(guide.getByRole('button', { name: 'Back' })).toHaveCount(0)
   await expectSpotlightOn(page, 'preset')
-  // Focus starts in the card, so keyboard and screen reader users land on the tour.
-  await expect(guide).toBeFocused()
+  await expect(guide.getByRole('button', { name: 'Next' })).toBeFocused()
 
   // Add your clip waits for a clip; Use sample clip is offered while the tour runs.
   await guide.getByRole('button', { name: 'Next' }).click()
@@ -305,7 +313,7 @@ test('runs onboarding once and allows reopening from help', async ({ page }) => 
   await page.getByRole('button', { name: 'Library', exact: true }).click()
   await page.getByRole('button', { name: 'Help', exact: true }).click()
   await expect(guide).toBeVisible()
-  await expect(page.getByText('Step 1 of 10', { exact: true })).toBeVisible()
+  await expect(guide.getByRole('heading', { name: 'Turn a clip into Steam artwork' })).toBeVisible()
   await expect(convertTab).toHaveAttribute('aria-pressed', 'true')
   await guide.getByRole('button', { name: 'Skip' }).click()
   await expect(guide).toBeHidden()
@@ -326,6 +334,7 @@ test('the tour follows the user in and out of Edit source', async ({ page }) => 
   await page.goto('/')
   const guide = page.getByLabel('Onboarding guide')
   const editor = page.locator('dialog.source-editor')
+  await guide.getByRole('button', { name: 'Start the tour' }).click()
   await guide.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Use sample clip' }).click()
   await expect(guide.getByRole('heading', { name: 'Make it fit' })).toBeVisible()
@@ -360,6 +369,7 @@ test('offers the sample clip only during the tour', async ({ page }) => {
   await expect(sampleButton).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Help', exact: true }).click()
+  await page.getByLabel('Onboarding guide').getByRole('button', { name: 'Start the tour' }).click()
   await page.getByLabel('Onboarding guide').getByRole('button', { name: 'Next' }).click()
   await sampleButton.click()
 
