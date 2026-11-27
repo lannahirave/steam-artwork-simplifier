@@ -98,14 +98,15 @@ export default function ChangelogDialog({ onClose }: { onClose: () => void }) {
               </div>
               <div className="changelog-body">
                 {release.summary && (
-                  <p className="changelog-summary">
+                  <p className="changelog-summary" dir="auto">
                     <Inline text={release.summary} />
                   </p>
                 )}
                 {release.groups.map((group) => (
                   <section key={group.kind} className="changelog-group">
                     <h4>{intl.formatMessage({ id: GROUP_LABELS[group.kind] })}</h4>
-                    <ul>
+                    {/* Entries are written in English only; dir="auto" keeps them left-to-right in RTL locales. */}
+                    <ul dir="auto">
                       {group.items.map((item, index) => (
                         <li key={index}>
                           <Inline text={item} />

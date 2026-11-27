@@ -284,7 +284,7 @@ textarea {
 .nav-language-panel {
   position: absolute;
   top: calc(100% + 0.6rem);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 60;
   width: 19rem;
   padding: 0.5rem;
@@ -381,10 +381,10 @@ textarea {
 }
 
 .nav-language-english {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--ink-muted);
   font-size: 0.8rem;
-  text-align: right;
+  text-align: end;
 }
 
 .nav-language-empty {
@@ -551,7 +551,7 @@ textarea {
 .onboarding-card {
   position: fixed;
   top: 4.25rem;
-  right: max(1rem, calc((100vw - var(--content-width)) / 2));
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
   z-index: 30;
   width: min(23rem, calc(100vw - 2rem));
   padding: 1rem;
@@ -603,7 +603,7 @@ textarea {
 .feedback-prompt {
   position: fixed;
   bottom: 1rem;
-  right: max(1rem, calc((100vw - var(--content-width)) / 2));
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
   z-index: 28;
   width: min(21rem, calc(100vw - 2rem));
   padding: 0.9rem 1rem 1rem;
@@ -703,7 +703,7 @@ textarea {
 .feedback-prompt-reasons button {
   width: 100%;
   justify-content: flex-start;
-  text-align: left;
+  text-align: start;
 }
 
 .onboarding-spotlight {
@@ -796,7 +796,8 @@ textarea {
 
 .onboarding-skip {
   flex: none;
-  margin: -0.6rem -0.6rem 0 0;
+  margin-block: -0.6rem 0;
+  margin-inline: 0 -0.6rem;
 }
 
 .config-group,
@@ -873,14 +874,14 @@ textarea {
 
 .spotlight-list li {
   position: relative;
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
   line-height: 1.47;
 }
 
 .spotlight-list li::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.62rem;
   width: 0.34rem;
   height: 0.34rem;
@@ -928,7 +929,7 @@ textarea {
 .panel-blocking {
   margin: clamp(4rem, 10vw, 7rem) auto 2rem;
   width: min(900px, 100%);
-  text-align: left;
+  text-align: start;
 }
 
 .panel-blocking code {
@@ -982,7 +983,7 @@ textarea {
 .advanced-options-heading {
   display: grid;
   gap: 0.15rem;
-  margin-right: auto;
+  margin-inline-end: auto;
 
 }
 
@@ -1000,7 +1001,7 @@ textarea {
   color: var(--ink-muted);
   font-size: 0.82rem;
   font-weight: 600;
-  text-align: right;
+  text-align: end;
 }
 
 .advanced-options-groups {
@@ -1185,7 +1186,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .cut-preview-edited {
@@ -1306,13 +1307,13 @@ textarea {
 /* Unseen changes: a small blue light after the Changelog label that slowly gives off a ring. It sits
    outside the label so the hover underline stays under the word. */
 .nav-changelog {
-  margin-right: 0.7rem;
+  margin-inline-end: 0.7rem;
 }
 
 .nav-changelog-dot {
   position: absolute;
   top: 50%;
-  right: -0.7rem;
+  inset-inline-end: -0.7rem;
   width: 0.4rem;
   height: 0.4rem;
   margin-top: -0.2rem;
@@ -1397,7 +1398,8 @@ textarea {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 1.25rem 1rem 1.5rem;
+  padding-block: 1.25rem 1rem;
+  padding-inline: 1.5rem 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1453,7 +1455,7 @@ textarea {
   justify-items: end;
   gap: 0.2rem;
   padding-top: 0.05rem;
-  text-align: right;
+  text-align: end;
 }
 
 .changelog-when h3 {
@@ -1482,23 +1484,24 @@ textarea {
   white-space: nowrap;
 }
 
-/* The rail is the body's left edge; each release's dot sits level with its version number. */
+/* The rail is the body's inline-start edge; each release's dot sits level with its version number. */
 .changelog-body {
   position: relative;
-  padding: 0 0 1.75rem 1.5rem;
-  border-left: 1px solid var(--line-strong, var(--line));
+  padding-block: 0 1.75rem;
+  padding-inline: 1.5rem 0;
+  border-inline-start: 1px solid var(--line-strong, var(--line));
 }
 
 .changelog-release:last-child .changelog-body {
   padding-bottom: 0;
-  border-left-color: transparent;
+  border-inline-start-color: transparent;
 }
 
 .changelog-body::before {
   content: '';
   position: absolute;
   top: 0.35rem;
-  left: -0.3rem;
+  inset-inline-start: -0.3rem;
   width: 0.6rem;
   height: 0.6rem;
   border: 1px solid rgb(var(--ink-rgb) / 0.4);
@@ -1534,7 +1537,7 @@ textarea {
   display: grid;
   gap: 0.35rem;
   margin: 0;
-  padding-left: 1.1rem;
+  padding-inline-start: 1.1rem;
   max-width: 62ch;
   font-size: 0.92rem;
   line-height: 1.5;
@@ -1567,11 +1570,13 @@ textarea {
   }
 
   .changelog-head {
-    padding: 1rem 0.75rem 0.85rem 1.1rem;
+    padding-block: 1rem 0.85rem;
+    padding-inline: 1.1rem 0.75rem;
   }
 
   .changelog-timeline {
-    padding: 1.25rem 1rem 1.5rem 1.4rem;
+    padding-block: 1.25rem 1.5rem;
+    padding-inline: 1.4rem 1rem;
   }
 
   .changelog-release {
@@ -1583,9 +1588,10 @@ textarea {
     justify-content: start;
     align-items: baseline;
     gap: 0.6rem;
-    padding: 0 0 0.6rem 1.25rem;
-    border-left: 1px solid var(--line-strong, var(--line));
-    text-align: left;
+    padding-block: 0 0.6rem;
+    padding-inline: 1.25rem 0;
+    border-inline-start: 1px solid var(--line-strong, var(--line));
+    text-align: start;
   }
 
   .changelog-current {
@@ -1593,7 +1599,7 @@ textarea {
   }
 
   .changelog-body {
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
   }
 
   .changelog-when {
@@ -1608,7 +1614,7 @@ textarea {
     content: '';
     position: absolute;
     top: 0.4rem;
-    left: -0.3rem;
+    inset-inline-start: -0.3rem;
     width: 0.6rem;
     height: 0.6rem;
     border: 1px solid rgb(var(--ink-rgb) / 0.4);
@@ -1891,7 +1897,7 @@ select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  padding-right: 2.7rem;
+  padding-inline-end: 2.7rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2366666c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
@@ -1935,7 +1941,7 @@ input[type='file']::file-selector-button {
   color: var(--ink);
   border-radius: var(--radius-pill);
   padding: 0.45rem 0.9rem;
-  margin-right: 0.7rem;
+  margin-inline-end: 0.7rem;
   font-size: 1rem;
   cursor: pointer;
 }
@@ -1944,7 +1950,7 @@ input[type='file']::file-selector-button {
 @media (max-width: 480px) {
   input[type='file']::file-selector-button {
     padding: 0.45rem 0.75rem;
-    margin-right: 0.5rem;
+    margin-inline-end: 0.5rem;
     font-size: 0.9rem;
   }
 }
@@ -2333,7 +2339,7 @@ input[type='file']::file-selector-button {
 }
 
 .warn-box ul {
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   color: var(--warning);
 }
 
@@ -2390,7 +2396,7 @@ input[type='file']::file-selector-button {
 .memory-debug-panel > summary span:first-child {
   display: grid;
   gap: 0.15rem;
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 .memory-debug-panel strong,
@@ -2406,7 +2412,7 @@ input[type='file']::file-selector-button {
 }
 
 .memory-debug-summary {
-  text-align: right;
+  text-align: end;
 }
 
 .memory-debug-grid {
@@ -2467,7 +2473,7 @@ input[type='file']::file-selector-button {
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 0.92rem;
-  text-align: right;
+  text-align: end;
 }
 
 .memory-debug-note {
@@ -2490,7 +2496,7 @@ input[type='file']::file-selector-button {
 .memory-debug-table td {
   padding: 0.45rem 0.5rem;
   border-bottom: 1px solid rgb(var(--ink-rgb) / 0.08);
-  text-align: right;
+  text-align: end;
   vertical-align: top;
 }
 
@@ -2498,7 +2504,7 @@ input[type='file']::file-selector-button {
 .memory-debug-table td:first-child,
 .memory-debug-table th:nth-child(2),
 .memory-debug-table td:nth-child(2) {
-  text-align: left;
+  text-align: start;
 }
 
 .memory-debug-worker-list {
@@ -2512,12 +2518,12 @@ input[type='file']::file-selector-button {
 }
 
 .memory-debug-worker strong {
-  text-align: right;
+  text-align: end;
 }
 
 .memory-debug-worker small {
   grid-column: 1 / -1;
-  text-align: right;
+  text-align: end;
 }
 
 .memory-debug-timeline {
@@ -2550,7 +2556,7 @@ input[type='file']::file-selector-button {
 }
 
 .memory-debug-timeline li > strong {
-  text-align: right;
+  text-align: end;
 }
 
 .memory-debug-timeline li > em {
@@ -2802,7 +2808,7 @@ input[type='file']::file-selector-button {
 
 .guide-steps {
   margin: 0;
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   display: grid;
   gap: 0.42rem;
   font-size: 0.96rem;
@@ -2888,8 +2894,9 @@ input[type='file']::file-selector-button {
     gap: 0.55rem;
     flex: none;
     min-height: 44px;
-    margin-right: -0.35rem;
-    padding: 0 0.35rem 0 0.75rem;
+    margin-inline-end: -0.35rem;
+    padding-block: 0;
+    padding-inline: 0.75rem 0.35rem;
     border: 0;
     border-radius: var(--radius-pill);
     background: transparent;
@@ -2941,7 +2948,7 @@ input[type='file']::file-selector-button {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 0;
     font-size: 1.06rem;
-    text-align: left;
+    text-align: start;
   }
 
   .global-nav-link::after {
@@ -2968,7 +2975,7 @@ input[type='file']::file-selector-button {
   }
 
   .nav-language-chevron {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   /* Inside the folded menu the list opens in place instead of floating. */
@@ -2980,7 +2987,7 @@ input[type='file']::file-selector-button {
 
   .global-nav-actions .nav-version {
     order: 1;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .nav-help,
@@ -3080,7 +3087,7 @@ input[type='file']::file-selector-button {
   }
 
   .memory-debug-summary {
-    text-align: left;
+    text-align: start;
   }
 
   .memory-debug-grid,
@@ -3094,7 +3101,7 @@ input[type='file']::file-selector-button {
   }
 
   .memory-debug-timeline li > strong {
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -3250,7 +3257,7 @@ input[type='file']::file-selector-button {
 
 .steam-run-steps {
   margin: 0.9rem 0 0;
-  padding-left: 1.4rem;
+  padding-inline-start: 1.4rem;
   display: grid;
   gap: 0.65rem;
   color: var(--ink-soft);
@@ -3431,13 +3438,13 @@ input[type='file']::file-selector-button {
 
 .steam-script-steps li {
   position: relative;
-  padding-left: 1.05rem;
+  padding-inline-start: 1.05rem;
 }
 
 .steam-script-steps li::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.66em;
   width: 0.32rem;
   height: 0.32rem;
@@ -3578,7 +3585,7 @@ input[type='file']::file-selector-button {
 }
 
 .steam-settings legend {
-  float: left;
+  float: inline-start;
   width: 100%;
   margin: 0 0 0.1rem;
   padding: 0;
@@ -3967,4 +3974,43 @@ button.inline-link:not(:disabled):hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* Right-to-left locales (Arabic, Hebrew). Most layout above uses logical properties and flips
+   on its own; these cover what cannot. Code, scripts, file names and media stay left-to-right. */
+[dir='rtl'] code,
+[dir='rtl'] kbd,
+[dir='rtl'] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir='rtl'] pre {
+  text-align: left;
+}
+
+[dir='rtl'] .cut-preview-stage,
+[dir='rtl'] .source-editor-canvas,
+[dir='rtl'] .source-editor-playback input[type='range'] {
+  direction: ltr;
+}
+
+[dir='rtl'] select {
+  background-position: left 0.9rem center;
+}
+
+[dir='rtl'] .switch-control input:checked + .switch-track .switch-thumb {
+  transform: translateX(-1.25rem);
+}
+
+[dir='rtl'] .progress-fill {
+  background: linear-gradient(270deg, var(--apple-blue), #56a8ff);
+}
+
+[dir='rtl'] .steam-script-code > summary::before {
+  transform: rotate(135deg);
+}
+
+[dir='rtl'] .steam-script-code[open] > summary::before {
+  transform: rotate(45deg) translate(-0.1rem, -0.1rem);
 }

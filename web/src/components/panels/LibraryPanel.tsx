@@ -80,6 +80,7 @@ function LibraryNotes({ entry }: { entry: LibraryEntry }) {
       <label htmlFor={fieldId}>{intl.formatMessage({ id: 'library.notes.label' })}</label>
       <textarea
         id={fieldId}
+        dir="auto"
         value={draft}
         rows={2}
         maxLength={LIBRARY_NOTES_MAX_LENGTH}

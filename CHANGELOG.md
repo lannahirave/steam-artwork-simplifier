@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.49] - 2026-11-27
+
+### Fixed
+- In Arabic and Hebrew the whole layout now reads right to left: menus, lists, switches, the changelog and dialogs are mirrored, while code, scripts and the clip preview stay left to right.
+
 ## [1.2.48] - 2026-11-27
 
 ### Added
