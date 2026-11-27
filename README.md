@@ -1,12 +1,12 @@
-# Steam Artwork Toolkit
+# Steam Artwork Studio
 
 Create Steam-ready animated artwork from local videos and images - directly in your browser.
 
-Steam Artwork Toolkit turns source media into correctly sized GIFs for Steam Workshop, Artwork, Featured, and Guide showcases. Choose a preset, set a size budget, run the conversion, preview the result, and download ready-to-upload files.
+Steam Artwork Studio turns source media into correctly sized GIFs for Steam Workshop, Artwork, Featured, and Guide showcases. Choose a preset, set a size budget, run the conversion, preview the result, and download ready-to-upload files.
 
 > **Browser-first and local by design:** source media is processed in the browser with WebAssembly and Web Workers. The application does not require a conversion server.
 
-[![Steam Artwork Toolkit converter](docs/assets/steam-artwork-toolkit-hero.png)](https://artworkstudio.lannahirave.com)
+[![Steam Artwork Studio converter](docs/assets/steam-artwork-studio-hero.png)](https://artworkstudio.lannahirave.com)
 
 
 ## Why use it?

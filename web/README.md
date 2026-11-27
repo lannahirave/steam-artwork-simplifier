@@ -1,4 +1,4 @@
-# Steam Artwork Toolkit Web
+# Steam Artwork Studio Web
 
 Browser-only Steam artwork converter built with React 19 + TypeScript + Vite + ffmpeg.wasm + gifski.wasm.
 

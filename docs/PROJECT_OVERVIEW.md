@@ -1,4 +1,4 @@
-# Steam Artwork Toolkit: Project Overview
+# Steam Artwork Studio: Project Overview
 
 ## Goal
 
