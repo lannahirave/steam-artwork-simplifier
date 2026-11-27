@@ -5,135 +5,20 @@ import type { TabKey } from '../agents/appAgents'
 import type { MessageId } from '../i18n/messages'
 import { storeOnboardingComplete } from '../onboardingStorage'
 import { Button } from './ui/Button'
-
-/**
- * The tour runs only when someone asks for it (the first-visit note, or Help), so it starts on its first step.
- *
- * It follows the job: choose a layout, add a clip, fit it in Edit source, then the tabs that come
- * after a conversion. It stays on the Convert tab and points at real controls (`data-onboarding-target`).
- *
- * - `source` waits until a clip is loaded (a file or Use sample clip), then moves on by itself.
- * - `edit` waits for Edit source to open, and its primary button opens it.
- * - `editor` steps run inside the Edit source dialog. Closing the dialog moves on to the tabs.
- */
-type StepId =
-  | 'preset'
-  | 'source'
-  | 'edit'
-  | 'editor-crop'
-  | 'editor-trim'
-  | 'editor-actions'
-  | 'library'
-  | 'patch'
-  | 'steam'
-  | 'guides'
-
-interface TourStep {
-  id: StepId
-  target: string
-  title: MessageId
-  body: MessageId
-  /** Shown inside the Edit source dialog. */
-  inEditor?: boolean
-}
-
-const STEPS: TourStep[] = [
-  { id: 'preset', target: 'preset', title: 'onboarding.preset.title', body: 'onboarding.preset.body' },
-  { id: 'source', target: 'source', title: 'onboarding.source.title', body: 'onboarding.source.body' },
-  { id: 'edit', target: 'source-preview', title: 'onboarding.sourceReady.title', body: 'onboarding.sourceReady.body' },
-  {
-    id: 'editor-crop',
-    target: 'editor-crop',
-    title: 'onboarding.editorCrop.title',
-    body: 'onboarding.editorCrop.body',
-    inEditor: true,
-  },
-  {
-    id: 'editor-trim',
-    target: 'editor-trim',
-    title: 'onboarding.editorTrim.title',
-    body: 'onboarding.editorTrim.body',
-    inEditor: true,
-  },
-  {
-    id: 'editor-actions',
-    target: 'editor-actions',
-    title: 'onboarding.editorActions.title',
-    body: 'onboarding.editorActions.body',
-    inEditor: true,
-  },
-  { id: 'library', target: 'nav-library', title: 'onboarding.preview.title', body: 'onboarding.preview.body' },
-  { id: 'patch', target: 'nav-patch', title: 'onboarding.patch.title', body: 'onboarding.patch.body' },
-  { id: 'steam', target: 'nav-steam', title: 'onboarding.upload.title', body: 'onboarding.upload.body' },
-  { id: 'guides', target: 'nav-guides', title: 'onboarding.guides.title', body: 'onboarding.guides.body' },
-]
-
-const FIRST_TAB_STEP: StepId = 'library'
-
-/** Space kept between the highlighted control and the card, and around the highlight. */
-const CARD_GAP = 12
-const SPOTLIGHT_PADDING = 8
-/** At or below this width the card is pinned to the bottom of the screen by CSS. */
-const MOBILE_BREAKPOINT = 820
-
-function queryTarget(name: string): HTMLElement | null {
-  return document.querySelector<HTMLElement>(`[data-onboarding-target="${name}"]`)
-}
-
-/** On narrow screens the header tabs are folded into the menu, so their steps point at its button. */
-function findTarget(name: string): HTMLElement | null {
-  const target = queryTarget(name)
-  if (target && target.getClientRects().length === 0 && name.startsWith('nav-')) {
-    return queryTarget('nav-menu') ?? target
-  }
-  return target
-}
-
-function openEditorDialog(): HTMLDialogElement | null {
-  return document.querySelector<HTMLDialogElement>('dialog.source-editor[open]')
-}
-
-function clickAction(name: string): void {
-  openEditorDialog()?.querySelector<HTMLButtonElement>(`[data-onboarding-action="${name}"]`)?.click()
-}
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-}
-
-/** Bottom edge of the sticky header, measured so the tour never parks a control underneath it. */
-function headerBottom(): number {
-  return document.querySelector('.global-nav')?.getBoundingClientRect().bottom ?? 0
-}
-
-/** Brings a step's control into view. Header buttons stay put vertically; form fields scroll. */
-function revealTarget(target: HTMLElement, roomAbove = 0): void {
-  const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth'
-  if (target.closest('.global-nav')) {
-    // The header is sticky; on narrow screens its tab row scrolls sideways.
-    target.scrollIntoView({ behavior, block: 'nearest', inline: 'center' })
-    return
-  }
-
-  const rect = target.getBoundingClientRect()
-  const top = headerBottom()
-  // On phones the card covers the bottom of the screen, so place the control just below the header.
-  const lead =
-    window.innerWidth <= MOBILE_BREAKPOINT
-      ? 16
-      : Math.max(24, roomAbove, (window.innerHeight - top) * 0.2)
-  window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - top - lead), behavior })
-}
-
-/**
- * Inside Edit source the card is docked to the bottom of the dialog (CSS, sticky), so the control is
- * scrolled up to the top of the dialog, clear of the card.
- */
-function revealInEditor(dialog: HTMLDialogElement, target: HTMLElement): void {
-  const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth'
-  const offset = target.getBoundingClientRect().top - dialog.getBoundingClientRect().top
-  dialog.scrollTo({ top: Math.max(0, dialog.scrollTop + offset - CARD_GAP - SPOTLIGHT_PADDING), behavior })
-}
+import {
+  CARD_GAP,
+  MOBILE_BREAKPOINT,
+  SPOTLIGHT_PADDING,
+  clickAction,
+  findTarget,
+  headerBottom,
+  openEditorDialog,
+  prefersReducedMotion,
+  queryTarget,
+  revealInEditor,
+  revealTarget,
+} from './onboardingDom'
+import { FIRST_TAB_STEP, STEPS, type StepId } from './onboardingSteps'
 
 interface OnboardingTourProps {
   open: boolean

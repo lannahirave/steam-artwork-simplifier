@@ -1,18 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useIntl } from 'react-intl'
 import { computeCutLayout } from '../lib/cutPreview'
-import {
-  MIN_TRIM_SEC,
-  centeredCropForAspect,
-  dragCrop,
-  normalizeCrop,
-  normalizeTrim,
-  type CropDragEdges,
-  type CropRect,
-  type SourceEdit,
-} from '../lib/sourceEdit'
+import { MIN_TRIM_SEC, normalizeCrop, normalizeTrim, type CropRect, type SourceEdit } from '../lib/sourceEdit'
 import type { ConversionConfig } from '../lib/types'
 import { Button } from './ui/Button'
+import { ASPECT_RATIOS, HANDLES, MOVE_EDGES, useCropDrag, type AspectOption } from './useCropDrag'
 
 interface SourceEditorProps {
   sourceUrl: string
@@ -23,36 +15,6 @@ interface SourceEditorProps {
   edit: SourceEdit | null
   onApply: (edit: SourceEdit | null) => void
   onClose: () => void
-}
-
-type AspectOption = 'free' | '1:1' | '4:3' | '16:9' | '9:16'
-
-const ASPECT_RATIOS: Record<Exclude<AspectOption, 'free'>, number> = {
-  '1:1': 1,
-  '4:3': 4 / 3,
-  '16:9': 16 / 9,
-  '9:16': 9 / 16,
-}
-
-const HANDLES: { name: string; edges: CropDragEdges; corner: boolean }[] = [
-  { name: 'nw', edges: { left: true, right: false, top: true, bottom: false }, corner: true },
-  { name: 'n', edges: { left: false, right: false, top: true, bottom: false }, corner: false },
-  { name: 'ne', edges: { left: false, right: true, top: true, bottom: false }, corner: true },
-  { name: 'e', edges: { left: false, right: true, top: false, bottom: false }, corner: false },
-  { name: 'se', edges: { left: false, right: true, top: false, bottom: true }, corner: true },
-  { name: 's', edges: { left: false, right: false, top: false, bottom: true }, corner: false },
-  { name: 'sw', edges: { left: true, right: false, top: false, bottom: true }, corner: true },
-  { name: 'w', edges: { left: true, right: false, top: false, bottom: false }, corner: false },
-]
-
-const MOVE_EDGES: CropDragEdges = { left: false, right: false, top: false, bottom: false }
-
-interface DragState {
-  pointerId: number
-  clientX: number
-  clientY: number
-  crop: CropRect
-  edges: CropDragEdges
 }
 
 function percent(value: number, total: number): string {
@@ -76,19 +38,16 @@ export function SourceEditor({
 }: SourceEditorProps) {
   const intl = useIntl()
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const canvasRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const dragRef = useRef<DragState | null>(null)
   const fullFrame: CropRect = { x: 0, y: 0, width: srcWidth, height: srcHeight }
-  const [crop, setCrop] = useState<CropRect>(edit?.crop ?? fullFrame)
-  const [aspect, setAspect] = useState<AspectOption>('free')
+  const { canvasRef, crop, setCrop, aspect, setAspect, aspectRatio, changeAspect, startDrag, moveDrag, endDrag } =
+    useCropDrag({ srcWidth, srcHeight, initialCrop: edit?.crop ?? fullFrame })
   const [duration, setDuration] = useState(0)
   const [trimStart, setTrimStart] = useState(edit?.trim?.startSec ?? 0)
   const [trimEnd, setTrimEnd] = useState<number | null>(edit?.trim?.endSec ?? null)
   const [currentTime, setCurrentTime] = useState(0)
   const [playing, setPlaying] = useState(true)
   const effectiveTrimEnd = trimEnd ?? duration
-  const aspectRatio = aspect === 'free' ? null : ASPECT_RATIOS[aspect]
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -121,44 +80,6 @@ export function SourceEditor({
 
   const layout = computeCutLayout(config, crop.width, crop.height)
   const firstPiece = layout?.pieces[0]
-
-  function startDrag(event: ReactPointerEvent<HTMLElement>, edges: CropDragEdges): void {
-    event.preventDefault()
-    event.stopPropagation()
-    event.currentTarget.setPointerCapture(event.pointerId)
-    dragRef.current = {
-      pointerId: event.pointerId,
-      clientX: event.clientX,
-      clientY: event.clientY,
-      crop,
-      edges,
-    }
-  }
-
-  function moveDrag(event: ReactPointerEvent<HTMLElement>): void {
-    const drag = dragRef.current
-    const canvas = canvasRef.current
-    if (!drag || drag.pointerId !== event.pointerId || !canvas) {
-      return
-    }
-    const rect = canvas.getBoundingClientRect()
-    const dx = ((event.clientX - drag.clientX) * srcWidth) / rect.width
-    const dy = ((event.clientY - drag.clientY) * srcHeight) / rect.height
-    setCrop(dragCrop(drag.crop, drag.edges, dx, dy, srcWidth, srcHeight, aspectRatio))
-  }
-
-  function endDrag(event: ReactPointerEvent<HTMLElement>): void {
-    if (dragRef.current?.pointerId === event.pointerId) {
-      dragRef.current = null
-    }
-  }
-
-  function changeAspect(next: AspectOption): void {
-    setAspect(next)
-    if (next !== 'free') {
-      setCrop(centeredCropForAspect(ASPECT_RATIOS[next], srcWidth, srcHeight))
-    }
-  }
 
   function changeCropField(field: keyof CropRect, value: number): void {
     if (!Number.isFinite(value)) {
