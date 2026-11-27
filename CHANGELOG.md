@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.48] - 2026-11-27
+
+### Added
+- Arabic is now available in the language menu, along with Hebrew, Traditional Chinese, Bosnian, Icelandic and Macedonian (57 languages in total).
+
 ## [1.2.47] - 2026-11-27
 
 ### Added

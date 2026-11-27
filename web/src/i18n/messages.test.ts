@@ -3,6 +3,7 @@ import {
   buildLocalePath,
   detectSystemLocale,
   getRouteLocale,
+  getLocaleDirection,
   normalizeLocale,
 } from './messages'
 
@@ -21,6 +22,8 @@ describe('locale routing helpers', () => {
     expect(normalizeLocale('zh-HK')).toBe('zh-hant')
     expect(normalizeLocale('zh-Hans-HK')).toBe('zh')
     expect(normalizeLocale('zh-CN')).toBe('zh')
+    expect(normalizeLocale('ar-SA')).toBe('ar')
+    expect(normalizeLocale('ar-EG')).toBe('ar')
     expect(normalizeLocale('ru-RU')).toBeNull()
   })
 
@@ -41,5 +44,14 @@ describe('locale routing helpers', () => {
     expect(buildLocalePath('cs', locationLike('/uk/foo', '?x=1', '#top'))).toBe('/cs/foo?x=1#top')
     expect(buildLocalePath('en', locationLike('/', '?noiso=1'))).toBe('/en?noiso=1')
     expect(buildLocalePath('uk', locationLike('/foo', '', '#a'))).toBe('/uk/foo#a')
+  })
+})
+
+describe('locale direction', () => {
+  it('marks Arabic and Hebrew as right-to-left', () => {
+    expect(getLocaleDirection('ar')).toBe('rtl')
+    expect(getLocaleDirection('he')).toBe('rtl')
+    expect(getLocaleDirection('en')).toBe('ltr')
+    expect(getLocaleDirection('uk')).toBe('ltr')
   })
 })

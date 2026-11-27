@@ -6,6 +6,7 @@ import {
   LOCALE_STORAGE_KEY,
   buildLocalePath,
   detectSystemLocale,
+  getLocaleDirection,
   getRouteLocale,
   messagesByLocale,
   normalizeLocale,
@@ -69,7 +70,7 @@ export function AppRoot() {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.documentElement.dir = locale === 'he' ? 'rtl' : 'ltr'
+    document.documentElement.dir = getLocaleDirection(locale)
   }, [locale])
 
   useEffect(() => {

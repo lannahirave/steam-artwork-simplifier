@@ -4,6 +4,7 @@ import cs from './cs.json'
 import es from './es.json'
 import zh from './zh.json'
 import zhHant from './zh-hant.json'
+import ar from './ar.json'
 import az from './az.json'
 import bg from './bg.json'
 import bn from './bn.json'
@@ -55,11 +56,17 @@ import tr from './tr.json'
 import uz from './uz.json'
 import vi from './vi.json'
 
-export const SUPPORTED_LOCALES = ['en', 'uk', 'cs', 'es', 'zh', 'zh-hant', 'az', 'bg', 'bn', 'bs', 'da', 'de', 'el', 'et', 'fi', 'fil', 'fr', 'ga', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lo', 'lt', 'lv', 'mk', 'mn', 'mr', 'ms', 'mt', 'my', 'ne', 'nl', 'pl', 'pt', 'ro', 'si', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uz', 'vi'] as const
+export const SUPPORTED_LOCALES = ['en', 'uk', 'cs', 'es', 'zh', 'zh-hant', 'ar', 'az', 'bg', 'bn', 'bs', 'da', 'de', 'el', 'et', 'fi', 'fil', 'fr', 'ga', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'ko', 'lo', 'lt', 'lv', 'mk', 'mn', 'mr', 'ms', 'mt', 'my', 'ne', 'nl', 'pl', 'pt', 'ro', 'si', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uz', 'vi'] as const
 export const DEFAULT_LOCALE = 'en'
 export const LOCALE_STORAGE_KEY = 'steam-artwork-studio:locale'
 
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
+
+const RTL_LOCALES: ReadonlySet<AppLocale> = new Set<AppLocale>(['ar', 'he'])
+
+export function getLocaleDirection(locale: AppLocale): 'rtl' | 'ltr' {
+  return RTL_LOCALES.has(locale) ? 'rtl' : 'ltr'
+}
 
 export const localeLabels: Record<AppLocale, string> = {
   en: 'English',
@@ -68,6 +75,7 @@ export const localeLabels: Record<AppLocale, string> = {
   es: 'Espa\u00f1ol',
   zh: '\u7b80\u4f53\u4e2d\u6587',
   'zh-hant': '繁體中文',
+  ar: 'العربية',
   az: 'Azərbaycanca',
   bg: 'Български',
   bn: 'বাংলা',
@@ -128,6 +136,7 @@ export const localeEnglishNames: Record<AppLocale, string> = {
   es: 'Spanish',
   zh: 'Chinese (Simplified)',
   'zh-hant': 'Chinese (Traditional)',
+  ar: 'Arabic',
   az: 'Azerbaijani',
   bg: 'Bulgarian',
   bn: 'Bengali',
@@ -187,6 +196,7 @@ export const messagesByLocale: Record<AppLocale, typeof en> = {
   es,
   zh,
   'zh-hant': zhHant,
+  ar,
   az,
   bg,
   bn,
