@@ -10,3 +10,6 @@ web/.dev.vars
 
 # local benchmarks and chat export work (kept on disk, never committed)
 bench/
+
+# Impeccable design plugin: local hook cache and saved critiques
+.impeccable/
