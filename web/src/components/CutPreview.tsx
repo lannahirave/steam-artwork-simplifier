@@ -6,6 +6,7 @@ import type { SourceEdit } from '../lib/sourceEdit'
 import type { ConversionConfig } from '../lib/types'
 import { SourceEditor } from './SourceEditor'
 import { Button } from './ui/Button'
+import './CutPreview.css'
 
 interface CutPreviewProps {
   file: File
