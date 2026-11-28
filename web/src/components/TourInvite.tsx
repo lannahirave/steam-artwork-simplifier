@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useIntl } from 'react-intl'
 import { Button } from './ui/Button'
+import './TourInvite.css'
 
 interface TourInviteProps {
   onStart: () => void

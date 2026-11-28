@@ -1,0 +1,100 @@
+/* First-visit offer of the tour: a small toast in the corner, never over the workspace and never taking
+   focus. It is inverted against the page (dark on the light theme, raised on the dark one) so it reads at
+   a glance without dimming or blocking anything. It sits where the feedback prompt would, one layer below. */
+.tour-invite {
+  position: fixed;
+  bottom: 1.25rem;
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  padding-inline-start: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 14px;
+  background: var(--surface-dark);
+  color: rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 16px 40px rgb(0 0 0 / 0.26);
+  animation: tour-invite-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 0.8s backwards;
+}
+
+:root[data-theme='dark'] .tour-invite {
+  border-color: rgb(255 255 255 / 0.14);
+  background: #3a3a3d;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.3),
+    0 18px 44px rgb(0 0 0 / 0.55);
+}
+
+.tour-invite p {
+  margin: 0;
+  margin-inline-end: 0.25rem;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.tour-invite .tour-invite-start {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tour-invite-close {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.tour-invite-close:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.tour-invite-close:focus-visible {
+  outline: 2px solid var(--apple-blue-light);
+  outline-offset: 1px;
+}
+
+@keyframes tour-invite-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .tour-invite {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
+    /* The narrow-screen page gutter (`.shell > *` in App.css) used to win over the invite's own
+       padding here; keep that spacing now that this file loads after App.css. */
+    padding-inline: 1rem;
+  }
+
+  .tour-invite p {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-invite {
+    animation: none;
+  }
+}
