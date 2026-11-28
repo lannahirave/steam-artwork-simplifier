@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 
 import { useIntl } from 'react-intl'
 import { filterLanguages } from '../lib/languageSearch'
 import { SUPPORTED_LOCALES, localeEnglishNames, localeLabels, type AppLocale } from '../i18n/messages'
+import './LanguagePicker.css'
 
 type LanguagePickerProps = {
   locale: AppLocale
