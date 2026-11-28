@@ -6,6 +6,7 @@ import { BACKGROUND_MODES } from '../../../lib/transparency'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { CutPreview } from '../../CutPreview'
 import { Button } from '../../ui/Button'
+import './SourceSettings.css'
 
 /** A 6-second clip made for this app (a disc crossing a dusk sky, with a running clock to trim against). */
 const SAMPLE_SOURCE_URL = '/samples/sample-clip.mp4'
