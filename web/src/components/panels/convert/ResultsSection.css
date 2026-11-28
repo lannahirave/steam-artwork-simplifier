@@ -197,3 +197,48 @@ button.inline-link:not(:disabled):hover {
   color: var(--apple-blue);
   transform: none;
 }
+
+.results-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.results-grid.workshop-strip,
+.results-grid.workshop-grid,
+.results-grid.showcase-strip {
+  display: grid;
+  grid-auto-flow: column;
+  /* Drop the base 220px card columns so every slice column is exactly as wide as its GIF. */
+  grid-template-columns: none;
+  grid-auto-columns: max-content;
+  grid-template-rows: repeat(4, auto);
+  justify-content: start;
+  align-items: start;
+  column-gap: 0;
+  row-gap: 0.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.results-grid.workshop-grid {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(var(--workshop-columns, 5), max-content);
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  justify-content: start;
+}
+
+.results-grid.workshop-strip::-webkit-scrollbar,
+.results-grid.workshop-grid::-webkit-scrollbar,
+.results-grid.showcase-strip::-webkit-scrollbar {
+  height: 8px;
+}
+
+.results-grid.workshop-strip::-webkit-scrollbar-thumb,
+.results-grid.workshop-grid::-webkit-scrollbar-thumb,
+.results-grid.showcase-strip::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-rgb) / 0.18);
+  border-radius: var(--radius-pill);
+}
