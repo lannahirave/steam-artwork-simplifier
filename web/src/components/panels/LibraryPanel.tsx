@@ -110,7 +110,12 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
   const [zipping, setZipping] = useState(false)
   const artifacts = useMemo(() => libraryEntryArtifacts(entry), [entry])
   const thumbnails = useMemo(
-    () => entry.files.map((file) => ({ name: file.name, url: URL.createObjectURL(previewBlobOf(file)) })),
+    () =>
+      entry.files.map((file) => ({
+        name: file.name,
+        url: URL.createObjectURL(previewBlobOf(file)),
+        aspect: file.width > 0 && file.height > 0 ? file.width / file.height : 0,
+      })),
     [entry],
   )
   useEffect(() => () => thumbnails.forEach((thumb) => URL.revokeObjectURL(thumb.url)), [thumbnails])
@@ -119,6 +124,8 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
     entry.preset === 'workshop'
       ? Math.max(1, Math.ceil(entry.files.length / entry.workshopRows))
       : Math.max(1, entry.files.length)
+  // Side-by-side parts (e.g. Showcase 506 + 100) share one height, widths in proportion, like on Steam.
+  const thumbRow = entry.preset !== 'workshop' && thumbnails.every((thumb) => thumb.aspect > 0)
   const canPreview = canPreviewOnProfile(libraryEntryLayout(entry), artifacts)
   const title = entry.sourceName || intl.formatMessage({ id: 'library.untitled' })
 
@@ -139,12 +146,22 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
     <article className="subpanel library-card">
       <div
         className={
-          entry.preset === 'workshop' ? 'library-thumbs is-workshop' : 'library-thumbs'
+          entry.preset === 'workshop'
+            ? 'library-thumbs is-workshop'
+            : thumbRow
+              ? 'library-thumbs is-row'
+              : 'library-thumbs'
         }
         style={{ '--thumb-columns': thumbColumns, '--thumb-rows': entry.preset === 'workshop' ? entry.workshopRows : 1 } as CSSProperties}
       >
         {thumbnails.map((thumb) => (
-          <img key={thumb.name} src={thumb.url} alt="" loading="lazy" />
+          <img
+            key={thumb.name}
+            src={thumb.url}
+            alt=""
+            loading="lazy"
+            style={thumbRow ? ({ '--thumb-aspect': thumb.aspect } as CSSProperties) : undefined}
+          />
         ))}
       </div>
       <div className="library-card-body">

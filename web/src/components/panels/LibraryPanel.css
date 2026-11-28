@@ -68,6 +68,19 @@
   max-height: 160px;
 }
 
+/* Parts in one row (Showcase main + side) grow in proportion to their aspect ratio, so they end up the
+   same height with their widths in Steam's ratio. Each is capped at 160px tall. */
+.library-thumbs.is-row {
+  flex-wrap: nowrap;
+}
+
+.library-thumbs.is-row img {
+  flex: var(--thumb-aspect) 1 0px;
+  width: 0;
+  max-width: calc(160px * var(--thumb-aspect));
+  max-height: none;
+}
+
 /* Workshop splits keep Steam's grid: one row of slices per Workshop row, stacked top to bottom. */
 .library-thumbs.is-workshop {
   display: grid;

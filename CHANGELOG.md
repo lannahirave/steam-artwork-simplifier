@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.80] - 2026-11-28
+
+### Fixed
+- In the **Library** tab, Artwork Showcase thumbnails (506 + 100 split) now line up: both parts are the same height, like on Steam.
+
 ## [1.2.53] - 2026-11-27
 
 ### Changed
