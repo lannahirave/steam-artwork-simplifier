@@ -126,24 +126,6 @@ textarea {
   position: relative;
 }
 
-.hero {
-  background: var(--page-dark);
-  color: var(--ink-inverse);
-  padding-top: clamp(4.75rem, 9vw, 7rem);
-  padding-bottom: clamp(3.5rem, 8vw, 6rem);
-  display: grid;
-  gap: 2rem;
-  justify-items: center;
-  text-align: center;
-}
-
-.hero-copy {
-  width: min(760px, 100%);
-  display: grid;
-  gap: 1.05rem;
-  justify-items: center;
-}
-
 .config-group > h3,
 .guide-badge {
   margin: 0;
@@ -161,68 +143,6 @@ textarea {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.028em;
-}
-
-.hero h1 {
-  max-width: 12ch;
-  font-size: clamp(3.25rem, 8vw, 6.4rem);
-  line-height: 0.95;
-}
-
-.hero-summary {
-  margin: 0;
-  max-width: 44rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(1rem, 1.6vw, 1.35rem);
-  line-height: 1.47;
-  letter-spacing: -0.022em;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 0.2rem;
-  color: var(--apple-blue-light);
-  text-decoration: none;
-  font-size: 1.05rem;
-  line-height: 1;
-  letter-spacing: -0.022em;
-}
-
-.hero-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.hero-link-pill {
-  padding: 0.72rem 1.4rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: var(--ink-inverse);
-}
-
-.hero-link-pill:hover {
-  text-decoration: none;
-  border-color: rgba(255, 255, 255, 0.42);
-}
-
-.hero-link-guide {
-  gap: 0.5rem;
-}
-
-.hero-link-star {
-  flex: none;
-  fill: #ffc83d;
 }
 
 .visually-hidden {
@@ -540,8 +460,7 @@ select {
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
-button:focus-visible,
-.hero-link:focus-visible {
+button:focus-visible {
   outline: none;
   border-color: rgba(0, 113, 227, 0.46);
   box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16);
@@ -765,16 +684,6 @@ input[type='file']::file-selector-button {
     grid-column: auto;
   }
 
-  .hero {
-    padding-top: 4rem;
-  }
-
-  .hero h1 {
-    max-width: none;
-    font-size: clamp(2.3rem, 12vw, 3.5rem);
-  }
-
-  .hero-actions,
   .actions,
   .log-head,
   .snippet-head,
@@ -786,8 +695,6 @@ input[type='file']::file-selector-button {
     align-items: stretch;
   }
 
-  .hero-primary,
-  .hero-link-pill,
   .actions button,
   .results-actions-row button {
     width: 100%;
