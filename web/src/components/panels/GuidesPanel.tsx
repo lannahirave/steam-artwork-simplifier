@@ -1,5 +1,6 @@
 import { useIntl } from 'react-intl'
 import type { GuideSection } from '../../agents/appAgents'
+import './GuidesPanel.css'
 
 interface GuidesPanelProps {
   guides: GuideSection[]

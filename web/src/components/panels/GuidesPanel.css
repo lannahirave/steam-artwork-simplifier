@@ -1,0 +1,40 @@
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.guide-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0.18rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--link);
+}
+
+.guide-steps {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.96rem;
+  line-height: 1.47;
+}
+
+.guide-tip {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-card);
+  background: rgba(0, 113, 227, 0.06);
+  line-height: 1.47;
+  font-size: 0.92rem;
+}
