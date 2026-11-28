@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useIntl } from 'react-intl'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { Button } from '../../ui/Button'
+import './LogBox.css'
 
 /** Live progress log with Copy logs. */
 export function LogBox() {

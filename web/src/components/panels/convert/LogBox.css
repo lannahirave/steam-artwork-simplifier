@@ -1,0 +1,9 @@
+.log-box pre {
+  margin: 0;
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 0.9rem;
+  border-radius: var(--radius-card);
+  background: rgb(var(--ink-rgb) / 0.04);
+}
