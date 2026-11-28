@@ -29,6 +29,7 @@ import { Button } from '../ui/Button'
 import { formatBytes } from './libraryFormat'
 import { SteamCanvasSavedSection } from './SteamCanvasSavedSection'
 import { Panel } from '../ui/Panel'
+import { Card } from '../ui/Card'
 import './LibraryPanel.css'
 
 interface LibraryPanelProps {
@@ -144,7 +145,7 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
   }
 
   return (
-    <article className="subpanel library-card">
+    <Card as="article" className="subpanel library-card">
       <div
         className={
           entry.preset === 'workshop'
@@ -166,7 +167,7 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
         ))}
       </div>
       <div className="library-card-body">
-        <h3 title={title}>{title}</h3>
+        <h3 className="card-title" title={title}>{title}</h3>
         <p className="library-meta">
           {intl.formatMessage({ id: PRESET_LABELS[entry.preset] })}
           {entry.preset === 'workshop' &&
@@ -218,7 +219,7 @@ function LibraryCard({ entry, onDelete }: { entry: LibraryEntry; onDelete: (entr
           </ul>
         </details>
       </div>
-    </article>
+    </Card>
   )
 }
 

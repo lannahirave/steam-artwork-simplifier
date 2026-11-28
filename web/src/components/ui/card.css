@@ -1,0 +1,23 @@
+/* <Card>: a rounded box inside a panel. Loaded before App.css (see main.tsx), so feature styles
+   can adjust it. */
+.card {
+  border-radius: var(--radius-panel);
+}
+
+.card-plain {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.card-muted {
+  background: var(--surface-muted);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: -0.02em;
+}

@@ -1,6 +1,7 @@
 import { useIntl } from 'react-intl'
 import { formatElapsed } from '../../../agents/appAgents'
 import { useConvertContext } from '../../../contexts/convertContext'
+import { Card } from '../../ui/Card'
 import './ProgressPanel.css'
 
 /** Progress bar and timer, shown while converting and after a run. */
@@ -12,7 +13,7 @@ export function ProgressPanel() {
   }
 
   return (
-    <div className="progress-panel">
+    <Card className="progress-panel">
       <div className="progress-head">
         <span>{intl.formatMessage({ id: busy ? 'convert.converting' : 'convert.lastConversion' })}</span>
         <strong>{Math.round(progressPercent)}%</strong>
@@ -26,6 +27,6 @@ export function ProgressPanel() {
           {intl.formatMessage({ id: 'convert.time' })} {busy ? formatElapsed(elapsedMs) : formatElapsed(lastElapsedMs ?? 0)}
         </p>
       )}
-    </div>
+    </Card>
   )
 }

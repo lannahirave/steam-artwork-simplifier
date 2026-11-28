@@ -4,6 +4,7 @@ import './index.css'
 // Before App.css (imported by the app), so feature styles there can adjust the shared components.
 import './components/ui/button.css'
 import './components/ui/panel.css'
+import './components/ui/card.css'
 import { AppRoot } from './AppRoot'
 import { deleteLegacyHandoffDb } from './lib/artworkLibrary'
 

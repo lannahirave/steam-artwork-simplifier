@@ -11,6 +11,7 @@ import { ProgressPanel } from './convert/ProgressPanel'
 import { ResultsSection } from './convert/ResultsSection'
 import { SourceSettings } from './convert/SourceSettings'
 import { Panel } from '../ui/Panel'
+import { Card } from '../ui/Card'
 
 interface ConvertPanelProps {
   onboardingTarget?: string
@@ -52,14 +53,14 @@ export function ConvertPanel(props: ConvertPanelProps) {
       {error && <p className="error">{error}</p>}
 
       {warnings.length > 0 && (
-        <div className="warn-box">
-          <h3>{intl.formatMessage({ id: 'convert.warnings' })}</h3>
+        <Card className="warn-box">
+          <h3 className="card-title">{intl.formatMessage({ id: 'convert.warnings' })}</h3>
           <ul>
             {warnings.map((warning) => (
               <li key={warning}>{warning}</li>
             ))}
           </ul>
-        </div>
+        </Card>
       )}
 
       <LogBox />

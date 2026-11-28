@@ -6,6 +6,7 @@ import { BACKGROUND_MODES } from '../../../lib/transparency'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { CutPreview } from '../../CutPreview'
 import { Button } from '../../ui/Button'
+import { Card } from '../../ui/Card'
 import './SourceSettings.css'
 
 /** A 6-second clip made for this app (a disc crossing a dusk sky, with a running clock to trim against). */
@@ -55,8 +56,8 @@ export function SourceSettings({ sampleAvailable }: SourceSettingsProps) {
   }
 
   return (
-    <section className="config-group">
-      <h3>{intl.formatMessage({ id: 'convert.sourceLayout' })}</h3>
+    <Card as="section" tone="muted" className="config-group">
+      <h3 className="card-title">{intl.formatMessage({ id: 'convert.sourceLayout' })}</h3>
       <div className="form-grid form-grid-source">
         <label
           className="field-preset"
@@ -117,10 +118,10 @@ export function SourceSettings({ sampleAvailable }: SourceSettingsProps) {
         )}
 
         {showWorkshopMemoryMemo && (
-          <div className="advisory-memo memory high-memory-advisory">
+          <Card className="advisory-memo memory high-memory-advisory">
             <strong>{intl.formatMessage({ id: 'convert.memoryMemo.title' })}</strong>
             <p>{intl.formatMessage({ id: 'convert.memoryMemo.body' })}</p>
-          </div>
+          </Card>
         )}
 
         {presetPlan.preset === 'featured' && (
@@ -268,12 +269,12 @@ export function SourceSettings({ sampleAvailable }: SourceSettingsProps) {
         )}
 
         {showLongMp4Memo && (
-          <div className="advisory-memo source-advisory">
+          <Card className="advisory-memo source-advisory">
             <strong>{intl.formatMessage({ id: 'convert.longMp4Memo.title' })}</strong>
             <p>{intl.formatMessage({ id: 'convert.longMp4Memo.body' })}</p>
-          </div>
+          </Card>
         )}
       </div>
-    </section>
+    </Card>
   )
 }

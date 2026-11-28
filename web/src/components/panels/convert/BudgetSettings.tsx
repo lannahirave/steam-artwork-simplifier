@@ -2,6 +2,7 @@ import { useIntl } from 'react-intl'
 import type { OptimizationMode } from '../../../lib/types'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { Button } from '../../ui/Button'
+import { Card } from '../../ui/Card'
 
 /** Frame & size group: size budget, starting FPS (with Estimate) and optimization mode. */
 export function BudgetSettings() {
@@ -12,8 +13,8 @@ export function BudgetSettings() {
   const { optimizationDisabled } = meta
 
   return (
-    <section className="config-group">
-      <h3>{intl.formatMessage({ id: 'convert.frameSize' })}</h3>
+    <Card as="section" tone="muted" className="config-group">
+      <h3 className="card-title">{intl.formatMessage({ id: 'convert.frameSize' })}</h3>
       <div className="form-grid form-grid-budget">
         <label title="Hard output size limit per GIF in kilobytes. Ignored when Disable Optimizations is enabled.">
           {intl.formatMessage({ id: 'convert.maxGifKb' })}
@@ -84,6 +85,6 @@ export function BudgetSettings() {
           </p>
         )}
       </div>
-    </section>
+    </Card>
   )
 }

@@ -126,7 +126,6 @@ textarea {
   position: relative;
 }
 
-.config-group > h3,
 .guide-badge {
   margin: 0;
   text-transform: uppercase;
@@ -155,19 +154,9 @@ textarea {
   border: 0;
 }
 
-.config-group,
-.raw-mode-card,
-.warn-box,
-.log-box,
-.subpanel,
-.guide-card,
-.result-card,
-.progress-panel {
-  border-radius: var(--radius-panel);
-}
-
 .config-group > h3 {
   color: rgb(var(--ink-rgb) / 0.56);
+  text-transform: uppercase;
 }
 
 .overview-copy h2 {
@@ -201,20 +190,6 @@ textarea {
   letter-spacing: -0.022em;
 }
 
-.config-group > h3,
-.warn-box h3,
-.log-box h3,
-.subpanel h3,
-.guide-head h3,
-.result-card h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.19;
-  letter-spacing: -0.02em;
-}
-
 .workspace-frame {
   background: var(--page-muted);
   padding-top: 1rem;
@@ -228,7 +203,6 @@ textarea {
 
 .config-group {
   padding: 1.1rem;
-  background: var(--surface-muted);
 }
 
 .config-group > h3 {
@@ -451,19 +425,6 @@ input[type='file']::file-selector-button {
   flex-wrap: wrap;
   gap: 0.8rem;
   margin-top: 1.4rem;
-}
-
-.raw-mode-card,
-.advisory-memo,
-.warn-box,
-.log-box,
-.subpanel,
-.guide-card,
-.progress-panel,
-.result-card,
-.lossy-group {
-  border: 1px solid var(--line);
-  background: var(--surface);
 }
 
 .progress-label,

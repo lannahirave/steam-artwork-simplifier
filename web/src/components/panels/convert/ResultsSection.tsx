@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl'
 import { formatElapsed, type ArtifactView } from '../../../agents/appAgents'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { Button } from '../../ui/Button'
+import { Card } from '../../ui/Card'
 import './ResultsSection.css'
 
 interface ResultsSectionProps {
@@ -112,13 +113,14 @@ function ResultCard({ item }: { item: ArtifactView }) {
   const { isCompactStrip, getQualityReductionPercent, downloadBlob: onDownloadBlob } = useConvertContext().meta
 
   return (
-    <article
+    <Card
+      as="article"
       className="result-card"
       style={isCompactStrip ? { width: `${item.artifact.width}px` } : undefined}
     >
       {!isCompactStrip && (
         <>
-          <h3>{item.artifact.name}</h3>
+          <h3 className="card-title">{item.artifact.name}</h3>
           <p>
             {item.artifact.width}x{item.artifact.height} | {item.artifact.status}
           </p>
@@ -169,6 +171,6 @@ function ResultCard({ item }: { item: ArtifactView }) {
           {intl.formatMessage({ id: isCompactStrip ? 'convert.downloadShort' : 'convert.download' })}
         </button>
       </div>
-    </article>
+    </Card>
   )
 }

@@ -1,6 +1,7 @@
 import { useIntl } from 'react-intl'
 import { usePatchToolsContext } from '../../contexts/patchToolsContext'
 import { Panel } from '../ui/Panel'
+import { Card } from '../ui/Card'
 
 interface PatchToolsPanelProps {
   onboardingTarget?: string
@@ -49,8 +50,8 @@ export function PatchToolsPanel(props: PatchToolsPanelProps) {
       onboardingTarget={onboardingTarget}
     >
       <div className="patch-grid">
-        <article className="subpanel">
-          <h3>{intl.formatMessage({ id: 'patch.eof.title' })}</h3>
+        <Card as="article" className="subpanel">
+          <h3 className="card-title">{intl.formatMessage({ id: 'patch.eof.title' })}</h3>
           <label title="Choose files for EOF patching.">
             {intl.formatMessage({ id: 'patch.files' })}
             <input type="file" multiple onChange={onEofFilesChange} />
@@ -76,10 +77,10 @@ export function PatchToolsPanel(props: PatchToolsPanelProps) {
               </li>
             ))}
           </ul>
-        </article>
+        </Card>
 
-        <article className="subpanel">
-          <h3>{intl.formatMessage({ id: 'patch.header.title' })}</h3>
+        <Card as="article" className="subpanel">
+          <h3 className="card-title">{intl.formatMessage({ id: 'patch.header.title' })}</h3>
           <label title="Choose GIF files for header width/height patching.">
             {intl.formatMessage({ id: 'patch.gifFiles' })}
             <input type="file" accept=".gif,image/gif" multiple onChange={onHeaderFilesChange} />
@@ -121,7 +122,7 @@ export function PatchToolsPanel(props: PatchToolsPanelProps) {
               </li>
             ))}
           </ul>
-        </article>
+        </Card>
       </div>
     </Panel>
   )

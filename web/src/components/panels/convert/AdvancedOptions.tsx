@@ -6,6 +6,7 @@ import { SHADOW_DARKENING_LEVELS } from '../../../lib/shadowDarkening'
 import { parseHexByte } from '../../../lib/validation'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { SwitchCard } from '../../SwitchCard'
+import { Card } from '../../ui/Card'
 import './AdvancedOptions.css'
 
 /** Collapsed Advanced options: performance/retry tuning and output byte patching. */
@@ -55,8 +56,8 @@ function PerformanceGroup() {
   } = meta
 
   return (
-    <section className="config-group">
-      <h3>{intl.formatMessage({ id: 'convert.performance' })}</h3>
+    <Card as="section" tone="muted" className="config-group">
+      <h3 className="card-title">{intl.formatMessage({ id: 'convert.performance' })}</h3>
       <div className="form-grid form-grid-performance">
         <label title="Lowest FPS allowed during recompression attempts.">
           {intl.formatMessage({ id: 'convert.minGifFps' })}
@@ -98,7 +99,7 @@ function PerformanceGroup() {
           onChange={(checked) => setConfig((prev) => ({ ...prev, precheckEnabled: checked }))}
         />
 
-        <div className="raw-mode-card" title="Raw mode skips retry ladders and ignores max/target size checks.">
+        <Card className="raw-mode-card" title="Raw mode skips retry ladders and ignores max/target size checks.">
           <button
             type="button"
             className={optimizationDisabled ? 'raw-mode-btn active' : 'raw-mode-btn'}
@@ -118,7 +119,7 @@ function PerformanceGroup() {
               id: optimizationDisabled ? 'convert.rawModeActive' : 'convert.rawModeInactive',
             })}
           </small>
-        </div>
+        </Card>
 
         <label title="How many conversion jobs run in parallel (higher can be faster but less stable).">
           {intl.formatMessage({ id: 'convert.workerCount' })}
@@ -172,7 +173,7 @@ function PerformanceGroup() {
           )}
         </div>
 
-        <div
+        <Card
           className="lossy-group"
           title="Extra lossy profiles used only when output is still above max GIF size."
         >
@@ -213,9 +214,9 @@ function PerformanceGroup() {
               />
             </label>
           </div>
-        </div>
+        </Card>
       </div>
-    </section>
+    </Card>
   )
 }
 
@@ -226,8 +227,8 @@ function OutputPatchingGroup() {
   const { setConfig } = actions
 
   return (
-    <section className="config-group">
-      <h3>{intl.formatMessage({ id: 'convert.outputPatching' })}</h3>
+    <Card as="section" tone="muted" className="config-group">
+      <h3 className="card-title">{intl.formatMessage({ id: 'convert.outputPatching' })}</h3>
       <div className="form-grid">
         <label title="Hex byte value used for EOF patching (for example 21 = 0x21).">
           {intl.formatMessage({ id: 'convert.eofByte' })}
@@ -287,6 +288,6 @@ function OutputPatchingGroup() {
           </>
         )}
       </div>
-    </section>
+    </Card>
   )
 }

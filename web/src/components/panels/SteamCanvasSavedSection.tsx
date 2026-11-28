@@ -11,6 +11,7 @@ import {
 import { Button } from '../ui/Button'
 import { formatBytes } from './libraryFormat'
 // Shares the library card styles; it only renders inside LibraryPanel today, but say so here too.
+import { Card } from '../ui/Card'
 import './LibraryPanel.css'
 
 type LoadState =
@@ -34,7 +35,7 @@ function SavedCard({ entry, onDelete }: { entry: SteamCanvasSavedEntry; onDelete
   const columns = entry.preset === 'workshop' ? Math.max(1, Math.ceil(entry.files.length / entry.workshopRows)) : entry.files.length
 
   return (
-    <article className="subpanel library-card">
+    <Card as="article" className="subpanel library-card">
       <div
         className={
           entry.preset === 'workshop' ? 'library-thumbs is-workshop' : 'library-thumbs'
@@ -46,7 +47,7 @@ function SavedCard({ entry, onDelete }: { entry: SteamCanvasSavedEntry; onDelete
         ))}
       </div>
       <div className="library-card-body">
-        <h3 title={entry.title}>{entry.title}</h3>
+        <h3 className="card-title" title={entry.title}>{entry.title}</h3>
         <p className="library-meta">
           {intl.formatMessage({ id: PRESET_LABELS[entry.preset] })}
           {entry.preset === 'workshop' &&
@@ -70,7 +71,7 @@ function SavedCard({ entry, onDelete }: { entry: SteamCanvasSavedEntry; onDelete
           </Button>
         </div>
       </div>
-    </article>
+    </Card>
   )
 }
 

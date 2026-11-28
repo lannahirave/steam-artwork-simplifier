@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useIntl } from 'react-intl'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { Button } from '../../ui/Button'
+import { Card } from '../../ui/Card'
 import './LogBox.css'
 
 /** Live progress log with Copy logs. */
@@ -44,14 +45,14 @@ export function LogBox() {
   }
 
   return (
-    <div className="log-box">
+    <Card className="log-box">
       <div className="log-head">
-        <h3>{intl.formatMessage({ id: 'convert.liveProgress' })}</h3>
+        <h3 className="card-title">{intl.formatMessage({ id: 'convert.liveProgress' })}</h3>
         <Button size="small" onClick={() => void copyText('progress', progressText)}>
           {intl.formatMessage({ id: copiedSection === 'progress' ? 'convert.copied' : 'convert.copyLogs' })}
         </Button>
       </div>
       <pre>{progressText}</pre>
-    </div>
+    </Card>
   )
 }
