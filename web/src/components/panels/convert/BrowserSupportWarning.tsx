@@ -1,5 +1,6 @@
 import { useIntl } from 'react-intl'
 import { useConvertContext } from '../../../contexts/convertContext'
+import './BrowserSupportWarning.css'
 
 /** Explains what this browser is missing when it can't run the converter; renders nothing otherwise. */
 export function BrowserSupportWarning() {

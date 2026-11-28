@@ -1,0 +1,92 @@
+.browser-support-warning {
+  /* This card's accent is orange in both themes; the app-wide --warning stays as it is. */
+  --warning: #ff9800;
+  --warning-rgb: 255 152 0;
+  /* #ff9800 is too light for small text on the light card (about 2:1), so text uses a darker orange. */
+  --warning-text: #a85600;
+  margin: 1rem 0 1.2rem;
+  padding: 1rem;
+  border: 1px solid rgb(var(--warning-rgb) / 0.34);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, rgb(var(--warning-rgb) / 0.14), rgb(var(--surface-rgb) / 0.86));
+  color: var(--ink);
+}
+
+.browser-support-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.browser-support-kicker,
+.browser-support-warning h3,
+.browser-support-warning p {
+  margin: 0;
+}
+
+.browser-support-kicker {
+  color: var(--warning-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.browser-support-warning h3 {
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
+}
+
+.browser-support-warning > p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.browser-support-warning ul {
+  display: grid;
+  gap: 0.55rem;
+  /* 0.35rem matches `.panel ul` in App.css, which used to override the top margin here. */
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.browser-support-warning li {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.browser-support-warning li strong {
+  color: var(--ink);
+}
+
+.browser-support-warning li span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+:root[data-theme='dark'] .browser-support-warning {
+  --warning-text: #ff9800;
+}
+
+.browser-support-details {
+  margin-top: 0.9rem;
+}
+
+.browser-support-details summary {
+  cursor: pointer;
+  color: var(--warning-text);
+  font-weight: 700;
+}
+
+.browser-support-details pre {
+  margin: 0.7rem 0 0;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 0.85rem;
+  border-radius: var(--radius-card);
+  background: rgb(var(--ink-rgb) / 0.06);
+}
