@@ -19,6 +19,7 @@ import {
   revealTarget,
 } from './onboardingDom'
 import { FIRST_TAB_STEP, STEPS, type StepId } from './onboardingSteps'
+import './OnboardingTour.css'
 
 interface OnboardingTourProps {
   open: boolean

@@ -1,0 +1,143 @@
+.onboarding-card {
+  position: fixed;
+  top: 4.25rem;
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
+  z-index: 30;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid rgb(var(--ink-rgb) / 0.14);
+  border-radius: var(--radius-panel);
+  background: rgb(var(--surface-rgb) / 0.96);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* The card takes focus when it opens so screen readers read it; the step text is the cue, not a ring. */
+.onboarding-card:focus {
+  outline: none;
+}
+
+/* Inside Edit source the card is the last thing in the dialog and sticks to its bottom edge, so it
+   never covers the crop box or the controls the tour scrolls up into view. */
+.onboarding-card.is-docked {
+  position: sticky;
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: auto;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.onboarding-card.is-docked p {
+  max-width: 68ch;
+}
+
+.onboarding-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  border: 2px solid var(--apple-blue-light);
+  border-radius: calc(var(--radius-panel) + 4px);
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.34),
+    0 0 0 6px rgba(41, 151, 255, 0.16);
+  transition:
+    opacity 180ms ease,
+    transform 260ms ease,
+    width 260ms ease,
+    height 260ms ease;
+}
+
+/* A 34% dim barely registers on a near-black page; the dark theme needs a deeper one. */
+:root[data-theme='dark'] .onboarding-spotlight {
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.62),
+    0 0 0 6px rgba(41, 151, 255, 0.22);
+}
+
+/* The tour layers are direct children of .shell; keep its page gutters off the highlight box. */
+.shell > .onboarding-spotlight {
+  padding: 0;
+}
+
+.onboarding-card-head,
+.onboarding-actions,
+.onboarding-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.onboarding-card-head {
+  align-items: flex-start;
+}
+
+.onboarding-buttons {
+  gap: 0.5rem;
+}
+
+.onboarding-count {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.onboarding-card h2 {
+  margin: 0.2rem 0 0;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+}
+
+.onboarding-card p {
+  margin: 0.65rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.48;
+}
+
+.onboarding-progress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.onboarding-progress span {
+  height: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.12);
+}
+
+.onboarding-progress span.active {
+  background: var(--apple-blue);
+}
+
+.onboarding-skip {
+  flex: none;
+  margin-block: -0.6rem 0;
+  margin-inline: 0 -0.6rem;
+}
+
+@media (max-width: 820px) {
+  .onboarding-card {
+    top: auto;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+  }
+}
