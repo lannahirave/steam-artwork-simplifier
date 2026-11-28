@@ -1185,21 +1185,6 @@ input[type='file']::file-selector-button {
   }
 }
 
-.steam-copy-status {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.steam-copy-status:empty {
-  display: none;
-}
-
-.steam-copy-status.is-error {
-  color: var(--error);
-}
-
 /* Right-to-left locales (Arabic, Hebrew). Most layout above uses logical properties and flips
    on its own; these cover what cannot. Code, scripts, file names and media stay left-to-right. */
 [dir='rtl'] code,

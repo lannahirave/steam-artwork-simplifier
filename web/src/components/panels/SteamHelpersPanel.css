@@ -534,3 +534,18 @@
 [dir='rtl'] .steam-script-code[open] > summary::before {
   transform: rotate(45deg) translate(-0.1rem, -0.1rem);
 }
+
+.steam-copy-status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.steam-copy-status:empty {
+  display: none;
+}
+
+.steam-copy-status.is-error {
+  color: var(--error);
+}
