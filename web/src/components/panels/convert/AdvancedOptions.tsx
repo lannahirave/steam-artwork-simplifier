@@ -6,6 +6,7 @@ import { SHADOW_DARKENING_LEVELS } from '../../../lib/shadowDarkening'
 import { parseHexByte } from '../../../lib/validation'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { SwitchCard } from '../../SwitchCard'
+import './AdvancedOptions.css'
 
 /** Collapsed Advanced options: performance/retry tuning and output byte patching. */
 export function AdvancedOptions() {
