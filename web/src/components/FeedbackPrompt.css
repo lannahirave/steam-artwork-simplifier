@@ -1,0 +1,116 @@
+/* Feedback nudge, shown after a download. Dismissible, out of the way of the
+   results area, and stacked below the onboarding overlay so the tour stays on top. */
+.feedback-prompt {
+  position: fixed;
+  bottom: 1rem;
+  inset-inline-end: max(1rem, calc((100vw - var(--content-width)) / 2));
+  z-index: 28;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid rgb(var(--ink-rgb) / 0.14);
+  border-radius: var(--radius-panel);
+  background: rgb(var(--surface-rgb) / 0.97);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: saturate(180%) blur(20px);
+  animation: feedback-prompt-in 220ms ease-out;
+}
+
+.feedback-prompt:focus-visible {
+  outline: 2px solid var(--apple-blue-light);
+  outline-offset: 2px;
+}
+
+@keyframes feedback-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-prompt {
+    animation: none;
+  }
+}
+
+.feedback-prompt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.feedback-prompt-close {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.feedback-prompt-close:not(:disabled):hover {
+  color: var(--ink);
+  background: rgb(var(--ink-rgb) / 0.06);
+  transform: none;
+}
+
+.feedback-prompt .feedback-prompt-title {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.feedback-prompt p {
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.feedback-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.feedback-prompt-reasons {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.feedback-prompt-reasons button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+@media (max-width: 820px) {
+  .feedback-prompt {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}

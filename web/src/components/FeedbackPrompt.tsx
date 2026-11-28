@@ -5,6 +5,7 @@ import type { MessageId } from '../i18n/messages'
 import { trackFeedback, type FeedbackOutcome } from '../lib/trackFeedback'
 import { Button } from './ui/Button'
 import { buttonClassName } from './ui/buttonStyles'
+import './FeedbackPrompt.css'
 
 // Steam guide where users can rate this tool or leave a comment.
 export const FEEDBACK_GUIDE_URL =
