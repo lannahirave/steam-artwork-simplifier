@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useState, type ReactNode } from 'react'
 import { useIntl } from 'react-intl'
 import './App.css'
 import {
@@ -18,14 +18,11 @@ import { ConvertProvider } from './contexts/convertContext'
 import { PatchToolsProvider } from './contexts/patchToolsContext'
 import { SteamHelpersProvider } from './contexts/steamHelpersContext'
 import { type AppLocale } from './i18n/messages'
-import { LanguagePicker } from './components/LanguagePicker'
+import { GlobalNav } from './components/layout/GlobalNav'
 import { getStoredOnboardingComplete, storeOnboardingComplete } from './onboardingStorage'
 import { hasUnseenChangelog, storeChangelogSeen } from './changelogStorage'
-import { ThemeIcon } from './components/ThemeIcon'
 import type { AppTheme } from './theme'
 import { Button } from './components/ui/Button'
-
-const APP_VERSION = __APP_VERSION__
 
 // The changelog and its text load only when someone opens it.
 const ChangelogDialog = lazy(() => import('./components/ChangelogDialog'))
@@ -47,38 +44,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [changelogOpen, setChangelogOpen] = useState(false)
   const [changelogUnseen, setChangelogUnseen] = useState(hasUnseenChangelog)
-  const headerRef = useRef<HTMLElement | null>(null)
-  const menuToggleRef = useRef<HTMLButtonElement | null>(null)
   const activeTab = TAB_DETAILS[tab]
-
-  // The narrow-screen menu closes on Escape or on a tap anywhere outside the header.
-  useEffect(() => {
-    if (!menuOpen) {
-      return
-    }
-
-    const closeOnEscape = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') {
-        // Focus was inside the panel that is about to hide; hand it back to the button.
-        if (document.getElementById('global-nav-menu')?.contains(document.activeElement)) {
-          menuToggleRef.current?.focus()
-        }
-        setMenuOpen(false)
-      }
-    }
-    const closeOnOutsidePointer = (event: PointerEvent): void => {
-      if (!headerRef.current?.contains(event.target as Node)) {
-        setMenuOpen(false)
-      }
-    }
-
-    window.addEventListener('keydown', closeOnEscape)
-    document.addEventListener('pointerdown', closeOnOutsidePointer)
-    return () => {
-      window.removeEventListener('keydown', closeOnEscape)
-      document.removeEventListener('pointerdown', closeOnOutsidePointer)
-    }
-  }, [menuOpen])
 
   function selectTab(next: TabKey): void {
     setTab(next)
@@ -104,6 +70,13 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
       behavior: 'smooth',
       block: 'start',
     })
+  }
+
+  function openChangelog(): void {
+    setMenuOpen(false)
+    setChangelogOpen(true)
+    storeChangelogSeen()
+    setChangelogUnseen(false)
   }
 
   function openLibrary(): void {
@@ -140,91 +113,20 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
 
   return (
     <div className="apple-app">
-      <header ref={headerRef} className="global-nav">
-        <div className="global-nav-inner">
-          <button type="button" className="global-nav-brand" onClick={openConvertWorkspace}>
-            {intl.formatMessage({ id: 'app.brand' })}
-          </button>
-          {/* Shown at 980px and below, where the tabs and settings fold into one menu. */}
-          <button
-            ref={menuToggleRef}
-            type="button"
-            className="nav-menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="global-nav-menu"
-            aria-label={intl.formatMessage({ id: menuOpen ? 'app.nav.menuClose' : 'app.nav.menu' })}
-            data-onboarding-target="nav-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span className="nav-menu-current">{intl.formatMessage({ id: activeTab.label })}</span>
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
-              {menuOpen ? (
-                <path d="M5 5l10 10M15 5L5 15" />
-              ) : (
-                <path d="M3 6h14M3 10h14M3 14h14" />
-              )}
-            </svg>
-          </button>
-          <div id="global-nav-menu" className={menuOpen ? 'global-nav-menu open' : 'global-nav-menu'}>
-            <nav className="global-nav-links" aria-label={intl.formatMessage({ id: 'app.nav.primary' })}>
-              {Object.entries(TAB_DETAILS).map(([key, item]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={tab === key ? 'global-nav-link active' : 'global-nav-link'}
-                  aria-pressed={tab === key}
-                  data-onboarding-target={`nav-${key}`}
-                  onClick={() => selectTab(key as TabKey)}
-                >
-                  {intl.formatMessage({ id: item.label })}
-                </button>
-              ))}
-            </nav>
-            <div className="global-nav-actions">
-              <span className="nav-version">V{APP_VERSION}</span>
-              <LanguagePicker locale={locale} onChange={onLocaleChange} />
-              <button
-                type="button"
-                className="nav-theme"
-                aria-label={intl.formatMessage({
-                  id: theme === 'dark' ? 'app.nav.theme.toLight' : 'app.nav.theme.toDark',
-                })}
-                title={intl.formatMessage({
-                  id: theme === 'dark' ? 'app.nav.theme.toLight' : 'app.nav.theme.toDark',
-                })}
-                onClick={onThemeToggle}
-              >
-                <ThemeIcon theme={theme} />
-              </button>
-              <button type="button" className="nav-help" onClick={reopenOnboarding}>
-                {intl.formatMessage({ id: 'app.nav.help' })}
-              </button>
-              <button
-                type="button"
-                className="nav-help nav-changelog"
-                aria-haspopup="dialog"
-                onClick={() => {
-                  setMenuOpen(false)
-                  setChangelogOpen(true)
-                  storeChangelogSeen()
-                  setChangelogUnseen(false)
-                }}
-              >
-                {intl.formatMessage({ id: 'app.nav.changelog' })}
-                {changelogUnseen && (
-                  <>
-                    <span className="nav-changelog-dot" aria-hidden="true" />
-                    <span className="visually-hidden">{intl.formatMessage({ id: 'app.nav.changelogNew' })}</span>
-                  </>
-                )}
-              </button>
-              <a className="nav-source" href="https://github.com/lannahirave/steam-artwork-simplifier">
-                {intl.formatMessage({ id: 'app.nav.github' })}
-              </a>
-            </div>
-          </div>
-        </div>
-      </header>
+      <GlobalNav
+        tab={tab}
+        onSelectTab={selectTab}
+        menuOpen={menuOpen}
+        onMenuOpenChange={setMenuOpen}
+        locale={locale}
+        onLocaleChange={onLocaleChange}
+        theme={theme}
+        onThemeToggle={onThemeToggle}
+        onBrandClick={openConvertWorkspace}
+        onHelp={reopenOnboarding}
+        changelogUnseen={changelogUnseen}
+        onOpenChangelog={openChangelog}
+      />
 
       <RuntimeFailureDialog />
       {changelogOpen && (
