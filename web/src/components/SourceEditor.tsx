@@ -5,6 +5,7 @@ import { MIN_TRIM_SEC, normalizeCrop, normalizeTrim, type CropRect, type SourceE
 import type { ConversionConfig } from '../lib/types'
 import { Button } from './ui/Button'
 import { ASPECT_RATIOS, HANDLES, MOVE_EDGES, useCropDrag, type AspectOption } from './useCropDrag'
+import './SourceEditor.css'
 
 interface SourceEditorProps {
   sourceUrl: string
