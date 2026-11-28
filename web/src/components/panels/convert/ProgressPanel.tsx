@@ -1,6 +1,7 @@
 import { useIntl } from 'react-intl'
 import { formatElapsed } from '../../../agents/appAgents'
 import { useConvertContext } from '../../../contexts/convertContext'
+import './ProgressPanel.css'
 
 /** Progress bar and timer, shown while converting and after a run. */
 export function ProgressPanel() {

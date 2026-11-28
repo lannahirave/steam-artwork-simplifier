@@ -1,0 +1,38 @@
+.progress-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1rem;
+}
+
+.progress-head strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.progress-track {
+  margin-top: 0.75rem;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.08);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--apple-blue), #56a8ff);
+  transition: width 180ms ease;
+}
+
+[dir='rtl'] .progress-fill {
+  background: linear-gradient(270deg, var(--apple-blue), #56a8ff);
+}
