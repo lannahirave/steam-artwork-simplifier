@@ -1,0 +1,44 @@
+.overview-band {
+  background: var(--page-muted);
+  color: var(--ink);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  display: grid;
+  justify-items: start;
+}
+
+.overview-copy {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.spotlight-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.spotlight-list li {
+  position: relative;
+  padding-inline-start: 1rem;
+  line-height: 1.47;
+}
+
+.spotlight-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--apple-blue);
+}
+
+@media (max-width: 1180px) {
+  .overview-band {
+    grid-template-columns: 1fr;
+  }
+}

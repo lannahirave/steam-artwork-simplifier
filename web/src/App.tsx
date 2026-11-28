@@ -5,7 +5,6 @@ import {
   GUIDE_SECTIONS,
   type TabKey,
 } from './agents/appAgents'
-import { TAB_DETAILS } from './appShellCatalog'
 import { OnboardingTour } from './components/OnboardingTour'
 import { TourInvite } from './components/TourInvite'
 import { RuntimeFailureDialog } from './components/RuntimeFailureDialog'
@@ -20,6 +19,7 @@ import { SteamHelpersProvider } from './contexts/steamHelpersContext'
 import { type AppLocale } from './i18n/messages'
 import { GlobalNav } from './components/layout/GlobalNav'
 import { Hero } from './components/layout/Hero'
+import { OverviewBand } from './components/layout/OverviewBand'
 import { getStoredOnboardingComplete, storeOnboardingComplete } from './onboardingStorage'
 import { hasUnseenChangelog, storeChangelogSeen } from './changelogStorage'
 import type { AppTheme } from './theme'
@@ -44,7 +44,6 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [changelogOpen, setChangelogOpen] = useState(false)
   const [changelogUnseen, setChangelogUnseen] = useState(hasUnseenChangelog)
-  const activeTab = TAB_DETAILS[tab]
 
   function selectTab(next: TabKey): void {
     setTab(next)
@@ -147,17 +146,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
 
         <Hero onOpenConvert={openConvertWorkspace} />
 
-        <section className="overview-band" aria-label={intl.formatMessage({ id: 'app.overview.label' })}>
-          <div className="overview-copy">
-            <h2>{intl.formatMessage({ id: activeTab.label })}</h2>
-            <p className="spotlight-copy">{intl.formatMessage({ id: activeTab.summary })}</p>
-            <ul className="spotlight-list">
-              {activeTab.points.map((point) => (
-                <li key={point}>{intl.formatMessage({ id: point })}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <OverviewBand tab={tab} />
 
         <section id="workspace" className="workspace-frame">
           <ConvertProvider>
