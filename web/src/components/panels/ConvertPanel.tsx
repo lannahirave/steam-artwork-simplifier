@@ -10,6 +10,7 @@ import { LogBox } from './convert/LogBox'
 import { ProgressPanel } from './convert/ProgressPanel'
 import { ResultsSection } from './convert/ResultsSection'
 import { SourceSettings } from './convert/SourceSettings'
+import { Panel } from '../ui/Panel'
 
 interface ConvertPanelProps {
   onboardingTarget?: string
@@ -27,10 +28,12 @@ export function ConvertPanel(props: ConvertPanelProps) {
   const showMemoryDebug = import.meta.env.DEV
 
   return (
-    <section className="panel panel-convert" data-onboarding-target={onboardingTarget}>
-      <h2>{intl.formatMessage({ id: 'convert.title' })}</h2>
-      <p className="panel-intro">{intl.formatMessage({ id: 'convert.intro' })}</p>
-
+    <Panel
+      className="panel-convert"
+      title={intl.formatMessage({ id: 'convert.title' })}
+      intro={intl.formatMessage({ id: 'convert.intro' })}
+      onboardingTarget={onboardingTarget}
+    >
       <BrowserSupportWarning />
 
       <div className="config-groups">
@@ -64,6 +67,6 @@ export function ConvertPanel(props: ConvertPanelProps) {
       <ResultsSection onOpenLibrary={onOpenLibrary} />
 
       <FeedbackPrompt open={feedbackPromptOpen} onDismiss={actions.onDismissFeedbackPrompt} />
-    </section>
+    </Panel>
   )
 }

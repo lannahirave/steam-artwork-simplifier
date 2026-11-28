@@ -1,0 +1,43 @@
+/* <Panel>: the card that holds a tab's content. Loaded before App.css (see main.tsx), so feature
+   styles can adjust it. */
+.panel {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.panel h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+/* Also used on its own, for the lead paragraph of a section inside a panel. */
+.panel-intro {
+  max-width: 46rem;
+  margin: 0.6rem 0 1.5rem;
+  color: var(--ink-soft);
+  font-size: 1.06rem;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+}
+
+.panel ul {
+  margin-top: 0.35rem;
+}
+
+.panel ul a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+.panel ul a:hover {
+  color: var(--apple-blue);
+}

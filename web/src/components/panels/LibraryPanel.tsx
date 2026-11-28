@@ -28,6 +28,7 @@ import type { MessageId } from '../../i18n/messages'
 import { Button } from '../ui/Button'
 import { formatBytes } from './libraryFormat'
 import { SteamCanvasSavedSection } from './SteamCanvasSavedSection'
+import { Panel } from '../ui/Panel'
 import './LibraryPanel.css'
 
 interface LibraryPanelProps {
@@ -314,10 +315,12 @@ export function LibraryPanel({ onboardingTarget }: LibraryPanelProps) {
     : [...LIBRARY_LIMIT_OPTIONS_BYTES, limitBytes].sort((a, b) => a - b)
 
   return (
-    <section className="panel panel-library" data-onboarding-target={onboardingTarget}>
-      <h2>{intl.formatMessage({ id: 'library.title' })}</h2>
-      <p className="panel-intro">{intl.formatMessage({ id: 'library.intro' })}</p>
-
+    <Panel
+      className="panel-library"
+      title={intl.formatMessage({ id: 'library.title' })}
+      intro={intl.formatMessage({ id: 'library.intro' })}
+      onboardingTarget={onboardingTarget}
+    >
       <div className="library-toolbar">
         <p className="library-meta" role="status">
           {intl.formatMessage(
@@ -388,6 +391,6 @@ export function LibraryPanel({ onboardingTarget }: LibraryPanelProps) {
       </div>
 
       <SteamCanvasSavedSection revision={revision} />
-    </section>
+    </Panel>
   )
 }

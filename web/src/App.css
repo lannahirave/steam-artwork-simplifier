@@ -136,9 +136,7 @@ textarea {
 }
 
 .hero h1,
-.overview-copy h2,
-.panel h2,
-.panel-blocking h1 {
+.overview-copy h2 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
@@ -172,15 +170,12 @@ textarea {
   color: rgb(var(--ink-rgb) / 0.56);
 }
 
-.overview-copy h2,
-.panel h2,
-.panel-blocking h1 {
+.overview-copy h2 {
   font-size: clamp(2rem, 3.2vw, 3.5rem);
   line-height: 1.1;
 }
 
 .spotlight-copy,
-.panel-intro,
 .guides-intro,
 .config-note,
 .field-note,
@@ -199,8 +194,7 @@ textarea {
   color: var(--ink-soft);
 }
 
-.spotlight-copy,
-.panel-intro {
+.spotlight-copy {
   margin: 0;
   font-size: 1.06rem;
   line-height: 1.47;
@@ -225,35 +219,6 @@ textarea {
   background: var(--page-muted);
   padding-top: 1rem;
   padding-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-.panel {
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-}
-
-.panel h2 {
-  font-size: clamp(2rem, 3vw, 2.8rem);
-}
-
-.panel-intro {
-  max-width: 46rem;
-  margin: 0.6rem 0 1.5rem;
-}
-
-.panel-blocking {
-  margin: clamp(4rem, 10vw, 7rem) auto 2rem;
-  width: min(900px, 100%);
-  text-align: start;
-}
-
-.panel-blocking code {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--link);
 }
 
 .config-groups {
@@ -530,8 +495,7 @@ input[type='file']::file-selector-button {
   margin-bottom: 0.75rem;
 }
 
-.warn-box ul,
-.panel ul {
+.warn-box ul {
   margin-top: 0.35rem;
 }
 
@@ -587,7 +551,6 @@ input[type='file']::file-selector-button {
 
 .guide-tip a,
 .guide-steps a,
-.panel ul a,
 .snippet-upload-link a,
 .app-disclaimer a {
   color: var(--link);
@@ -598,7 +561,6 @@ input[type='file']::file-selector-button {
 
 .guide-tip a:hover,
 .guide-steps a:hover,
-.panel ul a:hover,
 .snippet-upload-link a:hover,
 .app-disclaimer a:hover {
   color: var(--apple-blue);

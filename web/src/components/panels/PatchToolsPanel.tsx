@@ -1,5 +1,6 @@
 import { useIntl } from 'react-intl'
 import { usePatchToolsContext } from '../../contexts/patchToolsContext'
+import { Panel } from '../ui/Panel'
 
 interface PatchToolsPanelProps {
   onboardingTarget?: string
@@ -41,10 +42,12 @@ export function PatchToolsPanel(props: PatchToolsPanelProps) {
   const headerFilesCount = headerFiles.length
 
   return (
-    <section className="panel panel-patch" data-onboarding-target={onboardingTarget}>
-      <h2>{intl.formatMessage({ id: 'patch.title' })}</h2>
-      <p className="panel-intro">{intl.formatMessage({ id: 'patch.intro' })}</p>
-
+    <Panel
+      className="panel-patch"
+      title={intl.formatMessage({ id: 'patch.title' })}
+      intro={intl.formatMessage({ id: 'patch.intro' })}
+      onboardingTarget={onboardingTarget}
+    >
       <div className="patch-grid">
         <article className="subpanel">
           <h3>{intl.formatMessage({ id: 'patch.eof.title' })}</h3>
@@ -120,6 +123,6 @@ export function PatchToolsPanel(props: PatchToolsPanelProps) {
           </ul>
         </article>
       </div>
-    </section>
+    </Panel>
   )
 }

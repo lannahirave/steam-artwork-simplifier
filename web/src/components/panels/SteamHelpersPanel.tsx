@@ -17,6 +17,7 @@ import {
 import { useSteamHelpersContext, type SteamScriptKind } from '../../contexts/steamHelpersContext'
 import type { MessageId } from '../../i18n/messages'
 import { Button } from '../ui/Button'
+import { Panel } from '../ui/Panel'
 import './SteamHelpersPanel.css'
 
 const UPLOAD_TYPES: SteamUploadType[] = ['workshop', 'featured', 'screenshot']
@@ -251,10 +252,12 @@ export function SteamHelpersPanel(props: SteamHelpersPanelProps) {
   )
 
   return (
-    <section className="panel panel-steam" data-onboarding-target={onboardingTarget}>
-      <h2>{intl.formatMessage({ id: 'steam.title' })}</h2>
-      <p className="panel-intro">{intl.formatMessage({ id: 'steam.intro' })}</p>
-
+    <Panel
+      className="panel-steam"
+      title={intl.formatMessage({ id: 'steam.title' })}
+      intro={intl.formatMessage({ id: 'steam.intro' })}
+      onboardingTarget={onboardingTarget}
+    >
       <aside className="steam-paste-note" aria-labelledby="steam-paste-title">
         <span className="steam-paste-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
@@ -375,6 +378,6 @@ export function SteamHelpersPanel(props: SteamHelpersPanelProps) {
           },
         )}
       </p>
-    </section>
+    </Panel>
   )
 }

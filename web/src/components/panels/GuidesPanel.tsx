@@ -1,5 +1,6 @@
 import { useIntl } from 'react-intl'
 import type { GuideSection } from '../../agents/appAgents'
+import { Panel } from '../ui/Panel'
 import './GuidesPanel.css'
 
 interface GuidesPanelProps {
@@ -27,10 +28,13 @@ export function GuidesPanel(props: GuidesPanelProps) {
   const { guides, onboardingTarget } = props
 
   return (
-    <section className="panel panel-guides" data-onboarding-target={onboardingTarget}>
-      <h2>{intl.formatMessage({ id: 'guides.title' })}</h2>
-      <p className="panel-intro guides-intro">{intl.formatMessage({ id: 'guides.intro' })}</p>
-
+    <Panel
+      className="panel-guides"
+      title={intl.formatMessage({ id: 'guides.title' })}
+      intro={intl.formatMessage({ id: 'guides.intro' })}
+      introClassName="guides-intro"
+      onboardingTarget={onboardingTarget}
+    >
       <div className="guides-grid">
         {guides.map((guide) => (
           <article key={guide.key} className="guide-card">
@@ -47,7 +51,7 @@ export function GuidesPanel(props: GuidesPanelProps) {
           </article>
         ))}
       </div>
-    </section>
+    </Panel>
   )
 }
 
