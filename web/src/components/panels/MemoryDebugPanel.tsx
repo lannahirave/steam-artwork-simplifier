@@ -8,6 +8,7 @@ import {
 } from '../../lib/memoryDebug'
 import type { BrowserMemorySample, MemoryDebugEvent, MemoryDebugSession } from '../../lib/types'
 import { Button } from '../ui/Button'
+import './MemoryDebugPanel.css'
 
 interface MemoryDebugPanelProps {
   memoryDebug: MemoryDebugSession
