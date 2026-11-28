@@ -1,5 +1,4 @@
 import { Suspense, lazy, useState, type ReactNode } from 'react'
-import { useIntl } from 'react-intl'
 import './App.css'
 import {
   GUIDE_SECTIONS,
@@ -17,6 +16,7 @@ import { ConvertProvider } from './contexts/convertContext'
 import { PatchToolsProvider } from './contexts/patchToolsContext'
 import { SteamHelpersProvider } from './contexts/steamHelpersContext'
 import { type AppLocale } from './i18n/messages'
+import { AppFooter } from './components/layout/AppFooter'
 import { GlobalNav } from './components/layout/GlobalNav'
 import { Hero } from './components/layout/Hero'
 import { OverviewBand } from './components/layout/OverviewBand'
@@ -35,7 +35,6 @@ interface AppProps {
 }
 
 function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
-  const intl = useIntl()
   const [tab, setTab] = useState<TabKey>('convert')
   /** A first visit is offered the tour (a quiet note); it runs only when someone asks for it. */
   const [tourInvited, setTourInvited] = useState(() => !getStoredOnboardingComplete())
@@ -85,22 +84,6 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
       block: 'start',
     })
   }
-
-  const trademarkDisclaimer = (
-    <footer className="app-disclaimer" role="contentinfo">
-      <p>{intl.formatMessage({ id: 'app.footer.trademark1' })}</p>
-      <p>{intl.formatMessage({ id: 'app.footer.trademark2' })}</p>
-      <p>
-        {intl.formatMessage({ id: 'app.footer.sourceCode' })}{' '}
-        <a href="https://github.com/lannahirave/steam-artwork-simplifier">
-          {intl.formatMessage({ id: 'app.nav.github' })}
-        </a>{' '}
-        | {intl.formatMessage({ id: 'app.footer.license' })}{' '}
-        <a href="/LICENSE.txt">AGPL-3.0-or-later</a> | {intl.formatMessage({ id: 'app.footer.notices' })}{' '}
-        <a href="/THIRD_PARTY_NOTICES.txt">{intl.formatMessage({ id: 'app.footer.view' })}</a>
-      </p>
-    </footer>
-  )
 
   const tabPanels: Record<TabKey, ReactNode> = {
     convert: <ConvertPanel onboardingTarget="convert" onOpenLibrary={openLibrary} sampleAvailable={showOnboarding || tourInvited} />,
@@ -156,7 +139,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
           </ConvertProvider>
         </section>
 
-        {trademarkDisclaimer}
+        <AppFooter />
       </main>
     </div>
   )

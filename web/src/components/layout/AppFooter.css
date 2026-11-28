@@ -1,0 +1,15 @@
+.app-disclaimer {
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.08);
+  font-size: 0.86rem;
+  line-height: 1.47;
+}
+
+.app-disclaimer p {
+  margin: 0;
+}
+
+.app-disclaimer p + p {
+  margin-top: 0.4rem;
+}
