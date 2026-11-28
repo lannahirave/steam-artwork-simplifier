@@ -1,0 +1,85 @@
+.switch-card {
+  cursor: pointer;
+  min-height: 4.25rem;
+}
+
+.switch-card-label {
+  min-width: 0;
+  line-height: 1.28;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.switch-control {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 1.75rem;
+}
+
+.switch-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.switch-track {
+  width: 100%;
+  height: 100%;
+  padding: 0.16rem;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.08);
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.switch-thumb {
+  display: block;
+  width: 1.43rem;
+  height: 1.43rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(var(--ink-rgb) / 0.22);
+  transform: translateX(0);
+  transition: transform 160ms ease;
+}
+
+.switch-control input:checked + .switch-track {
+  background: var(--apple-blue);
+  box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.2);
+}
+
+.switch-control input:checked + .switch-track .switch-thumb {
+  transform: translateX(1.25rem);
+}
+
+.switch-control input:focus-visible + .switch-track {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 113, 227, 0.24),
+    0 0 0 4px rgba(0, 113, 227, 0.16);
+}
+
+.switch-card:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.switch-control input:disabled + .switch-track {
+  background: rgb(var(--ink-rgb) / 0.08);
+}
+
+.switch-control input:disabled + .switch-track .switch-thumb {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+[dir='rtl'] .switch-control input:checked + .switch-track .switch-thumb {
+  transform: translateX(-1.25rem);
+}

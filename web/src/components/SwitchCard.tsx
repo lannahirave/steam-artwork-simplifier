@@ -1,3 +1,5 @@
+import './SwitchCard.css'
+
 interface SwitchCardProps {
   checked: boolean
   disabled?: boolean
