@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl'
 import changelogSource from 'virtual:changelog'
 import type { MessageId } from '../i18n/messages'
 import { parseChangelog, parseInline, type ChangeKind } from '../lib/changelog'
+import './ChangelogDialog.css'
 
 const APP_VERSION = __APP_VERSION__
 
