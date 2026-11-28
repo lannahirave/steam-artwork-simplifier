@@ -28,6 +28,7 @@ import type { MessageId } from '../../i18n/messages'
 import { Button } from '../ui/Button'
 import { formatBytes } from './libraryFormat'
 import { SteamCanvasSavedSection } from './SteamCanvasSavedSection'
+import './LibraryPanel.css'
 
 interface LibraryPanelProps {
   onboardingTarget?: string
