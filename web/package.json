@@ -1,7 +1,7 @@
 {
   "name": "web",
   "private": true,
-  "version": "1.2.70",
+  "version": "1.2.71",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {

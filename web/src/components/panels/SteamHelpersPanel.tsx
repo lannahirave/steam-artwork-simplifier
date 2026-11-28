@@ -17,6 +17,7 @@ import {
 import { useSteamHelpersContext, type SteamScriptKind } from '../../contexts/steamHelpersContext'
 import type { MessageId } from '../../i18n/messages'
 import { Button } from '../ui/Button'
+import './SteamHelpersPanel.css'
 
 const UPLOAD_TYPES: SteamUploadType[] = ['workshop', 'featured', 'screenshot']
 
