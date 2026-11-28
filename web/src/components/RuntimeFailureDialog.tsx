@@ -7,6 +7,7 @@ import {
   type RuntimeFailure,
 } from '../lib/runtimeFailure'
 import { Button } from './ui/Button'
+import './RuntimeFailureDialog.css'
 
 export const RELOAD_DELAY_SECONDS = 10
 
