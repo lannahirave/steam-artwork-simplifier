@@ -10,6 +10,8 @@ import {
 } from '../../lib/steamCanvasSaved'
 import { Button } from '../ui/Button'
 import { formatBytes } from './libraryFormat'
+// Shares the library card styles; it only renders inside LibraryPanel today, but say so here too.
+import './LibraryPanel.css'
 
 type LoadState =
   | { status: 'loading' }

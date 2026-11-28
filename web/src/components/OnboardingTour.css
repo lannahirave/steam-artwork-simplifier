@@ -99,6 +99,12 @@
   letter-spacing: -0.024em;
 }
 
+/* Docked inside Edit source, the card sits inside the convert panel, where `.panel h2` (App.css)
+   used to win over the size above. Keep that size now that this file loads after App.css. */
+.panel .onboarding-card.is-docked h2 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
 .onboarding-card p {
   margin: 0.65rem 0 0;
   color: var(--ink-soft);
