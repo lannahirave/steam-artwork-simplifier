@@ -589,18 +589,6 @@ textarea {
   grid-column: span 2;
 }
 
-/* Transparent outputs: a checkerboard shows which pixels are see-through. */
-.result-card img.is-transparent {
-  background-color: #fff;
-  background-image:
-    linear-gradient(45deg, #c8c8c8 25%, transparent 25%),
-    linear-gradient(-45deg, #c8c8c8 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #c8c8c8 75%),
-    linear-gradient(-45deg, transparent 75%, #c8c8c8 75%);
-  background-size: 12px 12px;
-  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
-}
-
 .form-grid-source > .field-source,
 .form-grid-source > .source-advisory,
 .form-grid-source > .cut-preview {
@@ -1266,11 +1254,6 @@ input[type='file']::file-selector-button {
   margin-top: 1.4rem;
 }
 
-.compact-download {
-  min-height: 2.3rem;
-  padding-inline: 1rem;
-}
-
 .raw-mode-card,
 .advisory-memo,
 .warn-box,
@@ -1588,20 +1571,6 @@ input[type='file']::file-selector-button {
   justify-content: flex-start;
 }
 
-.fps-headroom {
-  margin-top: 0.9rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.9rem;
-}
-
-.fps-headroom p {
-  margin: 0;
-  flex: 1 1 18rem;
-  font-size: 0.9rem;
-}
-
 .profile-preview-error,
 .library-save-status {
   margin: 0.45rem 0 0;
@@ -1611,29 +1580,6 @@ input[type='file']::file-selector-button {
 .profile-preview-error,
 .library-save-status.is-failed {
   color: var(--error);
-}
-
-.result-card {
-  padding: 0.8rem;
-  display: grid;
-  gap: 0.55rem;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.result-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
-}
-
-.result-card h3,
-.result-card p {
-  margin: 0;
-}
-
-.result-card img {
-  width: 100%;
-  border-radius: var(--radius-card);
-  background: #000;
 }
 
 .results-grid.workshop-strip,
@@ -1672,98 +1618,6 @@ input[type='file']::file-selector-button {
 .results-grid.showcase-strip::-webkit-scrollbar-thumb {
   background: rgb(var(--ink-rgb) / 0.18);
   border-radius: var(--radius-pill);
-}
-
-.results-grid.workshop-strip .result-card,
-.results-grid.workshop-grid .result-card,
-.results-grid.showcase-strip .result-card {
-  /* Share the parent's four row tracks (caption, image, meta, download) so every
-     slice's image and buttons line up even when a narrow card's text wraps. */
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  min-width: 0;
-  gap: 0.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-
-/* Lifting one slice on hover would break the seam between neighbours. */
-.results-grid.workshop-strip .result-card:hover,
-.results-grid.workshop-grid .result-card:hover,
-.results-grid.showcase-strip .result-card:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.results-grid.workshop-strip .result-card > *,
-.results-grid.workshop-grid .result-card > *,
-.results-grid.showcase-strip .result-card > * {
-  align-self: start;
-}
-
-.results-grid.workshop-strip .result-card img,
-.results-grid.workshop-grid .result-card img,
-.results-grid.showcase-strip .result-card img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: none;
-  border-radius: 0;
-}
-
-.compact-caption {
-  font-size: 0.72rem;
-  line-height: 1.33;
-  max-width: 100%;
-  padding: 0 0.2rem;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.download-row.compact,
-.gif-meta.compact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.2rem;
-  padding: 0 0.2rem;
-  justify-content: stretch;
-  max-width: 100%;
-}
-
-.download-row.compact {
-  align-items: stretch;
-}
-
-.gif-size,
-.gif-meta {
-  font-size: 0.84rem;
-}
-
-.gif-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.compact-download {
-  width: 100%;
-  min-height: 2rem;
-  min-width: 0;
-  padding: 0.35rem 0.2rem;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
-}
-
-.download-row.compact .gif-size,
-.gif-meta.compact span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
 .output-list {
@@ -2783,60 +2637,6 @@ input[type='file']::file-selector-button {
   margin: 0;
   color: var(--ink-muted);
   font-size: 0.82rem;
-}
-
-/* "Saved to your Library" block under "Output ready in …" on the Convert tab. */
-.library-saved-callout {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid rgba(48, 209, 88, 0.35);
-  border-radius: var(--radius-panel);
-  background: rgba(48, 209, 88, 0.09);
-}
-
-.library-saved-icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--success);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.library-saved-text p {
-  margin: 0.15rem 0 0;
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-
-.library-saved-text p.library-saved-note {
-  color: var(--ink-muted);
-  font-size: 0.85rem;
-}
-
-button.inline-link {
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--link);
-  font-size: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-}
-
-button.inline-link:not(:disabled):hover {
-  background: transparent;
-  color: var(--apple-blue);
-  transform: none;
 }
 
 .library-notes {

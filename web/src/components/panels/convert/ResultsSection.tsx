@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl'
 import { formatElapsed, type ArtifactView } from '../../../agents/appAgents'
 import { useConvertContext } from '../../../contexts/convertContext'
 import { Button } from '../../ui/Button'
+import './ResultsSection.css'
 
 interface ResultsSectionProps {
   /** Switches to the Library tab. */
