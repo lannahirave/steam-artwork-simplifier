@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.90] - 2026-12-02
+
+### Fixed
+- The header no longer wraps tab names onto two lines. When everything does not fit, in any language or window size, it hides the version label first and then switches to the menu.
+
 ## [1.2.89] - 2026-12-02
 
 ### Added

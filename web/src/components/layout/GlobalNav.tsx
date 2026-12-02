@@ -9,13 +9,14 @@ import './GlobalNav.css'
 import { DISCORD_URL, DiscordIcon } from '../DiscordIcon'
 import { LanguagePicker } from '../LanguagePicker'
 import { ThemeIcon } from '../ThemeIcon'
+import { useNavLayout } from './useNavLayout'
 
 const APP_VERSION = __APP_VERSION__
 
 interface GlobalNavProps {
   tab: TabKey
   onSelectTab: (tab: TabKey) => void
-  /** The narrow-screen menu. App owns it because actions outside the header close it too. */
+  /** The folded header menu. App owns it because actions outside the header close it too. */
   menuOpen: boolean
   onMenuOpenChange: (open: boolean) => void
   locale: AppLocale
@@ -46,6 +47,9 @@ export function GlobalNav({
   const headerRef = useRef<HTMLElement | null>(null)
   const menuToggleRef = useRef<HTMLButtonElement | null>(null)
   const activeTab = TAB_DETAILS[tab]
+
+  // Full header, compact (no version label) or menu: whichever is widest and still fits.
+  useNavLayout(headerRef, `${locale}:${changelogUnseen}`, () => onMenuOpenChange(false))
 
   // The narrow-screen menu closes on Escape or on a tap anywhere outside the header.
   useEffect(() => {
@@ -86,7 +90,7 @@ export function GlobalNav({
         <button type="button" className="global-nav-brand" onClick={onBrandClick}>
           {intl.formatMessage({ id: 'app.brand' })}
         </button>
-        {/* Shown at 980px and below, where the tabs and settings fold into one menu. */}
+        {/* Shown in the menu layout: at 980px and below, or wherever the full header does not fit. */}
         <button
           ref={menuToggleRef}
           type="button"
