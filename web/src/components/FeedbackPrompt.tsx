@@ -71,18 +71,19 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
     </a>
   )
 
-  // A second place to talk to us, next to the Steam guide link.
-  const discordLink = (
-    <a
-      className={buttonClassName({ variant: 'outline', size: 'small', className: 'feedback-prompt-discord' })}
-      href={DISCORD_URL}
-      target="_blank"
-      rel="noreferrer"
-      onClick={onDismiss}
-    >
-      <DiscordIcon />
-      {text('app.nav.discord')}
-    </a>
+  // Discord sits under every step, so it is there whichever way the answers go.
+  const discordFooter = (
+    <div className="feedback-prompt-footer">
+      <a
+        className={buttonClassName({ variant: 'quiet', size: 'small', className: 'feedback-prompt-discord' })}
+        href={DISCORD_URL}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <DiscordIcon />
+        {text('app.nav.discord')}
+      </a>
+    </div>
   )
 
   const titles: Record<Step, MessageId> = {
@@ -129,7 +130,6 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
           <p>{text('feedback.worked.body')}</p>
           <div className="feedback-prompt-actions">
             {guideLink('feedback.worked.rate', FEEDBACK_GUIDE_URL)}
-            {discordLink}
             <Button variant="quiet" size="small" onClick={onDismiss}>
               {text('feedback.worked.close')}
             </Button>
@@ -157,13 +157,14 @@ function FeedbackCard({ onDismiss }: { onDismiss: () => void }) {
           <p>{text('feedback.reported.body')}</p>
           <div className="feedback-prompt-actions">
             {guideLink('feedback.reported.comment', FEEDBACK_COMMENTS_URL)}
-            {discordLink}
             <Button variant="quiet" size="small" onClick={onDismiss}>
               {text('feedback.reported.close')}
             </Button>
           </div>
         </>
       )}
+
+      {discordFooter}
     </aside>
   )
 }
