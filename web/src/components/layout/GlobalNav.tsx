@@ -48,7 +48,8 @@ export function GlobalNav({
   const menuToggleRef = useRef<HTMLButtonElement | null>(null)
   const activeTab = TAB_DETAILS[tab]
 
-  // Full header, compact (no version label) or menu: whichever is widest and still fits.
+  // Full header, compact (no version label), either one wider than the page, or the menu:
+  // the first that fits on one line.
   useNavLayout(headerRef, `${locale}:${changelogUnseen}`, () => onMenuOpenChange(false))
 
   // The narrow-screen menu closes on Escape or on a tap anywhere outside the header.

@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.91] - 2026-12-02
+
+### Changed
+- On wide screens, languages with longer labels now get a wider header with every tab visible instead of switching to the menu.
+
 ## [1.2.90] - 2026-12-02
 
 ### Fixed

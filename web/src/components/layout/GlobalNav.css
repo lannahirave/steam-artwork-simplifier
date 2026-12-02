@@ -1,4 +1,5 @@
 .global-nav {
+  --nav-wide-width: 1400px;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -221,9 +222,10 @@
   color: var(--ink-inverse);
 }
 
-/* The header picks its layout by measuring what fits (useNavLayout in GlobalNav.tsx):
+/* The header picks its layout by measuring what fits (useNavLayout.ts):
    'full' shows everything; 'compact' drops the version label (the Changelog dialog marks the
-   running version instead); 'menu' folds the tabs and settings into one menu. Labels never wrap,
+   running version instead); 'menu' folds the tabs and settings into one menu. Before the menu,
+   'data-wide' lets the header grow past the page width. Labels never wrap,
    so a header that does not fit shows up as overflow, which is what the measurement checks. */
 .global-nav:not([data-layout='menu']) .global-nav-link,
 .global-nav:not([data-layout='menu']) .nav-help,
@@ -233,6 +235,12 @@
 
 .global-nav[data-layout='compact'] .global-nav-actions .nav-version {
   display: none;
+}
+
+/* Text that does not fit at the page width may use more of a wide screen before the menu takes
+   over. The header then no longer lines up with the page, so this is tried after 'compact'. */
+.global-nav[data-wide] .global-nav-inner {
+  width: min(var(--nav-wide-width), calc(100vw - (var(--shell-inline) * 2)));
 }
 
 /* The menu layout: one header row (brand + menu button). The tabs and settings fold into a panel
