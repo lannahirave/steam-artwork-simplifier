@@ -114,3 +114,13 @@
     width: auto;
   }
 }
+
+.feedback-prompt-discord {
+  gap: 0.4rem;
+}
+
+.feedback-prompt-discord svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}

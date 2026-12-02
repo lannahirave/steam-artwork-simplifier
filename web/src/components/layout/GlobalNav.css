@@ -227,6 +227,15 @@
   .global-nav-actions .nav-version {
     display: none;
   }
+
+  /* Tighter gaps pay for the Discord icon, so the two-word tabs stay on one line. */
+  .global-nav-links {
+    gap: 0.8rem;
+  }
+
+  .global-nav-actions {
+    gap: 0.5rem;
+  }
 }
 
 @media (max-width: 980px) {
@@ -331,5 +340,39 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+}
+
+/* Discord: the mark alone, sized and lit like the theme toggle next to it. */
+.nav-discord {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 160ms ease;
+}
+
+.nav-discord svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.nav-discord:hover,
+.nav-discord:focus-visible {
+  color: var(--ink-inverse);
+}
+
+.nav-discord:focus-visible {
+  outline: 2px solid var(--apple-blue);
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+@media (max-width: 980px) {
+  .nav-discord {
+    width: 44px;
+    height: 44px;
   }
 }

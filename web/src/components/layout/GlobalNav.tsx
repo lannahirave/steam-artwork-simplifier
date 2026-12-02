@@ -6,6 +6,7 @@ import type { AppLocale } from '../../i18n/messages'
 import type { AppTheme } from '../../theme'
 // Before LanguagePicker so its styles keep coming after the nav's, as they did in App.css.
 import './GlobalNav.css'
+import { DISCORD_URL, DiscordIcon } from '../DiscordIcon'
 import { LanguagePicker } from '../LanguagePicker'
 import { ThemeIcon } from '../ThemeIcon'
 
@@ -134,6 +135,17 @@ export function GlobalNav({
                 </>
               )}
             </button>
+            {/* Icon only: the header has no room for another word at common laptop widths. */}
+            <a
+              className="nav-discord"
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noreferrer"
+              title={intl.formatMessage({ id: 'app.nav.discord' })}
+            >
+              <DiscordIcon />
+              <span className="visually-hidden">{intl.formatMessage({ id: 'app.nav.discord' })}</span>
+            </a>
             <a className="nav-source" href="https://github.com/lannahirave/steam-artwork-simplifier">
               {intl.formatMessage({ id: 'app.nav.github' })}
             </a>

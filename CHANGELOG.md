@@ -2,6 +2,11 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.87] - 2026-12-02
+
+### Added
+- A **Discord** button in the header and in the feedback popup opens the community Discord server in a new tab.
+
 ## [1.2.80] - 2026-11-28
 
 ### Fixed
