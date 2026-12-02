@@ -90,6 +90,15 @@
 
   .tour-invite p {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Long labels (Tamil, Malayalam) would otherwise push the close button off a phone screen. */
+  .tour-invite .tour-invite-start {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
   }
 }
 

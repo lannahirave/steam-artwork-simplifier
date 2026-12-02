@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { IntlProvider } from 'react-intl'
+import { IntlProvider, ReactIntlErrorCode, type IntlConfig } from 'react-intl'
 import App from './App'
 import {
   DEFAULT_LOCALE,
@@ -20,6 +20,17 @@ import {
   watchSystemTheme,
   type AppTheme,
 } from './theme'
+
+// Browsers ship no number or date data for some of our languages (Hausa,
+// Odia, Georgian, Sinhala and others). react-intl then formats
+// those values with English conventions, which is fine, but it also reports a
+// MissingDataError on every render. Other errors still log in development,
+// like react-intl's default handler.
+const handleIntlError: IntlConfig['onError'] = (error) => {
+  if (error.code !== ReactIntlErrorCode.MISSING_DATA && import.meta.env.DEV) {
+    console.error(error)
+  }
+}
 
 function getNavigatorLanguages(): string[] {
   return Array.from(navigator.languages?.length ? navigator.languages : [navigator.language])
@@ -109,7 +120,11 @@ export function AppRoot() {
   }
 
   return (
-    <IntlProvider locale={locale} messages={messagesByLocale[locale]}>
+    <IntlProvider
+      locale={locale}
+      messages={messagesByLocale[locale]}
+      onError={handleIntlError}
+    >
       <App
         locale={locale}
         onLocaleChange={handleLocaleChange}

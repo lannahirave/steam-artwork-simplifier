@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { IntlProvider } from 'react-intl'
-import { messagesByLocale } from '../i18n/messages'
+import { messagesByLocale, SUPPORTED_LOCALES } from '../i18n/messages'
 import { filterLanguages } from '../lib/languageSearch'
 import { LanguagePicker } from './LanguagePicker'
 
@@ -56,9 +56,12 @@ describe('LanguagePicker', () => {
     renderPicker((locale) => picked.push(locale))
     await userEvent.click(screen.getByRole('button', { name: /language/i }))
     await userEvent.keyboard('span')
-    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['EspañolSpanish'])
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Español (Latinoamérica)Spanish (Latin America)',
+      'Español (España)Spanish (Spain)',
+    ])
     await userEvent.keyboard('{Enter}')
-    expect(picked).toEqual(['es'])
+    expect(picked).toEqual(['es-419'])
     expect(screen.queryByRole('listbox')).toBeNull()
   })
 
@@ -68,7 +71,7 @@ describe('LanguagePicker', () => {
     const trigger = screen.getByRole('button', { name: /language/i })
     await userEvent.click(trigger)
     await userEvent.keyboard('{ArrowDown}{Enter}')
-    expect(picked).toEqual(['uk'])
+    expect(picked).toEqual([SUPPORTED_LOCALES[1]])
 
     await userEvent.click(trigger)
     await userEvent.keyboard('zzz')

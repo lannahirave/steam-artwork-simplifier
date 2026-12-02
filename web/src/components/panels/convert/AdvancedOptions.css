@@ -38,8 +38,8 @@
 .advanced-options-heading {
   display: grid;
   gap: 0.15rem;
+  min-width: 0;
   margin-inline-end: auto;
-
 }
 
 .advanced-options-heading strong {
@@ -57,6 +57,9 @@
   font-size: 0.82rem;
   font-weight: 600;
   text-align: end;
+  /* Long single words (Tamil, Malayalam) must wrap so the +/- icon stays inside on phones. */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .advanced-options-groups {
@@ -91,6 +94,9 @@
 .form-grid > .lossy-group {
   padding: 1rem;
   display: grid;
+  /* minmax(0, 1fr) lets long unbroken words (Malayalam) wrap instead of
+     widening the column past a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 

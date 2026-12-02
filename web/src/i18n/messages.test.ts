@@ -4,7 +4,9 @@ import {
   detectSystemLocale,
   getRouteLocale,
   getLocaleDirection,
+  localeEnglishNames,
   normalizeLocale,
+  SUPPORTED_LOCALES,
 } from './messages'
 
 function locationLike(pathname: string, search = '', hash = ''): Pick<Location, 'pathname' | 'search' | 'hash'> {
@@ -24,18 +26,29 @@ describe('locale routing helpers', () => {
     expect(normalizeLocale('zh-CN')).toBe('zh')
     expect(normalizeLocale('ar-SA')).toBe('ar')
     expect(normalizeLocale('ar-EG')).toBe('ar')
-    expect(normalizeLocale('ru-RU')).toBeNull()
+    expect(normalizeLocale('ru-RU')).toBe('ru')
+    expect(normalizeLocale('nb-NO')).toBe('no')
+    expect(normalizeLocale('nn')).toBe('no')
+    expect(normalizeLocale('no')).toBe('no')
+    expect(normalizeLocale('es-ES')).toBe('es')
+    expect(normalizeLocale('es')).toBe('es')
+    expect(normalizeLocale('es-MX')).toBe('es-419')
+    expect(normalizeLocale('es-419')).toBe('es-419')
+    expect(normalizeLocale('es-AR')).toBe('es-419')
+    expect(normalizeLocale('pt-BR')).toBe('pt')
+    expect(normalizeLocale('xh-ZA')).toBeNull()
   })
 
   it('detects the first supported system locale', () => {
-    expect(detectSystemLocale(['ru-RU', 'cs-CZ', 'uk-UA'])).toBe('cs')
-    expect(detectSystemLocale(['ru-RU'])).toBeNull()
+    expect(detectSystemLocale(['xh-ZA', 'cs-CZ', 'uk-UA'])).toBe('cs')
+    expect(detectSystemLocale(['xh-ZA'])).toBeNull()
   })
 
   it('reads exact supported locale prefixes from paths', () => {
     expect(getRouteLocale('/uk')).toBe('uk')
     expect(getRouteLocale('/uk/')).toBe('uk')
     expect(getRouteLocale('/uk/foo?x#y')).toBe('uk')
+    expect(getRouteLocale('/es-419/')).toBe('es-419')
     expect(getRouteLocale('/uk-UA')).toBeNull()
     expect(getRouteLocale('/foo')).toBeNull()
   })
@@ -53,5 +66,15 @@ describe('locale direction', () => {
     expect(getLocaleDirection('he')).toBe('rtl')
     expect(getLocaleDirection('en')).toBe('ltr')
     expect(getLocaleDirection('uk')).toBe('ltr')
+  })
+})
+
+describe('language order', () => {
+  it('lists English first, then every other language alphabetically by English name', () => {
+    const [first, ...rest] = SUPPORTED_LOCALES
+    expect(first).toBe('en')
+    const names = rest.map((code) => localeEnglishNames[code])
+    // oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; the TS lib target predates toSorted
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')))
   })
 })
