@@ -87,7 +87,7 @@
   "feedback.problem.quality": "الجودة منخفضة جدًا",
   "feedback.problem.other": "شيء آخر",
   "feedback.reported.title": "شكرًا، تم التسجيل.",
-  "feedback.reported.body": "لإصلاح المشكلة، صِف ما حدث في تعليقات دليل Steam.",
+  "feedback.reported.body": "لإصلاح المشكلة، صِف ما حدث في تعليقات دليل Steam أو على Discord.",
   "feedback.reported.comment": "التعليق على دليل Steam",
   "feedback.reported.close": "تم",
   "feedback.dismiss": "تجاهل",

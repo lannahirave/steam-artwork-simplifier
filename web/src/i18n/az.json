@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Keyfiyyət çox aşağıdır",
   "feedback.problem.other": "Başqa problem",
   "feedback.reported.title": "Təşəkkürlər, qeyd etdik.",
-  "feedback.reported.body": "Problemin həlli üçün baş verənləri Steam bələdçisinin şərhlərində təsvir edin.",
+  "feedback.reported.body": "Problemin həlli üçün baş verənləri Steam bələdçisinin şərhlərində və ya Discord-da təsvir edin.",
   "feedback.reported.comment": "Steam bələdçisinə şərh yaz",
   "feedback.reported.close": "Hazırdır",
   "feedback.dismiss": "Bağla",

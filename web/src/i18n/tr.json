@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Kalite çok düşük",
   "feedback.problem.other": "Başka bir şey",
   "feedback.reported.title": "Teşekkürler, not edildi.",
-  "feedback.reported.body": "Düzeltilmesi için ne olduğunu Steam rehberinin yorumlarında anlatın.",
+  "feedback.reported.body": "Düzeltilmesi için ne olduğunu Steam rehberinin yorumlarında veya Discord'da anlatın.",
   "feedback.reported.comment": "Steam rehberine yorum yaz",
   "feedback.reported.close": "Bitti",
   "feedback.dismiss": "Kapat",

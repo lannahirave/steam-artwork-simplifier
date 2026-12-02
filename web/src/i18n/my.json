@@ -87,7 +87,7 @@
   "feedback.problem.quality": "အရည်အသွေး အလွန်နိမ့်နေသည်",
   "feedback.problem.other": "အခြားပြဿနာ",
   "feedback.reported.title": "ကျေးဇူးတင်ပါသည်၊ မှတ်သားထားပါပြီ။",
-  "feedback.reported.body": "ပြင်ဆင်နိုင်ရန် ဖြစ်ပျက်ခဲ့သည်ကို Steam လမ်းညွှန်၏ မှတ်ချက်များတွင် ဖော်ပြပါ။",
+  "feedback.reported.body": "ပြင်ဆင်နိုင်ရန် ဖြစ်ပျက်ခဲ့သည်ကို Steam လမ်းညွှန်၏ မှတ်ချက်များ သို့မဟုတ် Discord တွင် ဖော်ပြပါ။",
   "feedback.reported.comment": "Steam လမ်းညွှန်တွင် မှတ်ချက်ရေးမည်",
   "feedback.reported.close": "ပြီးပြီ",
   "feedback.dismiss": "ပိတ်မည်",

@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Качеството е твърде ниско",
   "feedback.problem.other": "Нещо друго",
   "feedback.reported.title": "Благодарим, отбелязахме го.",
-  "feedback.reported.body": "За да бъде поправено, опишете какво се случи в коментарите към ръководството в Steam.",
+  "feedback.reported.body": "За да бъде поправено, опишете какво се случи в коментарите към ръководството в Steam или в Discord.",
   "feedback.reported.comment": "Коментар към ръководството в Steam",
   "feedback.reported.close": "Готово",
   "feedback.dismiss": "Затваряне",

@@ -87,7 +87,7 @@
   "feedback.problem.quality": "质量太低",
   "feedback.problem.other": "其他问题",
   "feedback.reported.title": "谢谢，已记录。",
-  "feedback.reported.body": "如需修复，请在 Steam 指南的评论中描述发生了什么。",
+  "feedback.reported.body": "如需修复，请在 Steam 指南的评论或 Discord 中描述发生了什么。",
   "feedback.reported.comment": "在 Steam 指南上评论",
   "feedback.reported.close": "完成",
   "feedback.dismiss": "关闭",

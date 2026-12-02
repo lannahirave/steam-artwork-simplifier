@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Die Qualität ist zu niedrig",
   "feedback.problem.other": "Etwas anderes",
   "feedback.reported.title": "Danke, notiert.",
-  "feedback.reported.body": "Damit es behoben wird, beschreibe in den Kommentaren der Steam-Anleitung, was passiert ist.",
+  "feedback.reported.body": "Damit es behoben wird, beschreibe in den Kommentaren der Steam-Anleitung oder auf Discord, was passiert ist.",
   "feedback.reported.comment": "Steam-Anleitung kommentieren",
   "feedback.reported.close": "Fertig",
   "feedback.dismiss": "Schließen",

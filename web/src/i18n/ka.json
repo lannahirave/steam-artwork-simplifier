@@ -87,7 +87,7 @@
   "feedback.problem.quality": "ხარისხი ძალიან დაბალია",
   "feedback.problem.other": "სხვა რამ",
   "feedback.reported.title": "გმადლობთ, გავითვალისწინებთ.",
-  "feedback.reported.body": "პრობლემის გამოსასწორებლად აღწერეთ მომხდარი Steam-ის გზამკვლევის კომენტარებში.",
+  "feedback.reported.body": "პრობლემის გამოსასწორებლად აღწერეთ მომხდარი Steam-ის გზამკვლევის კომენტარებში ან Discord-ზე.",
   "feedback.reported.comment": "დაწერეთ კომენტარი Steam-ის გზამკვლევზე",
   "feedback.reported.close": "მზადაა",
   "feedback.dismiss": "დახურვა",

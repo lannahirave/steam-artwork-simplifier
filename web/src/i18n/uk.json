@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Надто низька якість",
   "feedback.problem.other": "Щось інше",
   "feedback.reported.title": "Дякую, враховано.",
-  "feedback.reported.body": "Щоб це виправити, опишіть, що сталося, у коментарях до посібника у Steam.",
+  "feedback.reported.body": "Щоб це виправити, опишіть, що сталося, у коментарях до посібника у Steam або в Discord.",
   "feedback.reported.comment": "Прокоментувати посібник",
   "feedback.reported.close": "Готово",
   "feedback.dismiss": "Закрити",

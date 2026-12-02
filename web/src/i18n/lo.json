@@ -87,7 +87,7 @@
   "feedback.problem.quality": "ຄຸນນະພາບຕ່ຳເກີນໄປ",
   "feedback.problem.other": "ບັນຫາອື່ນ",
   "feedback.reported.title": "ຂອບໃຈ, ຮັບຊາບແລ້ວ.",
-  "feedback.reported.body": "ເພື່ອໃຫ້ເຮົາແກ້ໄຂໄດ້ ກະລຸນາອະທິບາຍສິ່ງທີ່ເກີດຂຶ້ນໃນຄຳເຫັນຂອງຄູ່ມື Steam.",
+  "feedback.reported.body": "ເພື່ອໃຫ້ເຮົາແກ້ໄຂໄດ້ ກະລຸນາອະທິບາຍສິ່ງທີ່ເກີດຂຶ້ນໃນຄຳເຫັນຂອງຄູ່ມື Steam ຫຼື ໃນ Discord.",
   "feedback.reported.comment": "ຂຽນຄຳເຫັນໃນຄູ່ມື Steam",
   "feedback.reported.close": "ສຳເລັດ",
   "feedback.dismiss": "ປິດ",

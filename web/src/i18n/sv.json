@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Kvaliteten är för låg",
   "feedback.problem.other": "Något annat",
   "feedback.reported.title": "Tack, noterat.",
-  "feedback.reported.body": "Beskriv vad som hände i kommentarerna till Steam-guiden, så kan det åtgärdas.",
+  "feedback.reported.body": "Beskriv vad som hände i kommentarerna till Steam-guiden eller på Discord, så kan det åtgärdas.",
   "feedback.reported.comment": "Kommentera Steam-guiden",
   "feedback.reported.close": "Klar",
   "feedback.dismiss": "Stäng",

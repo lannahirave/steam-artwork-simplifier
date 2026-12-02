@@ -87,7 +87,7 @@
   "feedback.problem.quality": "কোয়ালিটি খুব কম",
   "feedback.problem.other": "অন্য কিছু",
   "feedback.reported.title": "ধন্যবাদ, নোট করা হলো।",
-  "feedback.reported.body": "সমস্যাটি ঠিক করাতে Steam গাইডের মন্তব্যে কী হয়েছিল লিখে জানান।",
+  "feedback.reported.body": "সমস্যাটি ঠিক করাতে Steam গাইডের মন্তব্যে বা Discord-এ কী হয়েছিল লিখে জানান।",
   "feedback.reported.comment": "Steam গাইডে মন্তব্য করুন",
   "feedback.reported.close": "সম্পন্ন",
   "feedback.dismiss": "সরিয়ে দিন",

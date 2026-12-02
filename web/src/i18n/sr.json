@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Квалитет је пренизак",
   "feedback.problem.other": "Нешто друго",
   "feedback.reported.title": "Хвала, забележили смо.",
-  "feedback.reported.body": "Опишите шта се догодило у коментарима Steam водича како бисмо могли да исправимо проблем.",
+  "feedback.reported.body": "Опишите шта се догодило у коментарима Steam водича или на Discord-у како бисмо могли да исправимо проблем.",
   "feedback.reported.comment": "Коментаришите Steam водич",
   "feedback.reported.close": "Готово",
   "feedback.dismiss": "Одбаци",

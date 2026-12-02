@@ -87,7 +87,7 @@
   "feedback.problem.quality": "画質が低すぎる",
   "feedback.problem.other": "その他",
   "feedback.reported.title": "ありがとうございます。記録しました。",
-  "feedback.reported.body": "修正のために、何が起きたかを Steam ガイドのコメントで教えてください。",
+  "feedback.reported.body": "修正のために、何が起きたかを Steam ガイドのコメントまたは Discord で教えてください。",
   "feedback.reported.comment": "Steam ガイドにコメントする",
   "feedback.reported.close": "完了",
   "feedback.dismiss": "閉じる",

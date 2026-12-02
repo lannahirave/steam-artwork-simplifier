@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Tá an cháilíocht ró-íseal",
   "feedback.problem.other": "Rud éigin eile",
   "feedback.reported.title": "Go raibh maith agat, tá sé nótáilte.",
-  "feedback.reported.body": "Chun go ndeiseofar é, déan cur síos ar a tharla sna tráchtanna ar an treoir ar Steam.",
+  "feedback.reported.body": "Chun go ndeiseofar é, déan cur síos ar a tharla sna tráchtanna ar an treoir ar Steam nó ar Discord.",
   "feedback.reported.comment": "Déan trácht ar an treoir ar Steam",
   "feedback.reported.close": "Críochnaithe",
   "feedback.dismiss": "Dún",

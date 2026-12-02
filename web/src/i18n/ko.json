@@ -87,7 +87,7 @@
   "feedback.problem.quality": "품질이 너무 낮아요",
   "feedback.problem.other": "기타",
   "feedback.reported.title": "감사합니다. 기록했어요.",
-  "feedback.reported.body": "문제를 고칠 수 있도록 Steam 가이드 댓글에 어떤 일이 있었는지 알려 주세요.",
+  "feedback.reported.body": "문제를 고칠 수 있도록 Steam 가이드 댓글이나 Discord에 어떤 일이 있었는지 알려 주세요.",
   "feedback.reported.comment": "Steam 가이드에 댓글 달기",
   "feedback.reported.close": "완료",
   "feedback.dismiss": "닫기",

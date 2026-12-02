@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Чанар хэт муу байна",
   "feedback.problem.other": "Өөр асуудал",
   "feedback.reported.title": "Баярлалаа, тэмдэглэж авлаа.",
-  "feedback.reported.body": "Асуудлыг засуулахын тулд юу болсныг Steam зааврын сэтгэгдэлд бичнэ үү.",
+  "feedback.reported.body": "Асуудлыг засуулахын тулд юу болсныг Steam зааврын сэтгэгдэлд эсвэл Discord дээр бичнэ үү.",
   "feedback.reported.comment": "Steam зааварт сэтгэгдэл бичих",
   "feedback.reported.close": "Болсон",
   "feedback.dismiss": "Хаах",

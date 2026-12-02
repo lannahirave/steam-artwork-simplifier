@@ -87,7 +87,7 @@
   "feedback.problem.quality": "Gæðin eru of lítil",
   "feedback.problem.other": "Eitthvað annað",
   "feedback.reported.title": "Takk, við höfum skráð þetta.",
-  "feedback.reported.body": "Lýstu því sem gerðist í athugasemdum við Steam-leiðbeiningarnar svo hægt sé að laga það.",
+  "feedback.reported.body": "Lýstu því sem gerðist í athugasemdum við Steam-leiðbeiningarnar eða á Discord svo hægt sé að laga það.",
   "feedback.reported.comment": "Skrifa athugasemd við Steam-leiðbeiningarnar",
   "feedback.reported.close": "Lokið",
   "feedback.dismiss": "Loka",
