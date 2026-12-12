@@ -2,6 +2,13 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.93] - 2026-12-12
+
+### Changed
+
+- Explore the new Home tab in all 76 supported languages, start converting or take the guided tour.
+- Cycle through seven GIF sketches on Home and preview each in all five Steam layouts. A still preview appears until the animation finishes loading.
+
 ## [1.2.91] - 2026-12-02
 
 ### Changed

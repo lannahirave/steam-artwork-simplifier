@@ -8,6 +8,12 @@ export interface TabDetail {
 }
 
 export const TAB_DETAILS: Record<TabKey, TabDetail> = {
+  // The Home tab has its own heading and copy, so it shows no overview band.
+  home: {
+    label: 'app.nav.home',
+    summary: 'app.tabs.home.summary',
+    points: [],
+  },
   convert: {
     label: 'app.nav.convert',
     summary: 'app.tabs.convert.summary',

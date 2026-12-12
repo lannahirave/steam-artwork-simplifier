@@ -43,6 +43,13 @@ async function markOnboardingComplete(page: Page): Promise<void> {
   }, ONBOARDING_STORAGE_KEY)
 }
 
+/** The Studio opens on Home; most tests start on Convert, through Home's Start converting button (any language or header layout). */
+async function gotoConvert(page: Page, path = '/'): Promise<void> {
+  await page.goto(path)
+  await page.locator('.intro-start').click()
+  await expect(page.locator('#workspace')).toBeVisible()
+}
+
 /** The spotlight hugs the step's control (8px padding), and the tour card never covers it. */
 async function expectSpotlightOn(page: Page, targetName: string): Promise<void> {
   const target = page.locator(`[data-onboarding-target="${targetName}"]`)
@@ -73,12 +80,66 @@ async function expectSpotlightOn(page: Page, targetName: string): Promise<void> 
   }).toBe(true)
 }
 
-test('renders convert tab by default', async ({ page }) => {
+test('Home keeps the still visible until the GIF loads', async ({ page }) => {
+  await markOnboardingComplete(page)
+  const gate = Promise.withResolvers<void>()
+  await page.route('**/sketches/chase.gif', async route => {
+    await gate.promise
+    await route.continue()
+  })
+  await page.goto('/en')
+  const preview = page.locator('.intro-preview')
+  await expect(preview).toHaveAttribute('aria-busy', 'true')
+  await expect(preview.locator('img')).toHaveAttribute('src', '/sketches/chase.png')
+  gate.resolve()
+  await expect(preview).toHaveAttribute('aria-busy', 'false')
+  await expect(preview.locator('img')).toHaveAttribute('src', /^blob:/)
+})
+
+test('opens on the Home tab, which leads into Convert', async ({ page }) => {
   await markOnboardingComplete(page)
   await page.goto('/')
   await expect(page).toHaveURL(/\/en$/)
-  await expect(page.getByRole('heading', { name: /Steam Artwork Studio/i })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: /Steam Artwork Studio/i })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Run Conversion' })).toHaveCount(0)
+
+  const gallery = page.getByRole('region', { name: 'One generated clip, cut for every Steam layout' })
+  await expect(gallery.locator('.intro-preview img')).toHaveAttribute('src', /^blob:/)
+  await expect(gallery.locator('button[aria-pressed]')).toHaveCount(5)
+  const play = gallery.getByRole('button', { name: 'Play', exact: true })
+  await expect(gallery).toHaveAttribute('data-video', 'chase')
+  await gallery.getByRole('button', { name: 'Pause', exact: true }).click()
+  await play.click()
+  await gallery.getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect(play).toBeVisible()
+  for (const sketch of ['vanish', 'fisherman', 'whale', 'surfer', 'echoes', 'midnight', 'chase']) {
+    await gallery.getByRole('button', { name: 'Next sketch' }).click()
+    await expect(gallery).toHaveAttribute('data-video', sketch)
+  }
+
+  const previous = gallery.getByRole('button', { name: 'Previous layout' })
+  const next = gallery.getByRole('button', { name: 'Next layout' })
+  await previous.click()
+  await expect(previous).toBeDisabled()
+  for (let step = 0; step < 4; step += 1) {
+    await next.click()
+    await expect(previous).toBeEnabled()
+  }
+  await expect(next).toBeDisabled()
+  await expect(gallery.locator('.intro-preview')).toHaveAttribute('data-layout', 'workshop-3')
+  await expect(gallery.locator('.intro-preview img')).toHaveCount(15)
+  await expect(gallery.getByText('15 GIFs')).toBeVisible()
+  await gallery.locator('button[aria-pressed]').first().click()
+  await expect(previous).toBeDisabled()
+
+  await page.getByRole('button', { name: 'Start converting' }).click()
+  await expect(page.getByRole('button', { name: 'Convert', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: 'Run Conversion' })).toBeVisible()
+
+  // The brand goes back home.
+  await page.getByRole('button', { name: 'Steam Artwork Studio' }).click()
+  await expect(page.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute('aria-pressed', 'true')
   const sourceLink = page.getByRole('link', { name: 'GitHub' }).first()
   await expect(sourceLink).toHaveAttribute(
     'href',
@@ -96,7 +157,7 @@ test('renders convert tab by default', async ({ page }) => {
 
 test('keeps advanced conversion controls behind a collapsed disclosure', async ({ page }) => {
   await markOnboardingComplete(page)
-  await page.goto('/')
+  await gotoConvert(page)
 
   const advancedOptions = page.getByTestId('advanced-options')
   const advancedSummary = page.getByTestId('advanced-options-summary')
@@ -131,7 +192,12 @@ for (const locale of ['en', 'uk', 'cs', 'es', 'zh'] as const) {
 
 test('language switch updates the locale route', async ({ page }) => {
   await markOnboardingComplete(page)
-  await page.goto('/uk')
+  await gotoConvert(page, '/uk')
+  // Ukrainian labels can be too long for the header at this width; it then folds into the menu.
+  const menuToggle = page.locator('.nav-menu-toggle')
+  if (await menuToggle.isVisible()) {
+    await menuToggle.click()
+  }
   await page.locator('.nav-language-trigger').click()
   const languagePanel = page.locator('.nav-language-panel')
   await languagePanel.getByRole('combobox').fill('engl')
@@ -143,7 +209,7 @@ test('language switch updates the locale route', async ({ page }) => {
 
 test('shows browser warning and fail-fast diagnostics when isolation simulation is enabled', async ({ page }) => {
   await markOnboardingComplete(page)
-  await page.goto('/?noiso=1')
+  await gotoConvert(page, '/?noiso=1')
   await expect(page).toHaveURL(/\/en\?noiso=1$/)
   await expect(page.getByRole('heading', { name: 'Media to GIF' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Conversion may not run in this browser' })).toBeVisible()
@@ -167,7 +233,7 @@ for (const userAgent of CHROME_DESKTOP_USER_AGENTS) {
     const page = await context.newPage()
     try {
       await markOnboardingComplete(page)
-      await page.goto('/')
+      await gotoConvert(page)
       await expect(page.getByRole('heading', { name: 'Media to GIF' })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Conversion may not run in this browser' })).toHaveCount(0)
     } finally {
@@ -182,7 +248,7 @@ for (const mobileUa of CHROME_MOBILE_USER_AGENTS) {
     const page = await context.newPage()
     try {
       await markOnboardingComplete(page)
-      await page.goto('/')
+      await gotoConvert(page)
       const warning = page.locator('.browser-support-warning')
       await expect(page.getByRole('heading', { name: 'Media to GIF' })).toBeVisible()
       await expect(warning.getByRole('heading', { name: 'Conversion may not run in this browser' })).toBeVisible()
@@ -235,6 +301,11 @@ test('offers the tour once and allows reopening from help', async ({ page }) => 
   const invite = page.locator('.tour-invite')
   const convertTab = page.getByRole('button', { name: 'Convert', exact: true })
   const editor = page.locator('dialog.source-editor')
+
+  // Home offers the tour itself, so the note waits for the other tabs.
+  await expect(page.getByRole('button', { name: 'Take the tour' })).toBeVisible()
+  await expect(invite).toHaveCount(0)
+  await convertTab.click()
 
   // A first visit gets a quiet offer, not the tour: no dimming, no spotlight, focus and scroll left alone.
   await expect(invite).toBeVisible()
@@ -341,7 +412,7 @@ test('offers the tour once and allows reopening from help', async ({ page }) => 
 })
 
 test('dismissing the tour offer is remembered', async ({ page }) => {
-  await page.goto('/')
+  await gotoConvert(page)
   const invite = page.locator('.tour-invite')
   await invite.getByRole('button', { name: 'Dismiss' }).click()
   await expect(invite).toHaveCount(0)
@@ -354,14 +425,24 @@ test('dismissing the tour offer is remembered', async ({ page }) => {
 
   // Escape from inside the offer dismisses it too.
   await page.evaluate((storageKey) => localStorage.removeItem(storageKey), ONBOARDING_STORAGE_KEY)
-  await page.reload()
+  await gotoConvert(page)
   await invite.getByRole('button', { name: 'Take the tour' }).focus()
   await page.keyboard.press('Escape')
   await expect(invite).toHaveCount(0)
 })
 
-test('the tour follows the user in and out of Edit source', async ({ page }) => {
+test('Take the tour on Home runs the tour on Convert', async ({ page }) => {
   await page.goto('/')
+  const guide = page.getByLabel('Onboarding guide')
+  await page.getByRole('button', { name: 'Take the tour' }).click()
+  await expect(page.getByRole('button', { name: 'Convert', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(guide.getByRole('heading', { name: 'Choose where it goes' })).toBeVisible()
+  await expectSpotlightOn(page, 'preset')
+  await expect(page.locator('.tour-invite')).toHaveCount(0)
+})
+
+test('the tour follows the user in and out of Edit source', async ({ page }) => {
+  await gotoConvert(page)
   const guide = page.getByLabel('Onboarding guide')
   const editor = page.locator('dialog.source-editor')
   await page.locator('.tour-invite').getByRole('button', { name: 'Take the tour' }).click()
@@ -392,7 +473,7 @@ test('the tour follows the user in and out of Edit source', async ({ page }) => 
 
 test('offers the sample clip only during the tour', async ({ page }) => {
   await markOnboardingComplete(page)
-  await page.goto('/')
+  await gotoConvert(page)
 
   const sampleButton = page.getByRole('button', { name: 'Use sample clip' })
   await expect(page.locator('[data-onboarding-target="source"] input[type="file"]')).toBeVisible()
@@ -423,7 +504,7 @@ test('folds the tabs and settings into a menu on narrow screens', async ({ page 
   const toggle = page.getByRole('button', { name: 'Menu' })
   const libraryTab = page.getByRole('button', { name: 'Library', exact: true })
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  await expect(toggle).toContainText('Convert')
+  await expect(toggle).toContainText('Home')
   await expect(libraryTab).toBeHidden()
   // The header fits: nothing pushes the page wider than the screen.
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)

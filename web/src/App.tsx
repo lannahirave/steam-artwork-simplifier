@@ -7,6 +7,7 @@ import {
 import { OnboardingTour } from './components/OnboardingTour'
 import { TourInvite } from './components/TourInvite'
 import { RuntimeFailureDialog } from './components/RuntimeFailureDialog'
+import { IntroPanel } from './components/intro/IntroPanel'
 import { ConvertPanel } from './components/panels/ConvertPanel'
 import { GuidesPanel } from './components/panels/GuidesPanel'
 import { LibraryPanel } from './components/panels/LibraryPanel'
@@ -35,7 +36,7 @@ interface AppProps {
 }
 
 function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
-  const [tab, setTab] = useState<TabKey>('convert')
+  const [tab, setTab] = useState<TabKey>('home')
   /** A first visit is offered the tour (a quiet note); it runs only when someone asks for it. */
   const [tourInvited, setTourInvited] = useState(() => !getStoredOnboardingComplete())
   const [showOnboarding, setShowOnboarding] = useState(false)
@@ -49,8 +50,10 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
     setMenuOpen(false)
   }
 
+  /** The tour runs on Convert, so it switches there in the same render that opens it. */
   function reopenOnboarding(): void {
     setMenuOpen(false)
+    setTab('convert')
     setTourInvited(false)
     setOnboardingRun((current) => current + 1)
     setShowOnboarding(true)
@@ -64,10 +67,20 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
   function openConvertWorkspace(): void {
     setMenuOpen(false)
     setTab('convert')
-    document.getElementById('workspace')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
+    // Coming from Intro, the workspace exists only after this render.
+    window.requestAnimationFrame(() => {
+      document.getElementById('workspace')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
     })
+  }
+
+  /** The brand goes home: the Intro tab, from the top. */
+  function openHome(): void {
+    setMenuOpen(false)
+    setTab('home')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function openChangelog(): void {
@@ -85,7 +98,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
     })
   }
 
-  const tabPanels: Record<TabKey, ReactNode> = {
+  const tabPanels: Record<Exclude<TabKey, 'home'>, ReactNode> = {
     convert: <ConvertPanel onboardingTarget="convert" onOpenLibrary={openLibrary} sampleAvailable={showOnboarding || tourInvited} />,
     library: <LibraryPanel onboardingTarget="library" />,
     patch: <PatchToolsPanel onboardingTarget="patch" />,
@@ -104,7 +117,7 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
         onLocaleChange={onLocaleChange}
         theme={theme}
         onThemeToggle={onThemeToggle}
-        onBrandClick={openConvertWorkspace}
+        onBrandClick={openHome}
         onHelp={reopenOnboarding}
         changelogUnseen={changelogUnseen}
         onOpenChangelog={openChangelog}
@@ -125,19 +138,29 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
           onOpenChange={setShowOnboarding}
           onSelectTab={setTab}
         />
-        {tourInvited && <TourInvite onStart={reopenOnboarding} onDismiss={dismissTourInvite} />}
+        {/* Intro has its own Take the tour, so the note waits for the other tabs. */}
+        {tourInvited && tab !== 'home' && <TourInvite onStart={reopenOnboarding} onDismiss={dismissTourInvite} />}
 
-        <Hero onOpenConvert={openConvertWorkspace} />
+        {/* The providers stay mounted on Intro, so a conversion keeps running while it is open. */}
+        <ConvertProvider>
+          <PatchToolsProvider>
+            <SteamHelpersProvider>
+              {tab === 'home' ? (
+                <IntroPanel onStart={openConvertWorkspace} onTour={reopenOnboarding} />
+              ) : (
+                <>
+                  <Hero onOpenConvert={openConvertWorkspace} />
 
-        <OverviewBand tab={tab} />
+                  <OverviewBand tab={tab} />
 
-        <section id="workspace" className="workspace-frame">
-          <ConvertProvider>
-            <PatchToolsProvider>
-              <SteamHelpersProvider>{tabPanels[tab]}</SteamHelpersProvider>
-            </PatchToolsProvider>
-          </ConvertProvider>
-        </section>
+                  <section id="workspace" className="workspace-frame">
+                    {tabPanels[tab]}
+                  </section>
+                </>
+              )}
+            </SteamHelpersProvider>
+          </PatchToolsProvider>
+        </ConvertProvider>
 
         <AppFooter />
       </main>
