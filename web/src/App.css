@@ -119,7 +119,6 @@ textarea {
   padding-inline: max(var(--shell-inline), calc((100vw - var(--content-width)) / 2));
 }
 
-.hero,
 .overview-band,
 .workspace-frame,
 .app-disclaimer {
@@ -134,8 +133,7 @@ textarea {
   font-weight: 600;
 }
 
-.hero h1,
-.overview-copy h2 {
+.overview-copy h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
@@ -159,7 +157,7 @@ textarea {
   text-transform: uppercase;
 }
 
-.overview-copy h2 {
+.overview-copy h1 {
   font-size: clamp(2rem, 3.2vw, 3.5rem);
   line-height: 1.1;
 }

@@ -1,11 +1,12 @@
 {
   "name": "web",
   "private": true,
-  "version": "1.2.93",
+  "version": "1.2.94",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sketches:publish": "node scripts/publish-sketches.mjs",
     "build": "tsc -b && vite build",
     "build:beta": "tsc -b && vite build --mode beta",
     "deploy": "npm run build && npx wrangler deploy",

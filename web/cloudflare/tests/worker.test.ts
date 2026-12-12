@@ -19,6 +19,39 @@ const env = {
   PROFILE_PREVIEW_ORIGIN: 'https://preview.example.com',
 } as unknown as WorkerEnv
 
+const request = (file: string) => new Request(`https://studio.example.com/sketches/${file}`)
+
+describe('Home sketches', () => {
+  const hash = 'a'.repeat(64)
+  const storage = {
+    ...env,
+    SKETCHES: {
+      async get(key: string) {
+        const data = key === 'sketches/manifest.json' ? JSON.stringify({ 'chase.gif': hash }) : 'GIF89a'
+        const response = new Response(data)
+        return { body: response.body!, size: data.length, text: () => response.text() }
+      },
+    },
+  }
+
+  it('uses static assets until a bucket is bound', async () => {
+    const response = await worker.fetch(request('chase.gif'), env)
+    expect(await response.text()).toBe('<!doctype html>')
+  })
+
+  it('redirects only to verified versions and streams immutable images', async () => {
+    const redirect = await worker.fetch(request('chase.gif'), storage)
+    expect(redirect.status).toBe(302)
+    expect(redirect.headers.get('Location')).toBe(`/sketches/${hash}/chase.gif`)
+    const image = await worker.fetch(request(`${hash}/chase.gif`), storage)
+    expect(image.headers.get('Content-Type')).toBe('image/gif')
+    expect(image.headers.get('Cache-Control')).toContain('immutable')
+    expect(await image.text()).toBe('GIF89a')
+    expect((await worker.fetch(request('manifest.json'), storage)).status).toBe(404)
+    expect((await worker.fetch(request('chase.png'), storage)).status).toBe(503)
+  })
+})
+
 describe('bridge headers', () => {
   it('matches only the bridge path', () => {
     expect(isBridgePath('/bridge')).toBe(true)

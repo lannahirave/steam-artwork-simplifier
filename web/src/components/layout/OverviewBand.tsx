@@ -7,7 +7,6 @@ interface OverviewBandProps {
   tab: TabKey
 }
 
-/** The current tab's name, summary and key points, between the hero and the workspace. */
 export function OverviewBand({ tab }: OverviewBandProps) {
   const intl = useIntl()
   const activeTab = TAB_DETAILS[tab]
@@ -15,7 +14,7 @@ export function OverviewBand({ tab }: OverviewBandProps) {
   return (
     <section className="overview-band" aria-label={intl.formatMessage({ id: 'app.overview.label' })}>
       <div className="overview-copy">
-        <h2>{intl.formatMessage({ id: activeTab.label })}</h2>
+        <h1>{intl.formatMessage({ id: activeTab.label })}</h1>
         <p className="spotlight-copy">{intl.formatMessage({ id: activeTab.summary })}</p>
         <ul className="spotlight-list">
           {activeTab.points.map((point) => (

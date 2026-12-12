@@ -101,6 +101,9 @@ test('opens on the Home tab, which leads into Convert', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL(/\/en$/)
   await expect(page.getByRole('heading', { level: 1, name: /Steam Artwork Studio/i })).toBeVisible()
+  const guide = page.getByRole('link', { name: 'Open guide on Steam' })
+  await expect(guide).toBeVisible()
+  await expect(guide).toHaveAttribute('href', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3813335509')
   await expect(page.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: 'Run Conversion' })).toHaveCount(0)
 
@@ -134,6 +137,8 @@ test('opens on the Home tab, which leads into Convert', async ({ page }) => {
   await expect(previous).toBeDisabled()
 
   await page.getByRole('button', { name: 'Start converting' }).click()
+  await expect(guide).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1, name: 'Convert', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Convert', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: 'Run Conversion' })).toBeVisible()
 
@@ -189,6 +194,18 @@ for (const locale of ['en', 'uk', 'cs', 'es', 'zh'] as const) {
     await expect(page.getByRole('heading', { name: /Steam Artwork Studio/i })).toBeVisible()
   })
 }
+
+test('mobile language search waits for a tap before taking focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.locator('.nav-language-trigger').click()
+  const search = page.getByRole('combobox')
+  await expect(search).toBeVisible()
+  await expect(search).not.toBeFocused()
+  await search.click()
+  await expect(search).toBeFocused()
+})
 
 test('language switch updates the locale route', async ({ page }) => {
   await markOnboardingComplete(page)

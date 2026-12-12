@@ -1,6 +1,8 @@
 import { handleStats, isStatsPath, type StatsEnv } from './stats'
+import { serveSketch, type SketchBucket } from './sketches'
 
 interface Env extends StatsEnv {
+  SKETCHES?: SketchBucket
   ASSETS: {
     fetch: (request: Request) => Promise<Response>
   }
@@ -80,7 +82,9 @@ export default {
       ? new Response(BETA_ROBOTS_TXT, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
       : isStatsPath(pathname)
         ? await handleStats(request, env)
-        : await env.ASSETS.fetch(request)
+        : env.SKETCHES && pathname.startsWith('/sketches/')
+          ? await serveSketch(request, pathname, env.SKETCHES)
+          : await env.ASSETS.fetch(request)
     const headers = new Headers(response.headers)
     const bridge = isBridgePath(pathname)
     const previewOrigin = env.PROFILE_PREVIEW_ORIGIN || DEFAULT_PROFILE_PREVIEW_ORIGIN

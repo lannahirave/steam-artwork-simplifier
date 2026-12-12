@@ -13,7 +13,6 @@ interface IntroActionsProps extends IntroPanelProps {
   className?: string
 }
 
-/** Start converting (the one primary action) and Take the tour. */
 export function IntroActions({ onStart, onTour, className }: IntroActionsProps) {
   const intl = useIntl()
   return (
@@ -31,6 +30,17 @@ export function IntroActions({ onStart, onTour, className }: IntroActionsProps) 
         </svg>
         {intl.formatMessage({ id: 'intro.tour' })}
       </button>
+      <a
+        className="intro-guide"
+        href="https://steamcommunity.com/sharedfiles/filedetails/?id=3813335509"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="#ffc928" aria-hidden="true">
+          <path d="M10 1.8l2.47 5.2 5.7.68-4.2 3.92 1.1 5.63L10 14.42l-5.07 2.81 1.1-5.63-4.2-3.92 5.7-.68z" />
+        </svg>
+        {intl.formatMessage({ id: 'app.hero.openGuide' })}
+      </a>
     </div>
   )
 }

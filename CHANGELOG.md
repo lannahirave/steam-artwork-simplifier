@@ -2,6 +2,16 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.94] - 2026-12-12
+
+### Changed
+
+- The Steam guide is now on Home, and other tabs open directly on their own overview without the repeated welcome banner.
+
+### Fixed
+
+- Opening the language picker on mobile no longer brings up the keyboard until you tap the search field.
+
 ## [1.2.93] - 2026-12-12
 
 ### Changed

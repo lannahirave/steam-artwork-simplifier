@@ -105,6 +105,11 @@
   transform: scaleX(-1) translateX(3px);
 }
 
+.intro-guide {
+  text-decoration: none;
+}
+
+.intro-guide,
 .intro-tour {
   display: inline-flex;
   align-items: center;
@@ -114,6 +119,7 @@
   color: var(--apple-blue-light);
 }
 
+.intro-guide:hover,
 .intro-tour:not(:disabled):hover {
   background: transparent;
   text-decoration: underline;

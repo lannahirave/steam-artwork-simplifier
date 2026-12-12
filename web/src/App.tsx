@@ -19,7 +19,6 @@ import { SteamHelpersProvider } from './contexts/steamHelpersContext'
 import { type AppLocale } from './i18n/messages'
 import { AppFooter } from './components/layout/AppFooter'
 import { GlobalNav } from './components/layout/GlobalNav'
-import { Hero } from './components/layout/Hero'
 import { OverviewBand } from './components/layout/OverviewBand'
 import { getStoredOnboardingComplete, storeOnboardingComplete } from './onboardingStorage'
 import { hasUnseenChangelog, storeChangelogSeen } from './changelogStorage'
@@ -149,8 +148,6 @@ function App({ locale, onLocaleChange, theme, onThemeToggle }: AppProps) {
                 <IntroPanel onStart={openConvertWorkspace} onTour={reopenOnboarding} />
               ) : (
                 <>
-                  <Hero onOpenConvert={openConvertWorkspace} />
-
                   <OverviewBand tab={tab} />
 
                   <section id="workspace" className="workspace-frame">

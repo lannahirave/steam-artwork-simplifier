@@ -1,5 +1,5 @@
 name = "steam-artwork-studio"
-main = "cloudflare/worker.ts"
+main = "cloudflare/entry.ts"
 compatibility_date = "2026-03-02"
 
 # Production URL. Wrangler creates the DNS record and certificate for the custom domain
@@ -7,6 +7,11 @@ compatibility_date = "2026-03-02"
 routes = [{ pattern = "artworkstudio.lannahirave.com", custom_domain = true }]
 # Serve only the custom domain, not a duplicate *.workers.dev copy of the site.
 workers_dev = false
+
+# Activate only after verified production publication.
+# [[r2_buckets]]
+# binding = "SKETCHES"
+# bucket_name = "steam-artwork-sketches"
 
 [assets]
 directory = "./dist"
@@ -53,6 +58,11 @@ name = "steam-artwork-studio-beta"
 routes = [{ pattern = "artworkstudio-beta.lannahirave.com", custom_domain = true }]
 workers_dev = false
 
+# Activate only after verified beta publication.
+# [[env.beta.r2_buckets]]
+# binding = "SKETCHES"
+# bucket_name = "steam-artwork-sketches-beta"
+
 [[env.beta.d1_databases]]
 binding = "DB"
 database_name = "steam-artwork-stats-beta"
@@ -74,3 +84,10 @@ STATS_VISITOR_DAILY_LIMIT = "300"
 STATS_DAILY_LIMIT = "20000"
 # Keeps search engines from indexing the beta site.
 ROBOTS_NOINDEX = "true"
+
+[env.local]
+routes = []
+
+[[env.local.r2_buckets]]
+binding = "SKETCHES"
+bucket_name = "steam-artwork-sketches-beta"

@@ -62,7 +62,9 @@ export function LanguagePicker({ locale, onChange }: LanguagePickerProps) {
     if (!open) {
       return
     }
-    inputRef.current?.focus()
+    if (!window.matchMedia?.('(max-width: 820px), (pointer: coarse)').matches) {
+      inputRef.current?.focus()
+    }
     function onPointerDown(event: PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) {
         setOpen(false)
