@@ -2,6 +2,12 @@
 
 This lists user-visible changes to Steam Artwork Studio, newest first. Version numbers and dates come from the project history; versions with only internal changes are not listed.
 
+## [1.2.95] - 2026-12-18
+
+### Added
+
+- Home now has falling snow and a Santa hat on the title from December through February.
+
 ## [1.2.94] - 2026-12-12
 
 ### Changed

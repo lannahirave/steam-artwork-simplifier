@@ -12,6 +12,16 @@ function pinnedType(): string | null {
 
 type Direction = -1 | 1
 
+/** Snow and the Santa hat show in December, January and February (getMonth is 0-based). */
+const WINTER_MONTHS = [11, 0, 1]
+const isWinter = () => WINTER_MONTHS.includes(new Date().getMonth())
+
+/** Wraps the first character (grapheme) so the hat sits on it in any layout or direction. */
+function HatTitle({ text }: { text: string }) {
+  const first = new Intl.Segmenter().segment(text)[Symbol.iterator]().next().value?.segment ?? ''
+  return <><span className="intro-hat">{first}</span>{text.slice(first.length)}</>
+}
+
 function ArrowButton({ direction, disabled, onStep }: { direction: Direction; disabled: boolean; onStep: (direction: Direction) => void }) {
   const intl = useIntl()
   return (
@@ -38,21 +48,24 @@ function ArrowButton({ direction, disabled, onStep }: { direction: Direction; di
 
 export function IntroPanel({ onStart, onTour }: IntroPanelProps) {
   const intl = useIntl()
+  const [winter] = useState(isWinter)
   const [sketch, setSketch] = useState(() => sketches.find(id => id === pinnedType()) ?? sketches[0])
   const [index, selectLayout] = useState(1)
   const layout = SPLIT_LAYOUTS[index]
   const { preview, playing, toggle, loading, failed, retry, src } = useVideoGallery(sketch)
   const cuts = cutLayout(layout, 640, 360)
   const caption = intl.formatMessage({ id: 'intro.gallery.caption' })
+  const title = intl.formatMessage({ id: 'intro.title' })
   const step = (direction: Direction) => selectLayout(index + direction)
   const label = intl.formatMessage({ id: playing ? 'convert.editor.pause' : 'convert.editor.play' })
 
   return (
     <div className="intro-host" data-onboarding-target="intro">
+      {winter && <div className="intro-snow" aria-hidden="true" />}
       <section className="intro">
         <div className="intro-copy">
           <h1 className="intro-eyebrow">{intl.formatMessage({ id: 'intro.eyebrow' })}</h1>
-          <p className="intro-title">{intl.formatMessage({ id: 'intro.title' })}</p>
+          <p className="intro-title">{winter ? <HatTitle text={title} /> : title}</p>
           <p className="intro-lead">{intl.formatMessage({ id: 'intro.lead' })}</p>
           <IntroActions onStart={onStart} onTour={onTour} />
         </div>
